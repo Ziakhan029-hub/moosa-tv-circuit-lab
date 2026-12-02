@@ -33,6 +33,19 @@ A circuit simulator for moosa.tv students that runs in the browser. Build circui
 
 Voltages are AC RMS values, solved as a steady state. Transformers are ideal, with a 1% winding loss, and each wire of a power line has 0.1 Ω per km. Parts burn out if they get far more voltage than they are made for, and a transformer burns if it is wired backwards.
 
+## Advanced mode (EE / power systems)
+
+Switch **Basic | Advanced (EE)** at the top right. Advanced mode has its own board and works with single-line diagrams of three-phase networks, at university or diploma level.
+
+- **Parts:** External Grid, Generator (coal, gas, hydro, nuclear, diesel), Solar Farm, Wind Farm, Busbar, Transformer (Z%, X/R, vector group YNd1 / Dyn11 / YNyn0 / Yd1, HV tap), Line / Cable (132, 33 and 11 kV overhead, 11 kV cable, 400 V), Circuit Breaker with an IEC overcurrent and earth-fault relay, Load (P, pf, daily profile), Induction Motor, Capacitor Bank, Unbalanced 400 V load.
+- **Load flow:** per-unit on a 100 MVA base, Newton–Raphson, with generator reactive limits. Busbars show kV, pu and angle (including transformer phase shift). Lines and transformers show MW, MVAr and % loading.
+- **Inspector:** live readings, waveforms and a phasor diagram, plus the maths behind each value.
+- **Study panel:**
+  - *Faults:* 3-phase, line-to-ground, line-to-line and double line-to-ground faults with fault impedance, using sequence networks (zero-sequence paths follow the vector groups). Relays trip in time order. The study checks breaking capacity, discrimination and the 0.3 s grading margin.
+  - *24 hours:* load, solar and wind profiles, merit-order dispatch, load shedding and curtailment, with cost and CO₂ totals.
+  - *Frequency:* trips a generator on an island network. Uses the swing equation with inertia H, governor droop and three stages of under-frequency load shedding.
+- **Exercises (8):** power factor correction, tap-changer voltage control, unbalanced loads and the neutral, fault level vs breaker rating (with a hand-calculation answer box), earth faults and vector groups, protection grading, line congestion and dispatch, and a day on an island grid.
+
 ## Arduino sketch support
 
 Sketches are translated from Arduino C++ to JavaScript in the browser, so no compiler or server is needed. Supported: global variables and arrays, `#define`, your own functions, `if`/`for`/`while`/`switch`, and the common Arduino functions. Not supported yet: classes and structs, pointers, libraries (`#include` lines are ignored), and exact integer maths. Division of two `int`s gives a decimal result.
