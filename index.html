@@ -244,7 +244,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
         <div class="insp" id="prop" hidden></div>
         <div class="snote" id="snote" hidden>Schematic view: drag symbols to tidy them. Add wires in Breadboard view.</div>
         <div class="codep" id="codep" hidden>
-          <div class="ch"><div class="seg ctabs"><button type="button" data-tab="blocks" aria-pressed="true">Blocks</button><button type="button" data-tab="code" aria-pressed="false">Code</button><button type="button" data-tab="ai" aria-pressed="false" id="aitab" hidden>✦ AI helper</button></div><span id="cst"></span><button class="x" id="codex" type="button" aria-label="Close code">×</button></div>
+          <div class="ch"><div class="seg ctabs"><button type="button" data-tab="blocks" aria-pressed="true">Blocks</button><button type="button" data-tab="code" aria-pressed="false">Code</button><button type="button" data-tab="ai" aria-pressed="false" id="aitab">✦ AI helper</button></div><span id="cst"></span><button class="x" id="codex" type="button" aria-label="Close code">×</button></div>
           <div class="cbody">
           <div class="blk" id="blk"></div>
           <div class="aiw" id="aiw" hidden><div id="aimsgs" aria-live="polite"></div><div class="aichips" id="aichips"></div><form id="aif"><textarea id="aiq" rows="2" placeholder="Tell me what the Arduino should do…" aria-label="Message to the AI helper"></textarea><button type="submit" id="aisend">Send</button></form></div>
@@ -1016,9 +1016,14 @@ const AI_BLOCKS=`The child is using BLOCKS, so when you give a program, give "bl
 {"t":"ifa","pin":"A0","op":">" or "<","n":500,"body":[...],"else":[...]}
 Pins are set up automatically; "setup" runs once, "loop" repeats forever.`;
 let AIS=null,AICTL=null,AIH=[];
-const aiReady=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(null)).then(x=>{AIS=x;if(x)$('aitab').hidden=false;return x}).catch(()=>null);
+let AIWAIT=true;
+const aiReady=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(null)).then(x=>{AIS=x;return x}).catch(()=>null).finally(()=>{AIWAIT=false;if(CT==='ai'&&!$('codep').hidden){$('aimsgs').innerHTML='';aiIntro()}});
 function aiMsg(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('aimsgs').append(d);$('aimsgs').scrollTop=1e9;return d}
-function aiIntro(){aiMsg('ai','Hi! Tell me in your own words what you want the Arduino to do. I can see the parts and wires on your board, so I will also tell you if a wire or pin needs fixing.\n\nAap Urdu ya Roman Urdu mein bhi likh sakte hain.');
+function aiIntro(){if(AIWAIT||!AIS){$('aif').hidden=true;$('aichips').innerHTML='';
+  if(AIWAIT)return void aiMsg('ai','Connecting to Claude…');
+  const d=aiMsg('ai','The AI helper only works when Circuit Lab is open inside Claude (claude.ai) and you are signed in to a Claude account. It uses your own Claude account to answer.\n\nYou can still use Blocks and Code here.\n\n');
+  const a=document.createElement('a');a.href='https://claude.ai/artifact/LrGCfz9uqZbhqJ1LD8XHPA';a.target='_blank';a.rel='noopener';a.textContent='Open Circuit Lab in Claude →';a.style.cssText='color:inherit;font-weight:700';d.append(a);return}
+ $('aif').hidden=false;aiMsg('ai','Hi! Tell me in your own words what you want the Arduino to do. I can see the parts and wires on your board, so I will also tell you if a wire or pin needs fixing.\n\nAap Urdu ya Roman Urdu mein bhi likh sakte hain.');
  $('aichips').innerHTML=['Blink the LED faster','Make the LED fade in and out','Why is my LED not working?','Beep when I press the button'].map(t=>`<button type="button">${esc(t)}</button>`).join('')}
 $('aichips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('aiq').value=b.textContent;$('aif').requestSubmit()});
 $('aiq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('aif').requestSubmit()}});
