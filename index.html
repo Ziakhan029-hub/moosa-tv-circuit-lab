@@ -1021,6 +1021,7 @@ const aiReady=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(nu
 function aiMsg(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('aimsgs').append(d);$('aimsgs').scrollTop=1e9;return d}
 function aiIntro(){if(AIWAIT||!AIS){$('aif').hidden=true;$('aichips').innerHTML='';
   if(AIWAIT)return void aiMsg('ai','Connecting to Claude…');
+  if(window.claude)return void aiMsg('ai','The AI helper can\'t use Claude in this view. Make sure you are signed in to claude.ai, then open this lab from its link inside Claude (not as a separate full page). Your account or organization may also have this turned off.\n\nYou can still use Blocks and Code here.');
   const d=aiMsg('ai','The AI helper only works when Circuit Lab is open inside Claude (claude.ai) and you are signed in to a Claude account. It uses your own Claude account to answer.\n\nYou can still use Blocks and Code here.\n\n');
   const a=document.createElement('a');a.href='https://claude.ai/artifact/LrGCfz9uqZbhqJ1LD8XHPA';a.target='_blank';a.rel='noopener';a.textContent='Open Circuit Lab in Claude →';a.style.cssText='color:inherit;font-weight:700';d.append(a);return}
  $('aif').hidden=false;aiMsg('ai','Hi! Tell me in your own words what you want the Arduino to do. I can see the parts and wires on your board, so I will also tell you if a wire or pin needs fixing.\n\nAap Urdu ya Roman Urdu mein bhi likh sakte hain.');
