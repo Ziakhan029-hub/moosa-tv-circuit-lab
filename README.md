@@ -1,0 +1,40 @@
+# moosa.tv Circuit Lab
+
+A circuit simulator for moosa.tv students that runs in the browser. Build circuits on a breadboard, press **Start Simulation**, and watch current flow. Switch to the schematic view to see the same circuit as a diagram, or program an Arduino Uno.
+
+**Live:** https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/
+
+## What it does
+
+- **Breadboard view.** Drag parts onto the workbench, click a terminal or breadboard hole to start a wire, and click another to finish it. Click empty space while drawing to add a bend.
+- **Schematic view.** The circuit is laid out automatically as a standard diagram. Live currents are shown in green.
+- **Simulation.** DC nodal analysis with piecewise-linear diodes and transistors. Capacitors and inductors are stepped in time. Parts burn out when pushed past their limits, and a message explains why.
+- **Arduino Uno.** Write a sketch in the Code panel. It runs against the circuit: `digitalWrite`, `analogWrite` (PWM), `digitalRead`, `analogRead`, `delay`, `millis`, `tone` and `Serial` all work. Output appears in the Serial Monitor.
+- **Mobile.** On phones the board fills the screen. Parts open from **+ Parts**, other tools sit in the **⋯** menu, and you can pinch to zoom.
+
+## Parts (30)
+
+| Category | Parts |
+|---|---|
+| Power | 9V Battery, AA Battery, Coin Cell, DC Power Supply, Solar Cell |
+| Microcontroller | Arduino Uno |
+| Passive | Resistor, Potentiometer, Capacitor, Inductor, Photoresistor (LDR), Thermistor (NTC), Fuse |
+| Semiconductors | Diode, Zener Diode, NPN Transistor, PNP Transistor, N-MOSFET |
+| Switches & control | Slideswitch, Toggle Switch (SPDT), Pushbutton, Relay |
+| Output | LED, RGB LED, Light Bulb, DC Motor, Buzzer |
+| Measure | Voltmeter, Ammeter |
+| Prototyping | Breadboard |
+
+## Arduino sketch support
+
+Sketches are translated from Arduino C++ to JavaScript in the browser, so no compiler or server is needed. Supported: global variables and arrays, `#define`, your own functions, `if`/`for`/`while`/`switch`, and the common Arduino functions. Not supported yet: classes and structs, pointers, libraries (`#include` lines are ignored), and exact integer maths. Division of two `int`s gives a decimal result.
+
+## Running it locally
+
+It is a single file. Open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server
+```
+
+Circuits are saved in the browser's local storage.
