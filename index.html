@@ -96,11 +96,45 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
 .ch{display:flex;align-items:center;gap:10px;padding:12px 52px 12px 14px;border-bottom:1px solid var(--line);font-size:15px;position:relative}
 .ch span{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch span.err{color:#d23c3c}.ch span.ok{color:#248a3d}
+.ch{flex-wrap:wrap}
+.ctabs button{min-height:32px;font-size:14px;padding:0 10px}
+.cbody{flex:1;min-height:0;display:flex;flex-direction:column}
+.blk{flex:1;min-height:0;overflow:auto;padding:10px 12px 14px}
+.pal{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.pal button{border:0;border-radius:8px;color:#fff;font-weight:700;font-size:12.5px;min-height:30px;padding:0 9px;cursor:pointer}
+.pal button:disabled{opacity:.45;cursor:default}
+.c-pin{background:#0b8a7f}.c-time{background:#b45f06}.c-sound{background:#b8236f}.c-ctl{background:#6a45d1}.c-ser{background:#4b5563}
+.hat{font-weight:800;font-size:12px;margin:12px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.blk-b{border-radius:10px;color:#fff;margin:0 0 6px;padding:1px}
+.bh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;font-size:14px;font-weight:600}
+.bh select,.bh input{font:inherit;font-size:14px;border:0;border-radius:6px;padding:3px 6px;background:#fff;color:#111;max-width:170px}
+.bh input[type=number]{width:72px}.bh input[type=text]{width:130px}
+.bctl{margin-left:auto;display:flex;gap:3px}
+.bctl button{border:0;background:rgba(0,0,0,.22);color:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:14px}
+.bin{background:var(--panel);border-radius:8px;margin:0 6px 6px 18px;padding:6px 6px 0;color:var(--ink)}
+.slot{display:block;width:100%;text-align:left;border:1.5px dashed var(--line);background:transparent;color:var(--mut);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;margin-bottom:6px}
+.slot.on{border-color:var(--sel);color:var(--sel)}
+.bnote{font-size:13px;color:var(--mut);margin:8px 0 0}
+.bwarn{background:#fff4d6;color:#6b4700;border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0}
+.bwarn button{margin-left:6px;border:0;border-radius:6px;background:#6b4700;color:#fff;padding:3px 8px;cursor:pointer;font-weight:700}
+.aiw{flex:1;min-height:0;display:flex;flex-direction:column}
+#aimsgs{flex:1;min-height:0;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--brand);color:var(--onbrand)}
+.msg.ai{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.msg.ai.err{border-color:#d23c3c}
+.msg pre{margin:8px 0 0;max-height:170px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.msg .use{margin-top:8px;border:0;border-radius:8px;background:var(--go);color:#fff;font-weight:700;min-height:34px;padding:0 12px;cursor:pointer}
+.aichips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.aichips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;min-height:30px;padding:0 10px;font-size:13px;cursor:pointer}
+#aif{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+#aiq{flex:1;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.4 -apple-system,BlinkMacSystemFont,Inter,sans-serif;background:var(--bg);color:var(--ink)}
+#aif button{border:0;border-radius:10px;background:var(--brand);color:var(--onbrand);font-weight:700;padding:0 14px;cursor:pointer;min-width:68px}
 #src{flex:1;min-height:0;resize:none;border:0;margin:0;padding:12px 14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);color:var(--ink);tab-size:2;outline:none;white-space:pre;overflow:auto}
 #src[readonly]{opacity:.75}
 .serh{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;border-top:1px solid var(--line);font-size:13px;font-weight:700}
 .serh button{border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:13px;min-height:30px}
-#ser{height:130px;margin:0;overflow:auto;padding:8px 14px;background:var(--bg);font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);white-space:pre-wrap}@keyframes bz{to{opacity:.15}}
+#ser{height:96px;margin:0;overflow:auto;padding:8px 14px;background:var(--bg);font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);white-space:pre-wrap}@keyframes bz{to{opacity:.15}}
 .tile svg{width:100%;height:58px}
 .lead{fill:none;stroke:url(#gLeg);stroke-width:3;stroke-linecap:round}
 .tg .term{fill:#34c759;stroke:#1d1d1f;stroke-width:2;opacity:0;transition:opacity .1s}
@@ -210,10 +244,14 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
         <div class="insp" id="prop" hidden></div>
         <div class="snote" id="snote" hidden>Schematic view: drag symbols to tidy them. Add wires in Breadboard view.</div>
         <div class="codep" id="codep" hidden>
-          <div class="ch"><b>Arduino code</b><span id="cst"></span><button class="x" id="codex" type="button" aria-label="Close code">×</button></div>
-          <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Arduino sketch"></textarea>
-          <div class="serh">Serial Monitor<button type="button" id="serc">Clear</button></div>
-          <pre id="ser" aria-live="polite"></pre>
+          <div class="ch"><div class="seg ctabs"><button type="button" data-tab="blocks" aria-pressed="true">Blocks</button><button type="button" data-tab="code" aria-pressed="false">Code</button><button type="button" data-tab="ai" aria-pressed="false" id="aitab" hidden>✦ AI helper</button></div><span id="cst"></span><button class="x" id="codex" type="button" aria-label="Close code">×</button></div>
+          <div class="cbody">
+          <div class="blk" id="blk"></div>
+          <div class="aiw" id="aiw" hidden><div id="aimsgs" aria-live="polite"></div><div class="aichips" id="aichips"></div><form id="aif"><textarea id="aiq" rows="2" placeholder="Tell me what the Arduino should do…" aria-label="Message to the AI helper"></textarea><button type="submit" id="aisend">Send</button></form></div>
+          <textarea id="src" hidden spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Arduino sketch"></textarea>
+          </div>
+          <div id="serw"><div class="serh">Serial Monitor<button type="button" id="serc">Clear</button></div>
+          <pre id="ser" aria-live="polite"></pre></div>
         </div>
         <div class="menu" id="menu" hidden></div>
         <button class="fab" id="fab" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Parts</button>
@@ -345,6 +383,7 @@ void loop() {
   delay(1000);
 }
 `;
+const BLINKB={setup:[],loop:[{t:'write',pin:13,v:1},{t:'wait',s:1},{t:'write',pin:13,v:0},{t:'wait',s:1}]};
 const snapshot=()=>JSON.stringify(S);
 function push(s){hist.push(s||snapshot());if(hist.length>80)hist.shift()}
 function save(){try{localStorage.setItem('circuitlab-v7',snapshot())}catch(e){}}
@@ -354,7 +393,7 @@ function terms(c){if(c.type==='breadboard')return HOLES.map(h=>({x:c.x+h[0],y:c.
 function sterms(c){const s=c.s;return STERM(c.type).map(([x,y])=>{const[a,b]=rotP(x,y,s.r),[dx,dy]=rotP(...(Math.abs(x)>=Math.abs(y)?[Math.sign(x),0]:[0,Math.sign(y)]),s.r);return{x:s.x+a,y:s.y+b,dx,dy}})}
 const tOf=k=>{const[id,i]=k.split(':'),c=byId(id);return c&&terms(c)[+i]};
 const P=c=>view==='sch'&&c.s?c.s:c;
-function add(type,x,y,r=0,o={}){const c={id:'c'+(++S.n),type,x,y,r};if(type!=='breadboard'){if('v'in T[type])c.v=T[type].v;if('p'in T[type])c.p=T[type].p}if(type==='uno')c.code=BLINK;Object.assign(c,o);fit(c);S.comps.push(c);return c}
+function add(type,x,y,r=0,o={}){const c={id:'c'+(++S.n),type,x,y,r};if(type!=='breadboard'){if('v'in T[type])c.v=T[type].v;if('p'in T[type])c.p=T[type].p}if(type==='uno'){c.mode='blocks';c.blocks=JSON.parse(JSON.stringify(BLINKB));c.code=genCode(c.blocks)}Object.assign(c,o);if(type==='uno'&&o.code)c.mode='code';fit(c);S.comps.push(c);return c}
 function fit(c,o=c){if(c.type==='breadboard'){o.x=clamp(snap(o.x),-200,1800);o.y=clamp(snap(o.y),-200,1200)}else{o.x=clamp(snap(o.x),-200,2200);o.y=clamp(snap(o.y),-200,1600)}}
 function loadEx(i){push();S={comps:[],wires:[],n:0};burnt.clear();DYN={};ON={};const E=EX[i],cs=E.c.map(a=>add(...a)),bb=cs.find(c=>c.type==='breadboard');
  const end=e=>{if(e[0]==='h'){const j=HOLES.findIndex(h=>bb.x+h[0]===e[1]&&bb.y+h[1]===e[2]);if(j<0)throw new Error('no hole '+e);return bb.id+':'+j}return cs[e[0]].id+':'+e[1]};
@@ -673,7 +712,7 @@ function props(){const P=$('prop');if(!sel){P.hidden=true;return}P.hidden=false;
  const kn=$('knob');if(kn){kn.addEventListener('pointerdown',()=>push());kn.addEventListener('input',()=>{c.p=c.type==='ntc'?+kn.value:kn.value/100;const ko=$('ko');if(ko&&SL)ko.textContent=kn.value+SL[4];if(running)solve();render();status();readings();save()})}}
 function updRun(){const b=$('run');b.classList.toggle('on',running);$('cv').classList.toggle('running',running);$('badge').style.visibility=running?'visible':'hidden';syncDyn();
  b.innerHTML=running?'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span class="rl">Stop Simulation</span><span class="rs">Stop</span>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span class="rl">Start Simulation</span><span class="rs">Start</span>'}
-function changed(){if(running)solve();else res=null;render();props();status();save();updRun()}
+function changed(){if(running)solve();else res=null;render();props();status();save();updRun();refreshCode()}
 function del(){if(!sel)return;push();if(sel.k==='c'){const id=sel.id;S.comps=S.comps.filter(c=>c.id!==id);S.wires=S.wires.filter(w=>!w.a.startsWith(id+':')&&!w.b.startsWith(id+':'));burnt.delete(id)}else S.wires=S.wires.filter(w=>w.id!==sel.id);sel=null;changed()}
 function rot(){const c=sel&&sel.k==='c'&&byId(sel.id);if(!c||c.type==='breadboard')return;push();const o=P(c);o.r=(o.r+90)%360;changed()}
 function undo(){const s=hist.pop();if(!s)return;S=JSON.parse(s);sel=null;pend=null;burnt.clear();changed()}
@@ -807,7 +846,7 @@ function transpile(src){let s=src.replace(/\r/g,'').replace(/^[ \t]*#include.*$/
 const API=['HIGH','LOW','INPUT','OUTPUT','INPUT_PULLUP','LED_BUILTIN','A0','A1','A2','A3','A4','A5','PI','DEC','HEX','BIN','OCT','pinMode','digitalWrite','digitalRead','analogRead','analogWrite','millis','micros','__delay','delayMicroseconds','map','constrain','random','randomSeed','abs','min','max','pow','sqrt','sq','sin','cos','tan','round','floor','ceil','sizeof','tone','noTone','Serial','bitRead','bitWrite','lowByte','highByte'];
 function compileSketch(code){const js=transpile(code);
  return new Function('__a',`"use strict";const {${API.join(',')}}=__a;\n${js}\nif(typeof setup!=='function'||typeof loop!=='function')throw new Error('the sketch needs both setup() and loop().');\nreturn (function*(){yield* setup();for(;;){yield* loop();yield 0}})();`)}
-function serOut(t){SER=(SER+t).slice(-6000);if(PROG)PROG.tx=performance.now();const el=$('ser');if(el&&!$('codep').hidden){el.textContent=SER;el.scrollTop=el.scrollHeight}}
+function serOut(t){SER=(SER+t).slice(-6000);if(PROG)PROG.tx=performance.now();const el=$('ser');if(el&&!$('codep').hidden){if(CT!=='ai')$('serw').hidden=false;el.textContent=SER;el.scrollTop=el.scrollHeight}}
 function playTone(f){try{if(TOSC){TOSC.stop();TOSC=null}if(!f)return;if(OSC){OSC.stop();OSC=null}AC=AC||new(window.AudioContext||window.webkitAudioContext)();const g=AC.createGain();g.gain.value=.03;TOSC=AC.createOscillator();TOSC.type='square';TOSC.frequency.value=f;TOSC.connect(g).connect(AC.destination);TOSC.start()}catch(e){}}
 function makeApi(id){const io=IO[id];
  const pin=p=>{p=Math.trunc(+p);if(!(p>=0&&p<20))throw new Error(`there is no pin ${p} on the Arduino Uno.`);return p},st=p=>io[p]||(io[p]={m:'in',d:0}),mark=()=>{PROG.dirty=true};
@@ -840,18 +879,168 @@ function progTick(){const P=PROG;if(!P||!P.gen)return;if(!byId(P.id)){stopProg()
   try{while(n++<4000){const r=P.gen.next();if(r.done){P.gen=null;break}if(r.value>0){P.wake=performance.now()+r.value;break}}}catch(e){P.err=cleanErr(e);P.gen=null;P.dirty=true}}
  if((P.dirty||!P.drawn)&&now-P.lr>33){if(P.dirty)solve();P.dirty=false;P.drawn=true;P.lr=now;render();status();readings();codeState()}}
 function codeU(){const s=sel&&sel.k==='c'&&byId(sel.id);return s&&s.type==='uno'?s:S.comps.find(c=>c.type==='uno')}
+let CT='blocks',ACT='loop';
 function codeState(){const el=$('cst'),u=codeU(),src=$('src');if(!el)return;src.readOnly=running||!u;
- if(!u){el.className='';el.textContent='Add an Arduino Uno first';return}
- el.className=PROG&&PROG.err?'err':running?'ok':'';el.textContent=PROG&&PROG.err?'Error: '+PROG.err:running?'Running · stop to edit':'Edit, then press Start'}
+ if(!u){el.className='';el.textContent='';return}
+ el.className=PROG&&PROG.err?'err':running?'ok':'';el.textContent=PROG&&PROG.err?'Error: '+PROG.err:running?'Running · stop to edit':''}
+function setTab(t){CT=t;document.querySelectorAll('.ctabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('blk').hidden=t!=='blocks';$('src').hidden=t!=='code';$('aiw').hidden=t!=='ai';$('serw').hidden=t==='ai'||t==='blocks'&&!SER;refreshCode()}
+function refreshCode(){if($('codep').hidden)return;const u=codeU(),src=$('src');
+ if(document.activeElement!==src){src.value=u?u.code||'':'';src.placeholder=u?'':'Add an Arduino Uno from Components → Microcontroller first.'}
+ if(CT==='blocks')renderBlk();if(CT==='ai'&&!$('aimsgs').childElementCount)aiIntro();$('ser').textContent=SER;codeState()}
 function openCode(show){const p=$('codep');p.hidden=show===undefined?!p.hidden:!show;$('codeb').setAttribute('aria-pressed',!p.hidden);if(p.hidden)return fitView();
- const u=codeU(),src=$('src');src.value=u?u.code||'':'';src.placeholder=u?'':'Add an Arduino Uno from Components → Microcontroller, then write its code here.';$('ser').textContent=SER;codeState();fitView()}
+ const u=codeU();if(CT!=='ai')CT=u&&u.mode==='blocks'?'blocks':'code';setTab(CT);fitView()}
 $('codeb').addEventListener('click',()=>{$('menu').hidden=true;openCode()});$('codex').addEventListener('click',()=>openCode(false));
+document.querySelector('.ctabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 $('serc').addEventListener('click',()=>{SER='';$('ser').textContent=''});
-let saveT=null;$('src').addEventListener('input',()=>{const u=codeU();if(!u||running)return;u.code=$('src').value;clearTimeout(saveT);saveT=setTimeout(save,400)});
+let saveT=null;$('src').addEventListener('input',()=>{const u=codeU();if(!u||running)return;u.code=$('src').value;u.mode='code';clearTimeout(saveT);saveT=setTimeout(save,400)});
 $('src').addEventListener('keydown',e=>{if(e.key!=='Tab'||e.shiftKey)return;e.preventDefault();const t=e.target,a=t.selectionStart;t.setRangeText('  ',a,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))});
+
+/* ---------- block coding ---------- */
+const ANA=['A0','A1','A2','A3','A4','A5'],DIG=[...Array(14).keys()];
+const BK={
+ write:{c:'pin',p:'Turn pin ON/OFF',mk:()=>({t:'write',pin:13,v:1})},
+ pwm:{c:'pin',p:'Set brightness',mk:()=>({t:'pwm',pin:9,v:128})},
+ knob:{c:'pin',p:'Brightness from knob',mk:()=>({t:'knob',pin:9,a:'A0'})},
+ wait:{c:'time',p:'Wait seconds',mk:()=>({t:'wait',s:1})},
+ waitms:{c:'time',p:'Wait milliseconds',mk:()=>({t:'waitms',ms:100})},
+ tone:{c:'sound',p:'Play a note',mk:()=>({t:'tone',pin:8,f:440,s:.5})},
+ notone:{c:'sound',p:'Stop sound',mk:()=>({t:'notone',pin:8})},
+ repeat:{c:'ctl',p:'Repeat',mk:()=>({t:'repeat',n:3,body:[]})},
+ ifpin:{c:'ctl',p:'If button pressed',mk:()=>({t:'ifpin',pin:2,v:'pressed',body:[],else:[]})},
+ ifa:{c:'ctl',p:'If sensor reading',mk:()=>({t:'ifa',pin:'A0',op:'>',n:500,body:[],else:[]})},
+ print:{c:'ser',p:'Print message',mk:()=>({t:'print',text:'Hello!'})},
+ printa:{c:'ser',p:'Print sensor reading',mk:()=>({t:'printa',pin:'A0'})}};
+const pinOf=v=>/^A[0-5]$/.test(String(v))?String(v):clamp(Math.trunc(+v)||0,0,13);
+const num=(v,a,b,d)=>{v=+v;return Number.isFinite(v)?clamp(v,a,b):d};
+function cleanBlocks(list,depth=0,n={c:0}){if(!Array.isArray(list)||depth>4)return[];const out=[];
+ for(const b of list){if(!b||!BK[b.t]||++n.c>200)continue;const o={t:b.t};
+  switch(b.t){case'write':o.pin=pinOf(b.pin);o.v=b.v&&b.v!=='0'&&b.v!=='LOW'&&b.v!=='OFF'?1:0;break;
+   case'pwm':o.pin=PWM.includes(+b.pin)?+b.pin:9;o.v=Math.round(num(b.v,0,255,128));break;
+   case'knob':o.pin=PWM.includes(+b.pin)?+b.pin:9;o.a=ANA.includes(String(b.a))?String(b.a):'A0';break;
+   case'wait':o.s=num(b.s,0,60,1);break;case'waitms':o.ms=Math.round(num(b.ms,0,60000,100));break;
+   case'tone':o.pin=pinOf(b.pin);o.f=Math.round(num(b.f,31,5000,440));o.s=num(b.s,0,10,.5);break;
+   case'notone':o.pin=pinOf(b.pin);break;
+   case'print':o.text=String(b.text??'').replace(/[\u0000-\u001f"\\]/g,' ').slice(0,60);break;
+   case'printa':o.pin=ANA.includes(String(b.pin))?String(b.pin):'A0';break;
+   case'repeat':o.n=Math.round(num(b.n,1,100,3));o.body=cleanBlocks(b.body,depth+1,n);break;
+   case'ifpin':o.pin=pinOf(b.pin);o.v=b.v==='released'?'released':'pressed';o.body=cleanBlocks(b.body,depth+1,n);o.else=cleanBlocks(b.else,depth+1,n);break;
+   case'ifa':o.pin=ANA.includes(String(b.pin))?String(b.pin):'A0';o.op=b.op==='<'?'<':'>';o.n=Math.round(num(b.n,0,1023,500));o.body=cleanBlocks(b.body,depth+1,n);o.else=cleanBlocks(b.else,depth+1,n)}
+  out.push(o)}return out}
+function genCode(P){const outp=new Set(),inp=new Set();let ser=false;const I=d=>'  '.repeat(d);
+ const g=(list,d)=>list.map(b=>{const i=I(d);switch(b.t){
+  case'write':outp.add(b.pin);return`${i}digitalWrite(${b.pin}, ${b.v?'HIGH':'LOW'});`;
+  case'pwm':outp.add(b.pin);return`${i}analogWrite(${b.pin}, ${b.v});`;
+  case'knob':outp.add(b.pin);return`${i}analogWrite(${b.pin}, map(analogRead(${b.a}), 0, 1023, 0, 255));`;
+  case'wait':return`${i}delay(${Math.round(b.s*1000)});`;case'waitms':return`${i}delay(${b.ms});`;
+  case'tone':outp.add(b.pin);return`${i}tone(${b.pin}, ${b.f});\n${i}delay(${Math.round(b.s*1000)});\n${i}noTone(${b.pin});`;
+  case'notone':return`${i}noTone(${b.pin});`;
+  case'print':ser=true;return`${i}Serial.println("${b.text}");`;
+  case'printa':ser=true;return`${i}Serial.println(analogRead(${b.pin}));`;
+  case'repeat':{const v='i'+(d>1?d:'');return`${i}for (int ${v} = 0; ${v} < ${b.n}; ${v}++) {\n${g(b.body,d+1)}\n${i}}`}
+  case'ifpin':inp.add(b.pin);return`${i}if (digitalRead(${b.pin}) == ${b.v==='pressed'?'LOW':'HIGH'}) {   // button ${b.v==='pressed'?'pressed':'not pressed'}\n${g(b.body,d+1)}\n${i}}`+(b.else.length?` else {\n${g(b.else,d+1)}\n${i}}`:'');
+  case'ifa':return`${i}if (analogRead(${b.pin}) ${b.op} ${b.n}) {\n${g(b.body,d+1)}\n${i}}`+(b.else.length?` else {\n${g(b.else,d+1)}\n${i}}`:'')}
+  return''}).filter(Boolean).join('\n');
+ const L=g(P.loop||[],1),Su=g(P.setup||[],1);
+ const head=[...inp].map(p=>`  pinMode(${p}, INPUT_PULLUP);   // button between pin ${p} and GND`).concat([...outp].filter(p=>!inp.has(p)).map(p=>`  pinMode(${p}, OUTPUT);`));if(ser)head.unshift('  Serial.begin(9600);');
+ return`// Made with blocks in moosa.tv Circuit Lab\n\nvoid setup() {\n${[...head,Su].filter(Boolean).join('\n')}\n}\n\nvoid loop() {\n${L}\n}\n`}
+function partNames(){const cnt={},nm={};S.comps.forEach(c=>{if(c.type==='breadboard')return;const d=T[c.type].d;nm[c.id]=d+(cnt[d]=(cnt[d]||0)+1)});return nm}
+function pinLinks(u){const{f}=nets(),nm=partNames(),L={};for(let p=0;p<20;p++){const r=f(u.id+':'+p),who=new Set();
+ S.comps.forEach(c=>{if(c===u||c.type==='breadboard')return;terms(c).forEach((t,i)=>{if(f(c.id+':'+i)===r)who.add(nm[c.id])})});L[p]=[...who]}return L}
+function renderBlk(){const el=$('blk'),u=codeU();if(!u){el.innerHTML='<p class="bnote">Add an Arduino Uno from Components → Microcontroller. Then snap blocks together here to program it.</p>';return}
+ if(!u.blocks)u.blocks={setup:[],loop:[]};const LK=pinLinks(u),dis=running?' disabled':'';
+ const pl=p=>{const k=typeof p==='string'?14+ANA.indexOf(p):p,w=LK[k]||[];return`${p}${w.length?' → '+w.join(', '):' (nothing)'}`};
+ const opt=(arr,v,lab)=>arr.map(x=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${esc(lab?lab(x):x)}</option>`).join('');
+ const sel=(bp,f,v,arr,lab)=>`<select data-f="${bp}|${f}"${dis}>${opt(arr,v,lab)}</select>`;
+ const n=(bp,f,v,a,b,st=1)=>`<input type="number" data-f="${bp}|${f}" value="${v}" min="${a}" max="${b}" step="${st}"${dis}>`;
+ const pin=(bp,f,v,kind)=>sel(bp,f,v,kind==='pwm'?PWM:kind==='ana'?ANA:[...DIG,...ANA],pl);
+ const F=(b,bp)=>{switch(b.t){
+  case'write':return`Turn pin ${pin(bp,'pin',b.pin)} ${sel(bp,'v',b.v,[1,0],x=>x?'ON':'OFF')}`;
+  case'pwm':return`Set pin ${pin(bp,'pin',b.pin,'pwm')} brightness to ${n(bp,'v',b.v,0,255)} <small>(0–255)</small>`;
+  case'knob':return`Set pin ${pin(bp,'pin',b.pin,'pwm')} brightness from the knob on ${pin(bp,'a',b.a,'ana')}`;
+  case'wait':return`Wait ${n(bp,'s',b.s,0,60,.1)} seconds`;case'waitms':return`Wait ${n(bp,'ms',b.ms,0,60000,10)} milliseconds`;
+  case'tone':return`Play ${n(bp,'f',b.f,31,5000,10)} Hz on pin ${pin(bp,'pin',b.pin)} for ${n(bp,'s',b.s,0,10,.1)} s`;
+  case'notone':return`Stop sound on pin ${pin(bp,'pin',b.pin)}`;
+  case'print':return`Print <input type="text" data-f="${bp}|text" value="${esc(b.text)}" maxlength="60"${dis}>`;
+  case'printa':return`Print the reading of ${pin(bp,'pin',b.pin,'ana')}`;
+  case'repeat':return`Repeat ${n(bp,'n',b.n,1,100)} times`;
+  case'ifpin':return`If the button on pin ${pin(bp,'pin',b.pin)} is ${sel(bp,'v',b.v,['pressed','released'],x=>x==='pressed'?'pressed':'not pressed')}`;
+  case'ifa':return`If the reading of ${pin(bp,'pin',b.pin,'ana')} is ${sel(bp,'op',b.op,['>','<'],x=>x==='>'?'more than':'less than')} ${n(bp,'n',b.n,0,1023)}`}return''};
+ const list=(arr,path)=>arr.map((b,i)=>{const bp=path+'.'+i;let h=`<div class="blk-b c-${BK[b.t].c}"><div class="bh">${F(b,bp)}${running?'':`<span class="bctl"><button type="button" data-mv="${bp}|-1" aria-label="Move up">↑</button><button type="button" data-mv="${bp}|1" aria-label="Move down">↓</button><button type="button" data-rm="${bp}" aria-label="Delete block">×</button></span>`}</div>`;
+  if(b.body)h+=`<div class="bin">${list(b.body,bp+'.body')}</div>`;if(b.else)h+=`<div class="bh">otherwise</div><div class="bin">${list(b.else,bp+'.else')}</div>`;return h+'</div>'}).join('')+(running?'':`<button type="button" class="slot${ACT===path?' on':''}" data-slot="${path}">${ACT===path?'New blocks go here':'+ Put new blocks here'}</button>`);
+ el.innerHTML=(u.mode!=='blocks'?`<div class="bwarn">This Arduino is using typed code. <button type="button" data-useblk>Use blocks instead</button></div>`:'')+`<div class="pal">${Object.entries(BK).map(([k,d])=>`<button type="button" class="c-${d.c}" data-add="${k}"${dis}>${d.p}</button>`).join('')}</div>`+
+  `<div class="hat">When the Arduino starts</div>${list(u.blocks.setup,'setup')}<div class="hat">Forever</div>${list(u.blocks.loop,'loop')}<p class="bnote">${running?'Stop the simulation to change blocks.':'Tap a block above to add it. Pins are set up for you. Each pin shows what is wired to it.'}</p>`}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function blkAt(u,path){const k=path.split('.');let cur=u.blocks[k[0]];for(let i=1;i<k.length;i+=2){const b=cur&&cur[+k[i]];cur=b&&b[k[i+1]]}return Array.isArray(cur)?cur:null}
+function blkChanged(u){u.mode='blocks';u.code=genCode(u.blocks);save();renderBlk();const src=$('src');if(src)src.value=u.code}
+$('blk').addEventListener('click',e=>{const u=codeU();if(!u||running)return;const t=e.target;
+ if(t.closest('[data-useblk]')){push();u.mode='blocks';return blkChanged(u)}
+ const sl=t.closest('[data-slot]');if(sl){ACT=sl.dataset.slot;return renderBlk()}
+ const ad=t.closest('[data-add]');if(ad){const L=blkAt(u,ACT)||(ACT='loop',u.blocks.loop);push();const b=BK[ad.dataset.add].mk();L.push(b);if(b.body)ACT=(ACT)+'.'+(L.length-1)+'.body';return blkChanged(u)}
+ const mv=t.closest('[data-mv]');if(mv){const[bp,d]=mv.dataset.mv.split('|'),i=+bp.split('.').pop(),L=blkAt(u,bp.split('.').slice(0,-1).join('.')),j=i+ +d;if(!L||j<0||j>=L.length)return;push();[L[i],L[j]]=[L[j],L[i]];return blkChanged(u)}
+ const rm=t.closest('[data-rm]');if(rm){const bp=rm.dataset.rm,L=blkAt(u,bp.split('.').slice(0,-1).join('.'));if(!L)return;push();L.splice(+bp.split('.').pop(),1);if(ACT.startsWith(bp+'.')||!blkAt(u,ACT))ACT='loop';return blkChanged(u)}});
+$('blk').addEventListener('change',e=>{const u=codeU(),f=e.target.dataset&&e.target.dataset.f;if(!u||!f||running)return;const[bp,k]=f.split('|'),L=blkAt(u,bp.split('.').slice(0,-1).join('.')),b=L&&L[+bp.split('.').pop()];if(!b)return;
+ push();b[k]=e.target.value;const c=cleanBlocks([b])[0];if(c)Object.assign(b,c,{body:b.body,else:b.else});blkChanged(u)});
+
+/* ---------- AI helper (runs only inside Claude, on the viewer's own account) ---------- */
+const TN={battery:['− (negative)','+ (positive)'],cell:['−','+'],coin:['−','+'],psu:['− (black)','+ (red)'],solar:['−','+'],resistor:['leg 1','leg 2'],ind:['leg 1','leg 2'],fuse:['leg 1','leg 2'],ldr:['leg 1','leg 2'],ntc:['leg 1','leg 2'],
+ led:['anode (+, long bent leg)','cathode (−, short leg)'],diode:['anode','cathode (striped end)'],zener:['anode','cathode (striped end)'],cap:['+ leg','− leg (striped side)'],buzzer:['+','−'],
+ pot:['end 1','wiper (middle leg)','end 2'],npn:['collector','base','emitter'],pnp:['collector','base','emitter'],mosfet:['drain','gate','source'],spdt:['common (middle)','A','B'],relay:['coil 1','coil 2','COM','NO'],
+ rgb:['red','common cathode (−)','green','blue'],switch:['leg 1','leg 2'],button:['leg 1','leg 2'],bulb:['leg 1','leg 2'],motor:['terminal 1','terminal 2'],voltmeter:['COM','+ (red)'],ammeter:['COM','+ (red)']};
+function describeCircuit(){const{f}=nets(),nm=partNames(),groups={},parts=S.comps.filter(c=>c.type!=='breadboard');
+ const tname=(c,i)=>c.type==='uno'?(i<14?'pin '+i:i<20?'pin A'+(i-14):UNOP[i][0]):(TN[c.type]||[])[i]||'leg '+(i+1);
+ parts.forEach(c=>terms(c).forEach((t,i)=>{const r=f(c.id+':'+i);(groups[r]=groups[r]||[]).push(`${nm[c.id]} ${tname(c,i)}`)}));
+ const lines=parts.map(c=>`${nm[c.id]} = ${T[c.type].n}${valTxt(c)?' ('+valTxt(c)+')':''}`);
+ const joined=[],loose=[];Object.values(groups).forEach(g=>{const uniq=[...new Set(g)];if(uniq.length>1)joined.push('- '+uniq.join(' + '));else loose.push(uniq[0])});
+ return`Parts on the board:\n${lines.join('\n')||'(none)'}\n\nConnections (everything on one line is joined by wires or the same breadboard strip):\n${joined.join('\n')||'(no connections yet)'}\n\nNot connected to anything: ${loose.filter(x=>!/^U\d+ (pin|GND|5V|3\.3V)/.test(x)||/pin/.test(x)&&false).join(', ')||'none'}`}
+const AI_RULES=`You are the friendly Arduino helper inside "moosa.tv Circuit Lab", a circuit simulator used by school children (about 9 to 15 years old).
+How to talk:
+- Reply in the same language and script the child used (English, Urdu, or Roman Urdu). Short, simple sentences, like a kind teacher. Explain any new word.
+- Keep the reply under 120 words. Say what the program does and, if needed, exactly what to change on the board (which part, which leg, which pin).
+How to help:
+- Use ONLY the parts and connections listed in CIRCUIT. Never assume a wire that is not listed.
+- Check the wiring before writing code. Kindly point out problems: an LED with no resistor, an LED turned the wrong way, a part not connected back to GND, the code using a pin with nothing on it, a button that needs to go between a pin and GND, analogWrite on a pin without ~ (only 3, 5, 6, 9, 10, 11 can fade).
+- If the child's idea needs a part or wire that is missing, give simple step-by-step instructions to add it (e.g. "Connect a 220 Ω resistor from pin 9 to the LED's long leg").
+- The simulator understands: pinMode, digitalWrite, digitalRead, analogRead, analogWrite, delay, millis, tone, noTone, Serial.begin/print/println, map, constrain, random, if/else, for, while, functions, int/float/bool variables and arrays. No libraries, no classes or structs, no String methods.
+Answer with ONLY one JSON object, no other text:
+{"reply": "your message to the child", "code": "full Arduino sketch" or null, "blocks": {"setup": [...], "loop": [...]} or null}
+Give "code" or "blocks" only when the child asks for a program or a change to it; otherwise null.`;
+const AI_BLOCKS=`The child is using BLOCKS, so when you give a program, give "blocks" (not "code"). Block list format, pins are numbers 0-13 or strings "A0"-"A5":
+{"t":"write","pin":13,"v":1}  turn a pin ON (1) or OFF (0)
+{"t":"pwm","pin":9,"v":128}  brightness 0-255, only pins 3,5,6,9,10,11
+{"t":"knob","pin":9,"a":"A0"}  brightness follows a knob on an analog pin
+{"t":"wait","s":1}  {"t":"waitms","ms":100}
+{"t":"tone","pin":8,"f":440,"s":0.5}  {"t":"notone","pin":8}
+{"t":"print","text":"Hello"}  {"t":"printa","pin":"A0"}
+{"t":"repeat","n":3,"body":[...]}
+{"t":"ifpin","pin":2,"v":"pressed" or "released","body":[...],"else":[...]}  (button wired between the pin and GND)
+{"t":"ifa","pin":"A0","op":">" or "<","n":500,"body":[...],"else":[...]}
+Pins are set up automatically; "setup" runs once, "loop" repeats forever.`;
+let AIS=null,AICTL=null,AIH=[];
+const aiReady=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(null)).then(x=>{AIS=x;if(x)$('aitab').hidden=false;return x}).catch(()=>null);
+function aiMsg(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('aimsgs').append(d);$('aimsgs').scrollTop=1e9;return d}
+function aiIntro(){aiMsg('ai','Hi! Tell me in your own words what you want the Arduino to do. I can see the parts and wires on your board, so I will also tell you if a wire or pin needs fixing.\n\nAap Urdu ya Roman Urdu mein bhi likh sakte hain.');
+ $('aichips').innerHTML=['Blink the LED faster','Make the LED fade in and out','Why is my LED not working?','Beep when I press the button'].map(t=>`<button type="button">${esc(t)}</button>`).join('')}
+$('aichips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('aiq').value=b.textContent;$('aif').requestSubmit()});
+$('aiq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('aif').requestSubmit()}});
+$('aif').addEventListener('submit',async e=>{e.preventDefault();if(AICTL){AICTL.abort();return}
+ const q=$('aiq').value.trim();if(!q||!AIS)return;const u=codeU();$('aiq').value='';$('aichips').innerHTML='';aiMsg('me',q);
+ const think=aiMsg('ai','Thinking…');const blocks=u&&u.mode==='blocks';
+ const ctx=`${AI_RULES}\n${blocks?AI_BLOCKS:'The child is typing Arduino code, so when you give a program, give the full sketch in "code".'}\n\nCIRCUIT:\n${u?describeCircuit():'There is no Arduino Uno on the board yet. Tell the child to add one from Components → Microcontroller.'}\n\nCURRENT ${blocks?'BLOCKS':'CODE'}:\n${u?(blocks?JSON.stringify(u.blocks):u.code||'').slice(0,6000):'(none)'}\n\nSIMULATION: ${running?'running':'stopped'}. Status line: ${$('status').querySelector('span').textContent}\nSerial Monitor (last lines): ${SER.slice(-300)||'(empty)'}`;
+ AIH.push({role:'user',content:q});AIH=AIH.slice(-8);while(AIH[0]&&AIH[0].role!=='user')AIH.shift();
+ AICTL=new AbortController();$('aisend').textContent='Stop';
+ try{const r=await AIS.json([{role:'user',content:ctx},...AIH],{signal:AICTL.signal,cache:false});
+  const reply=String(r&&r.reply||'Here you go.');think.textContent=reply;AIH.push({role:'assistant',content:reply});
+  const nb=r&&r.blocks&&typeof r.blocks==='object'?{setup:cleanBlocks(r.blocks.setup),loop:cleanBlocks(r.blocks.loop)}:null,code=r&&typeof r.code==='string'&&r.code.trim()?r.code:null;
+  if(nb&&(nb.setup.length||nb.loop.length)||code){const pre=document.createElement('pre');pre.textContent=nb?genCode(nb):code;think.append(pre);
+   const b=document.createElement('button');b.type='button';b.className='use';b.textContent=nb?'Use these blocks':'Use this code';think.append(b);
+   b.addEventListener('click',()=>{const uu=codeU();if(!uu)return;push();if(nb){uu.blocks=nb;uu.mode='blocks';uu.code=genCode(nb)}else{uu.code=code;uu.mode='code'}save();b.textContent='Added ✓';b.disabled=true;if(running){stopProg();startProg()}setTab(nb?'blocks':'code')})}}
+ catch(err){const c=err&&err.code;think.classList.add('err');
+  think.textContent=c==='cancelled'?'Stopped.':c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'?'The AI helper is turned off for this page.':c==='rate_limited'?'Too many questions at once. Wait a minute, then try again.':'Something went wrong. Please try again.';
+  if(c==='not_granted'||c==='sampling_disabled')$('aif').hidden=true;AIH.pop()}
+ finally{AICTL=null;$('aisend').textContent='Send'}});
 const pad=n=>String(n).padStart(2,'0');
 $('run').addEventListener('click',()=>{running=!running;burnt.clear();pressed=null;if(running){ON={};DYN={};startProg()}else stopProg();clearInterval(tick);
- if(running){t0=Date.now();$('timer').textContent='00:00';tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=pad(Math.floor(s/60))+':'+pad(s%60)},500)}changed();codeState()});
+ if(running){t0=Date.now();$('timer').textContent='00:00';tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=pad(Math.floor(s/60))+':'+pad(s%60)},500)}changed()});
 const ro=new ResizeObserver(()=>setVB());ro.observe(sv);
 
 let saved=null;try{saved=JSON.parse(localStorage.getItem('circuitlab-v7')||localStorage.getItem('circuitlab-v6'))}catch(e){}
