@@ -1,6 +1,6 @@
 # moosa.tv Circuit Lab
 
-A circuit simulator for moosa.tv students that runs in the browser. Build circuits on a breadboard, press **Start Simulation**, and watch current flow. Switch to the schematic view to see the same circuit as a diagram, or program an Arduino Uno.
+A circuit simulator for moosa.tv students that runs in the browser. Build circuits on a breadboard, press **Start Simulation**, and watch current flow. Switch to the schematic view to see the same circuit as a diagram, program an Arduino Uno, or follow the **Missions** to bring electricity from a power station to your home.
 
 **Live:** https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/
 
@@ -12,13 +12,15 @@ A circuit simulator for moosa.tv students that runs in the browser. Build circui
 - **Arduino Uno.** Write a sketch in the Code panel. It runs against the circuit: `digitalWrite`, `analogWrite` (PWM), `digitalRead`, `analogRead`, `delay`, `millis`, `tone` and `Serial` all work. Output appears in the Serial Monitor.
 - **Block coding.** Programs can be built from blocks in the **Blocks** tab instead of typed. The blocks cover pins on and off, brightness, waiting, sounds, repeat, "if button pressed", "if sensor reading" and printing. Each pin menu shows what is wired to that pin, and the blocks turn into real Arduino code, which you can see in the **Code** tab.
 - **AI helper (Claude version only).** In the claude.ai copy of the lab, the **✦ AI helper** tab lets students describe what they want in English, Urdu or Roman Urdu. It reads the parts and wires on the board, writes blocks or code to match, and points out wiring mistakes such as a missing resistor or the wrong pin. It runs on the viewer's own Claude account, so on this GitHub Pages copy the tab only explains that and links to the Claude version.
+- **Missions: power station to your home.** Press **Missions** for four guided missions. Students light up a home with a pole transformer, then find out why a 230 V line wastes almost half its power over 100 km. Next they use a step-up transformer and a grid substation to feed a town 300 km away, and finally they build the whole grid themselves. Each mission ticks off its goals live and explains the idea once it is complete.
 - **Mobile.** On phones the board fills the screen. Parts open from **+ Parts**, other tools sit in the **⋯** menu, and you can pinch to zoom.
 
-## Parts (30)
+## Parts (37)
 
 | Category | Parts |
 |---|---|
 | Power | 9V Battery, AA Battery, Coin Cell, DC Power Supply, Solar Cell |
+| Power grid | Power Station (11 kV), Step-up Transformer (11 → 132 kV), Grid Substation (132 → 11 kV), Pole Transformer (11 kV → 230 V), Power Line (10–300 km), Your Home, Town |
 | Microcontroller | Arduino Uno |
 | Passive | Resistor, Potentiometer, Capacitor, Inductor, Photoresistor (LDR), Thermistor (NTC), Fuse |
 | Semiconductors | Diode, Zener Diode, NPN Transistor, PNP Transistor, N-MOSFET |
@@ -26,6 +28,10 @@ A circuit simulator for moosa.tv students that runs in the browser. Build circui
 | Output | LED, RGB LED, Light Bulb, DC Motor, Buzzer |
 | Measure | Voltmeter, Ammeter |
 | Prototyping | Breadboard |
+
+## How the power grid is simulated
+
+Voltages are AC RMS values, solved as a steady state. Transformers are ideal, with a 1% winding loss, and each wire of a power line has 0.1 Ω per km. Parts burn out if they get far more voltage than they are made for, and a transformer burns if it is wired backwards.
 
 ## Arduino sketch support
 

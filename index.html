@@ -97,6 +97,30 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
 .ch span{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch span.err{color:#d23c3c}.ch span.ok{color:#248a3d}
 .ch{flex-wrap:wrap}
+.mis{position:absolute;top:12px;right:12px;width:340px;max-height:calc(100% - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.14);z-index:12}
+.mis h2{font-size:18px;margin:6px 0 6px}
+.mis p{font-size:14px;line-height:1.5;margin:0 0 10px;color:var(--ink)}
+.mhd{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.tb:has(#tidy:not([hidden])) #misb .lbl{display:none}
+.mhd .grow{flex:1}.mhd .x{position:static;flex:none;margin:-6px -6px -6px 0}.mhd .lk{border:0;background:none;color:var(--mut);font:inherit;cursor:pointer;padding:4px 0;text-transform:uppercase;letter-spacing:.06em}
+.goals{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:7px}
+.goals li{display:flex;gap:8px;font-size:14px;font-weight:600;align-items:flex-start}
+.goals li::before{content:'';flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;margin-top:1px}
+.goals li.ok::before{background:var(--go);border-color:var(--go);content:'✓';color:#fff;font-size:11px;display:grid;place-items:center;line-height:1}
+.mlive{display:grid;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
+.mlive div{display:flex;justify-content:space-between;gap:10px}.mlive span{color:var(--mut)}
+.mnote{color:var(--mut)!important}
+.mwin{background:color-mix(in srgb,var(--go) 14%,var(--panel));border:1px solid var(--go);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.mwin p{margin:4px 0 0!important}
+.mhint{background:var(--bg);border-left:3px solid var(--sel);padding:8px 10px;border-radius:6px;font-size:13px!important}
+.mrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;margin-top:8px;cursor:pointer;font:inherit}
+.mrow b{font-size:14px}.mrow small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.4}
+.mn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;font-weight:800;font-size:13px}
+.mn.ok{background:var(--go);color:#fff}
+.macts{display:flex;gap:8px;flex-wrap:wrap}
+.macts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer;font-size:14px}
+.macts .pri{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.steam{animation:stm 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes stm{0%{transform:translateY(4px) scale(.7);opacity:.85}100%{transform:translateY(-16px) scale(1.25);opacity:0}}
 .ctabs button{min-height:32px;font-size:14px;padding:0 10px}
 .cbody{flex:1;min-height:0;display:flex;flex-direction:column}
 .blk{flex:1;min-height:0;overflow:auto;padding:10px 12px 14px}
@@ -156,8 +180,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
 .sval{font-size:13px;fill:var(--mut)}
 .srd{font-size:13px;font-weight:600;fill:#248a3d}
 #rub{fill:none;stroke:var(--sel);stroke-width:4;stroke-dasharray:7 6;stroke-linecap:round;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.flow,.sflow{display:none}.spin,.badge i,.buzz{animation:none}}
-@media(max-width:1800px){.tb .lbl{display:none}.tool{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.flow,.sflow{display:none}.spin,.badge i,.buzz,.steam{animation:none}}
+@media(max-width:1800px){.tb .lbl:not(#misb .lbl){display:none}.tool{padding:0 10px}}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 .mob,.rs{display:none}
 .fab{position:absolute;left:12px;bottom:12px;display:none;align-items:center;gap:6px;min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--brand);color:var(--onbrand);font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
@@ -167,6 +191,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
 .menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 .menu .mh{font-size:13px;color:var(--mut);padding:4px 12px}
 @media(max-width:700px){
+ .mis{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46svh;z-index:19}
+ #misb .lbl{display:none}
  header.band p,.snote,.badge{display:none}
  header.band{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:8px}
  main.band{padding:0}
@@ -235,6 +261,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
         <button class="tool" id="tidy" type="button" hidden title="Auto-arrange schematic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg>Arrange</button>
         <span class="sp"></span>
         <span class="badge" id="badge"><i></i>Simulating <b id="timer">00:00</b></span>
+        <button class="tool keep" id="misb" type="button" title="Missions: power station to your home" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="lbl">Missions</span></button>
         <button class="tool keep" id="codeb" type="button" title="Arduino code" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="lbl">Code</span></button>
         <button class="run" id="run" type="button"></button>
         <button class="tool mob" id="more" type="button" aria-label="More actions" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
@@ -253,6 +280,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
           <div id="serw"><div class="serh">Serial Monitor<button type="button" id="serc">Clear</button></div>
           <pre id="ser" aria-live="polite"></pre></div>
         </div>
+        <div class="mis" id="mis" hidden></div>
         <div class="menu" id="menu" hidden></div>
         <button class="fab" id="fab" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Parts</button>
         <div class="zoom"><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zf" type="button">Fit</button><button id="zi" type="button" aria-label="Zoom in">+</button></div>
@@ -272,17 +300,24 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
 <script>
 {
 const RS=10,BULB_R=30,BULB_P=1.2,MOTOR_R=20,RZ=2,RBE=10,BETA=100,RSAT=2,RELAY_R=70,DT=.05;
-const SRCV={battery:c=>[c.v,.5],cell:()=>[1.5,.3],coin:()=>[3,15],psu:c=>[c.v,.05],solar:c=>[5*c.p,50]};
+const SRCV={battery:c=>[c.v,.5],cell:()=>[1.5,.3],coin:()=>[3,15],psu:c=>[c.v,.05],solar:c=>[5*c.p,50],station:()=>[11000,.12]};
 const isSrc=c=>!!c&&c.type in SRCV;
 const ldrR=c=>10**(6-3.7*c.p),ntcR=c=>1e4*Math.exp(3950*(1/(c.p+273.15)-1/298.15));
 let DYN={},NEXT=[],ON={},dynT=null,AC=null,OSC=null,TOSC=null,IO={},PROG=null,progT=null,PWMB=null,VV=null,SER='';
-const CATS=[['power','Power'],['mcu','Microcontroller'],['passive','Passive'],['semi','Semiconductors'],['input','Switches & control'],['output','Output'],['meter','Measure'],['proto','Prototyping']];
+const CATS=[['power','Power'],['grid','Power grid'],['mcu','Microcontroller'],['passive','Passive'],['semi','Semiconductors'],['input','Switches & control'],['output','Output'],['meter','Measure'],['proto','Prototyping']];
 const T={
  battery:{cat:'power',n:'9V Battery',d:'BAT',v:9,h:'The voltage source. Current leaves the + terminal, goes round the circuit and returns to −.'},
  cell:{cat:'power',n:'AA Battery',d:'BAT',h:'One 1.5 V cell in a holder. Two in series give 3 V.'},
  coin:{cat:'power',n:'Coin Cell',d:'BAT',h:'A 3 V CR2032 cell. Its internal resistance is high (about 15 Ω), so it cannot push much current.'},
  psu:{cat:'power',n:'DC Power Supply',d:'PSU',v:5,h:'A bench supply. Choose the output voltage; the screen shows the voltage and the current it delivers.'},
  solar:{cat:'power',n:'Solar Cell',d:'PV',p:.8,h:'Turns light into electricity. More sunlight gives more voltage and current (up to 5 V, 100 mA).'},
+ station:{cat:'grid',n:'Power Station',d:'G',h:'Its generators make 11,000 V (11 kV) AC. That is far too high to use in a home directly.'},
+ stepup:{cat:'grid',n:'Step-up Transformer',d:'T',h:'Raises 11 kV to 132 kV so power can travel far with very little loss. Left side: 11 kV in. Right side: 132 kV out.'},
+ substation:{cat:'grid',n:'Grid Substation',d:'T',h:'Near a town it lowers 132 kV back to 11 kV. Left side: 132 kV in. Right side: 11 kV out.'},
+ pole:{cat:'grid',n:'Pole Transformer',d:'T',h:'The transformer on the pole in your street. It lowers 11 kV to the 230 V used at home. Left side: 11 kV in. Right side: 230 V out.'},
+ line:{cat:'grid',n:'Power Line',d:'TL',v:100,h:'Two long wires on pylons. Every kilometre of wire has a little resistance, so some power turns into heat on the way. Choose how long it is.'},
+ home:{cat:'grid',n:'Your Home',d:'H',v:2000,h:'Lights, fans and a fridge, all made for 230 V. Much more voltage burns them; much less makes them dim and weak.'},
+ town:{cat:'grid',n:'Town',d:'TN',v:500,h:'A whole town of homes and shops, fed at 11 kV. Choose how many homes it has (each uses about 2 kW).'},
  uno:{cat:'mcu',n:'Arduino Uno',d:'U',h:'A microcontroller board you program. Press Code to write the sketch, then Start. Pins 0–13 are digital (~3, 5, 6, 9, 10, 11 can fade with analogWrite); A0–A5 read voltages from 0 to 5 V. USB powers it while the simulation runs.'},
  resistor:{cat:'passive',n:'Resistor',d:'R',v:220,h:'Limits current. Ohm\'s law: current = voltage ÷ resistance. The coloured bands show its value.'},
  pot:{cat:'passive',n:'Potentiometer',d:'RV',v:1000,p:.5,h:'A resistor with a knob. The middle leg slides along it, so turning the knob changes the resistance.'},
@@ -310,12 +345,14 @@ const T={
  breadboard:{cat:'proto',n:'Breadboard',h:'The five holes in each numbered column (a–e, f–j) are joined. The long rails along the edges carry + and −. Hover a hole to see what it joins.'}};
 const UNOP=[['D0',220,-180],['D1',200,-180],['D2',180,-180],['D3',160,-180],['D4',140,-180],['D5',120,-180],['D6',100,-180],['D7',80,-180],['D8',40,-180],['D9',20,-180],['D10',0,-180],['D11',-20,-180],['D12',-40,-180],['D13',-60,-180],['A0',20,180],['A1',40,180],['A2',60,180],['A3',80,180],['A4',100,180],['A5',120,180],['GND',-80,-180],['5V',-80,180],['3.3V',-100,180],['GND',-60,180],['GND',-40,180]];
 const UG=20,U5=21,U3=22,UGND=[20,23,24],PWM=[3,5,6,9,10,11];
-const TERM={uno:UNOP.map(([,x,y])=>[x,y]),battery:[[80,20],[80,-20]],cell:[[-20,40],[20,40]],coin:[[-20,20],[20,20]],psu:[[-20,60],[20,60]],solar:[[-20,60],[20,60]],resistor:[[-40,0],[40,0]],cap:[[0,20],[20,20]],ind:[[-40,0],[40,0]],ldr:[[-20,20],[20,20]],ntc:[[-20,20],[20,20]],fuse:[[-40,0],[40,0]],diode:[[-40,0],[40,0]],zener:[[-40,0],[40,0]],npn:[[20,20],[0,20],[-20,20]],pnp:[[20,20],[0,20],[-20,20]],mosfet:[[0,20],[-20,20],[20,20]],led:[[0,20],[20,20]],rgb:[[-20,20],[0,20],[20,20],[40,20]],bulb:[[-20,40],[20,40]],switch:[[-20,20],[20,20]],spdt:[[0,20],[-20,20],[20,20]],button:[[-20,20],[20,20]],relay:[[-40,40],[-20,40],[20,40],[40,40]],pot:[[-20,20],[0,20],[20,20]],motor:[[-20,40],[20,40]],buzzer:[[-20,20],[20,20]],ammeter:[[-20,60],[20,60]],voltmeter:[[-20,60],[20,60]]};
-const BOX={uno:[-284,-204,548,408],battery:[-72,-42,154,84],cell:[-48,-18,96,62],coin:[-26,-32,52,56],psu:[-62,-58,124,122],solar:[-52,-62,104,126],resistor:[-42,-12,84,24],cap:[-8,-48,36,72],ind:[-42,-14,84,28],ldr:[-22,-26,44,50],ntc:[-22,-26,44,50],fuse:[-42,-10,84,20],diode:[-42,-9,84,18],zener:[-42,-9,84,18],npn:[-24,-30,48,54],pnp:[-24,-30,48,54],mosfet:[-24,-52,48,76],led:[-8,-34,36,56],rgb:[-24,-36,68,60],bulb:[-28,-58,56,100],switch:[-32,-16,64,38],spdt:[-32,-26,64,50],button:[-26,-22,52,44],relay:[-52,-42,104,86],pot:[-26,-38,52,60],motor:[-34,-38,68,80],buzzer:[-26,-30,52,54],ammeter:[-38,-58,76,120],voltmeter:[-38,-58,76,120]};
-const STERM=t=>({uno:UNOP.map(([n],i)=>i<14?[-80,-130+20*i]:i<20?[80,-130+20*(i-14)]:i===U5?[80,10]:i===U3?[80,30]:[80,70]),pot:[[-40,0],[0,-40],[40,0]],npn:[[20,-40],[-40,0],[20,40]],pnp:[[20,40],[-40,0],[20,-40]],mosfet:[[20,-40],[-40,0],[20,40]],spdt:[[-40,0],[40,-20],[40,20]],rgb:[[-40,-20],[40,0],[-40,0],[-40,20]],relay:[[-40,-20],[-40,20],[40,-20],[40,20]]})[t]||[[-40,0],[40,0]];
+const TERM={uno:UNOP.map(([,x,y])=>[x,y]),battery:[[80,20],[80,-20]],cell:[[-20,40],[20,40]],coin:[[-20,20],[20,20]],psu:[[-20,60],[20,60]],solar:[[-20,60],[20,60]],resistor:[[-40,0],[40,0]],cap:[[0,20],[20,20]],ind:[[-40,0],[40,0]],ldr:[[-20,20],[20,20]],ntc:[[-20,20],[20,20]],fuse:[[-40,0],[40,0]],diode:[[-40,0],[40,0]],zener:[[-40,0],[40,0]],npn:[[20,20],[0,20],[-20,20]],pnp:[[20,20],[0,20],[-20,20]],mosfet:[[0,20],[-20,20],[20,20]],led:[[0,20],[20,20]],rgb:[[-20,20],[0,20],[20,20],[40,20]],bulb:[[-20,40],[20,40]],switch:[[-20,20],[20,20]],spdt:[[0,20],[-20,20],[20,20]],button:[[-20,20],[20,20]],relay:[[-40,40],[-20,40],[20,40],[40,40]],pot:[[-20,20],[0,20],[20,20]],motor:[[-20,40],[20,40]],buzzer:[[-20,20],[20,20]],ammeter:[[-20,60],[20,60]],voltmeter:[[-20,60],[20,60]],station:[[120,-20],[120,20]],stepup:[[-60,-20],[-60,20],[60,-20],[60,20]],substation:[[-60,-20],[-60,20],[60,-20],[60,20]],pole:[[-60,-20],[-60,20],[60,-20],[60,20]],line:[[-140,-20],[-140,20],[140,-20],[140,20]],home:[[-80,-20],[-80,20]],town:[[-140,-20],[-140,20]]};
+const XF={stepup:[11000,132000,5e6],substation:[132000,11000,5e6],pole:[11000,230,1e5]},LINE_R=.1;
+const BOX={uno:[-284,-204,548,408],battery:[-72,-42,154,84],cell:[-48,-18,96,62],coin:[-26,-32,52,56],psu:[-62,-58,124,122],solar:[-52,-62,104,126],resistor:[-42,-12,84,24],cap:[-8,-48,36,72],ind:[-42,-14,84,28],ldr:[-22,-26,44,50],ntc:[-22,-26,44,50],fuse:[-42,-10,84,20],diode:[-42,-9,84,18],zener:[-42,-9,84,18],npn:[-24,-30,48,54],pnp:[-24,-30,48,54],mosfet:[-24,-52,48,76],led:[-8,-34,36,56],rgb:[-24,-36,68,60],bulb:[-28,-58,56,100],switch:[-32,-16,64,38],spdt:[-32,-26,64,50],button:[-26,-22,52,44],relay:[-52,-42,104,86],pot:[-26,-38,52,60],motor:[-34,-38,68,80],buzzer:[-26,-30,52,54],ammeter:[-38,-58,76,120],voltmeter:[-38,-58,76,120],station:[-112,-104,240,190],stepup:[-64,-76,128,140],substation:[-64,-76,128,140],pole:[-64,-90,128,160],line:[-144,-92,288,140],home:[-84,-88,160,142],town:[-144,-98,288,152]};
+const STERM=t=>({uno:UNOP.map(([n],i)=>i<14?[-80,-130+20*i]:i<20?[80,-130+20*(i-14)]:i===U5?[80,10]:i===U3?[80,30]:[80,70]),pot:[[-40,0],[0,-40],[40,0]],npn:[[20,-40],[-40,0],[20,40]],pnp:[[20,40],[-40,0],[20,-40]],mosfet:[[20,-40],[-40,0],[20,40]],spdt:[[-40,0],[40,-20],[40,20]],rgb:[[-40,-20],[40,0],[-40,0],[-40,20]],relay:[[-40,-20],[-40,20],[40,-20],[40,20]],stepup:[[-40,-20],[-40,20],[40,-20],[40,20]],substation:[[-40,-20],[-40,20],[40,-20],[40,20]],pole:[[-40,-20],[-40,20],[40,-20],[40,20]],line:[[-40,-20],[-40,20],[40,-20],[40,20]]})[t]||[[-40,0],[40,0]];
 const LEDC={red:['#ff3b30',1.8,'Red'],yellow:['#ffcc00',2.0,'Yellow'],green:['#22c55e',2.1,'Green'],blue:['#2f7bff',3.0,'Blue'],white:['#f4f4f4',3.0,'White']};
 const WCOL=['#d42a2a','#222222','#2f6fdf','#22a06b','#f08c2b','#f2c230','#f2f2f2'];
 const BAND=['#151515','#7b3f00','#d62828','#f77f00','#fcbf49','#2a9d3a','#1d4ed8','#7c3aed','#8a8a8a','#fafafa'];
+document.getElementById('defs').insertAdjacentHTML('beforeend','<linearGradient id="gXf" x1="0" x2="1"><stop offset="0" stop-color="#6f7881"/><stop offset=".45" stop-color="#bcc4cb"/><stop offset="1" stop-color="#66707a"/></linearGradient><linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf1"/><stop offset="1" stop-color="#c7cdd3"/></linearGradient>');
 document.getElementById('defs').insertAdjacentHTML('beforeend',Object.entries(LEDC).map(([k,[c]])=>`<radialGradient id="gl-${k}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".4" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join(''));
 const HOLES=(()=>{const a=[];for(let c=0;c<30;c++){const x=40+c*20;for(let j=0;j<5;j++){a.push([x,80+j*20,'T'+c]);a.push([x,220+j*20,'B'+c])}if(c%6!==2)a.push([x,20,'N0'],[x,40,'P0'],[x,340,'N1'],[x,360,'P1'])}return a})();
 const BBART=(()=>{let h='',l='';HOLES.forEach(([x,y])=>{h+=`M${x-3.5} ${y-3.5}h7v7h-7z`;l+=`M${x-2.5} ${y+3.5}h7v1.4h-7zM${x+3.5} ${y-2.5}h1.4v7h-1.4z`});let t='';
@@ -323,6 +360,7 @@ const BBART=(()=>{let h='',l='';HOLES.forEach(([x,y])=>{h+=`M${x-3.5} ${y-3.5}h7
  'abcdefghij'.split('').forEach((r,j)=>{const y=(j<5?80+j*20:220+(j-5)*20)+3.5;t+=`<text x="22" y="${y}" text-anchor="middle">${r}</text><text x="638" y="${y}" text-anchor="middle">${r}</text>`});
  [[20,'−','#3b6fd8'],[40,'+','#d64545'],[340,'−','#3b6fd8'],[360,'+','#d64545']].forEach(([y,s,c])=>t+=`<text x="16" y="${y+5}" fill="${c}" font-size="15" font-weight="700" text-anchor="middle">${s}</text>`);
  return `<rect width="660" height="380" rx="10" fill="url(#gBB)" stroke="#c4c9c6"/><rect x="0" y="372" width="660" height="8" rx="4" fill="#000" opacity=".06"/><rect x="4" y="62" width="652" height="256" fill="#f3f4f3" opacity=".7"/><rect x="20" y="182" width="620" height="16" rx="3" fill="#cfd3d1"/><rect x="20" y="182" width="620" height="4" rx="2" fill="#000" opacity=".08"/><path d="M30 6H630M30 328H630" stroke="#3b6fd8" stroke-width="2"/><path d="M30 54H630M30 374H630" stroke="#d64545" stroke-width="2"/><path d="${l}" fill="#fff" opacity=".9"/><path d="${h}" fill="#3a3f3e"/><g font-size="10" fill="#8b918e">${t}</g>`})();
+const GRIDP=[['station',140,260],['stepup',440,260],['line',760,260,0,{v:300}],['substation',1080,260],['town',1440,160],['pole',1260,520],['home',1580,520]];
 const EX=[
  {n:'LED and resistor',c:[['breadboard',360,160],['battery',180,340,0,{v:9}],['switch',500,260,0,{v:true}],['resistor',560,300,0,{v:330}],['led',600,260,0,{v:'red'}],['voltmeter',1080,240]],
   w:[[[1,1],['h',400,200],0,[[320,320],[320,200]]],[[1,0],['h',400,500],1,[[300,360],[300,500]]],[['h',480,200],['h',480,240],0],[['h',620,320],['h',620,500],1],[[5,1],['h',600,320],0,[[1100,346],[600,346]]],[[5,0],['h',620,300],1,[[1060,354],[620,354]]]]},
@@ -367,10 +405,11 @@ let S={comps:[],wires:[],n:0},sel=null,pend=null,drag=null,pan=null,running=fals
 const $=id=>document.getElementById(id),sv=$('sv'),isMob=()=>matchMedia('(max-width:700px)').matches;
 const snap=v=>Math.round(v/20)*20,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fmtR=r=>r>=1e6?+(r/1e6).toFixed(2)+' MΩ':r>=1e3?+(r/1e3).toFixed(2)+' kΩ':+(+r).toFixed(1)+' Ω';
-const fmtV=v=>(Math.abs(v)<.005?0:v).toFixed(2)+' V';
+const fmtV=v=>Math.abs(v)>=1000?(v/1000).toFixed(Math.abs(v)>=1e4?1:2)+' kV':(Math.abs(v)<.005?0:v).toFixed(2)+' V';
+const gV=v=>{const a=Math.abs(v);return a>=1000?(a/1000).toFixed(a>=1e5?0:1)+' kV':Math.round(a)+' V'};
 const fmtI=i=>{const a=Math.abs(i);return a<1e-6?'0 mA':a<1?(i*1000).toFixed(a<.01?2:1)+' mA':i.toFixed(2)+' A'};
-const fmtP=p=>Math.abs(p)<1?(p*1000).toFixed(1)+' mW':p.toFixed(2)+' W';
-const valTxt=c=>({battery:c.v+' V',cell:'1.5 V',coin:'3 V',psu:c.v+' V',solar:Math.round(c.p*100)+'% sun',resistor:fmtR(c.v),cap:c.v+' µF',ind:c.v>=1000?c.v/1000+' H':c.v+' mH',ldr:Math.round(c.p*100)+'% light',ntc:c.p+' °C',fuse:c.v+' A',diode:'1N4007',zener:c.v+' V',npn:'2N3904',pnp:'2N3906',mosfet:'IRLZ44N',led:c.v&&LEDC[c.v]?LEDC[c.v][2]+' LED':'',pot:fmtR(c.v),switch:c.v?'on':'off',spdt:c.v?'A':'B',bulb:'6 V lamp',motor:'DC motor',relay:'5 V',uno:''})[c.type]||'';
+const fmtP=p=>Math.abs(p)>=1e6?(p/1e6).toFixed(2)+' MW':Math.abs(p)>=1000?(p/1000).toFixed(1)+' kW':Math.abs(p)<1?(p*1000).toFixed(1)+' mW':Math.abs(p)>=100?p.toFixed(0)+' W':p.toFixed(2)+' W';
+const valTxt=c=>({battery:c.v+' V',cell:'1.5 V',coin:'3 V',psu:c.v+' V',solar:Math.round(c.p*100)+'% sun',resistor:fmtR(c.v),cap:c.v+' µF',ind:c.v>=1000?c.v/1000+' H':c.v+' mH',ldr:Math.round(c.p*100)+'% light',ntc:c.p+' °C',fuse:c.v+' A',diode:'1N4007',zener:c.v+' V',npn:'2N3904',pnp:'2N3906',mosfet:'IRLZ44N',led:c.v&&LEDC[c.v]?LEDC[c.v][2]+' LED':'',pot:fmtR(c.v),switch:c.v?'on':'off',spdt:c.v?'A':'B',bulb:'6 V lamp',motor:'DC motor',relay:'5 V',uno:'',station:'11 kV',stepup:'11 → 132 kV',substation:'132 → 11 kV',pole:'11 kV → 230 V',line:c.v+' km',home:fmtP(+c.v||0),town:c.v+' homes'})[c.type]||'';
 const BLINK=`// Blink: switch the LED on pin 13 on and off every second
 void setup() {
   pinMode(13, OUTPUT);
@@ -389,19 +428,64 @@ function push(s){hist.push(s||snapshot());if(hist.length>80)hist.shift()}
 function save(){try{localStorage.setItem('circuitlab-v7',snapshot())}catch(e){}}
 const byId=id=>S.comps.find(c=>c.id===id);
 const rotP=(x,y,r)=>{const a=r*Math.PI/180,co=Math.round(Math.cos(a)),si=Math.round(Math.sin(a));return[x*co-y*si,x*si+y*co]};
+EX.push({n:'Power grid: station to your home',c:GRIDP,w:[[[0,0],[1,0],0],[[0,1],[1,1],1],[[1,2],[2,0],0],[[1,3],[2,1],1],[[2,2],[3,0],0],[[2,3],[3,1],1],[[3,2],[4,0],0,[[1180,240],[1180,140]]],[[3,3],[4,1],1,[[1240,280],[1240,180]]],[[3,2],[5,0],0,[[1180,240],[1180,500]]],[[3,3],[5,1],1,[[1160,280],[1160,540]]],[[5,2],[6,0],0],[[5,3],[6,1],1]]});
 function terms(c){if(c.type==='breadboard')return HOLES.map(h=>({x:c.x+h[0],y:c.y+h[1],s:h[2]}));return TERM[c.type].map(([x,y])=>{const[a,b]=rotP(x,y,c.r);return{x:c.x+a,y:c.y+b}})}
 function sterms(c){const s=c.s;return STERM(c.type).map(([x,y])=>{const[a,b]=rotP(x,y,s.r),[dx,dy]=rotP(...(Math.abs(x)>=Math.abs(y)?[Math.sign(x),0]:[0,Math.sign(y)]),s.r);return{x:s.x+a,y:s.y+b,dx,dy}})}
 const tOf=k=>{const[id,i]=k.split(':'),c=byId(id);return c&&terms(c)[+i]};
 const P=c=>view==='sch'&&c.s?c.s:c;
 function add(type,x,y,r=0,o={}){const c={id:'c'+(++S.n),type,x,y,r};if(type!=='breadboard'){if('v'in T[type])c.v=T[type].v;if('p'in T[type])c.p=T[type].p}if(type==='uno'){c.mode='blocks';c.blocks=JSON.parse(JSON.stringify(BLINKB));c.code=genCode(c.blocks)}Object.assign(c,o);if(type==='uno'&&o.code)c.mode='code';fit(c);S.comps.push(c);return c}
 function fit(c,o=c){if(c.type==='breadboard'){o.x=clamp(snap(o.x),-200,1800);o.y=clamp(snap(o.y),-200,1200)}else{o.x=clamp(snap(o.x),-200,2200);o.y=clamp(snap(o.y),-200,1600)}}
-function loadEx(i){push();S={comps:[],wires:[],n:0};burnt.clear();DYN={};ON={};const E=EX[i],cs=E.c.map(a=>add(...a)),bb=cs.find(c=>c.type==='breadboard');
+function loadEx(i){loadSetup(EX[i])}
+function loadSetup(E){push();S={comps:[],wires:[],n:0};burnt.clear();DYN={};ON={};const cs=E.c.map(a=>add(...a)),bb=cs.find(c=>c.type==='breadboard');
  const end=e=>{if(e[0]==='h'){const j=HOLES.findIndex(h=>bb.x+h[0]===e[1]&&bb.y+h[1]===e[2]);if(j<0)throw new Error('no hole '+e);return bb.id+':'+j}return cs[e[0]].id+':'+e[1]};
  E.w.forEach(([a,b,col,pts])=>S.wires.push({id:'w'+(++S.n),a:end(a),b:end(b),col:WCOL[col],pts:pts||[]}));sel=null;pend=null;layoutSch(true);changed();fitView()}
 
 /* ---------- realistic artwork ---------- */
+const gtag=(r,y)=>r&&r.tag?`<g transform="translate(0 ${y})"><rect x="${-r.tag.length*3.4-8}" y="-11" width="${r.tag.length*6.8+16}" height="22" rx="11" fill="#1d1d1f" opacity=".88"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${r.tag}</text></g>`:'';
 function body(c,R){const r=R&&R[c.id],dead=burnt.has(c.id),cr=x=>`transform="rotate(${-(c.r||0)} ${x} 0)"`;
- switch(c.type){
+  switch(c.type){
+ case'station':{const on=r&&!dead&&Math.abs(r.i)>1e-3;let h=`<rect x="-110" y="44" width="220" height="34" rx="6" fill="#9aa48c"/><rect x="-110" y="44" width="220" height="6" rx="3" fill="#fff" opacity=".18"/>`;
+  h+=`<path d="M48 46C58 14 58 -22 50 -64H98C90 -22 90 14 100 46Z" fill="url(#gWall)" stroke="#8a939b" stroke-width="1.5"/><path d="M52 -50H96" stroke="#8a939b" stroke-width="1.2"/>`;
+  if(on)h+=[0,1,2].map(j=>`<ellipse class="steam" style="animation-delay:${j*.8}s" cx="${66+j*8}" cy="-76" rx="${14+j*3}" ry="9" fill="#fff" opacity=".8"/>`).join('');
+  h+=`<rect x="-104" y="-28" width="140" height="74" fill="url(#gWall)" stroke="#8a939b" stroke-width="1.5"/><path d="M-108 -28L-34 -60L40 -28Z" fill="#8f9aa4" stroke="#737d86" stroke-width="1.5"/>`;
+  for(let k=0;k<5;k++)h+=`<rect x="${-94+k*26}" y="-14" width="16" height="20" rx="2" fill="${on?'#ffd54a':'#5b6875'}" opacity="${on?.9:1}"/>`;
+  h+=`<rect x="-92" y="14" width="116" height="22" rx="4" fill="#1d1d1f"/><text x="-34" y="29" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" letter-spacing="1">POWER STATION</text>`;
+  h+=`<rect x="76" y="-34" width="22" height="70" rx="4" fill="#3d4349"/><text transform="translate(91 1) rotate(-90)" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" letter-spacing=".5">11 kV</text>`;
+  h+=[-20,20].map(y=>`<path d="M98 ${y}H120" stroke="#2b2f33" stroke-width="5" stroke-linecap="round"/><circle cx="104" cy="${y}" r="4" fill="#d9d2c3" stroke="#8a8172"/>`).join('');
+  if(dead)h+=`<text x="-34" y="-70" text-anchor="middle" font-size="13" font-weight="800" fill="#d23c3c">TRIPPED</text>`;
+  return h+gtag(r,94)}
+ case'stepup':case'substation':case'pole':{const[vi,vo]=XF[c.type],up=vo>vi;let h='';
+  const bush=(x,y,d)=>`<path d="M${x} ${y}H${x+20*d}" stroke="#2b2f33" stroke-width="4" stroke-linecap="round"/>`+[0,1,2].map(j=>`<rect x="${x+d*(3+j*5)-(d<0?3:0)}" y="${y-7}" width="3" height="14" rx="1.5" fill="#cfc6b3" stroke="#8a8172" stroke-width=".8"/>`).join('');
+  if(c.type==='pole'){h+=`<rect x="-5" y="-88" width="10" height="150" rx="3" fill="#8b5a2b"/><rect x="-5" y="-88" width="3" height="150" fill="#fff" opacity=".15"/><rect x="-44" y="-80" width="88" height="7" rx="2" fill="#6d4522"/>`+[-36,0,36].map(x=>`<rect x="${x-3}" y="-90" width="6" height="10" rx="2" fill="#cfc6b3"/>`).join('');
+   h+=`<rect x="-26" y="-50" width="52" height="64" rx="12" fill="url(#gXf)" stroke="#59626b" stroke-width="1.5"/><path d="M-26 -36H26M-26 0H26" stroke="#59626b" stroke-width="1.2"/>`}
+  else{if(c.type==='substation')h+=`<rect x="-50" y="-58" width="100" height="112" rx="4" fill="none" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+   h+=`<rect x="-40" y="-40" width="80" height="80" rx="6" fill="url(#gXf)" stroke="#59626b" stroke-width="1.5"/>`+[-28,-18,-8,2,12,22].map(x=>`<rect x="${x}" y="-36" width="5" height="72" rx="2" fill="#000" opacity=".12"/>`).join('')}
+  h+=bush(-40,-20,-1)+bush(-40,20,-1)+bush(40,-20,1)+bush(40,20,1);
+  h+=`<rect x="-30" y="${c.type==='pole'?-68:-70}" width="60" height="16" rx="3" fill="#1d1d1f"/><text x="0" y="${c.type==='pole'?-56.5:-58.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" letter-spacing=".5">${c.type==='stepup'?'STEP-UP':c.type==='substation'?'SUBSTATION':'POLE'}</text>`;
+  h+=`<path d="${up?'M0 22V-12M-8 -4L0 -12L8 -4':'M0 -12V22M-8 14L0 22L8 14'}" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  h+=`<text x="-60" y="${c.type==='pole'?52:58}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#59626b">${gV(vi)} in</text><text x="60" y="${c.type==='pole'?52:58}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#59626b">${gV(vo)} out</text>`;
+  if(dead)h+=`<path d="M-22 -22L22 22M22 -22L-22 22" stroke="#d23c3c" stroke-width="5" stroke-linecap="round"/>`;
+  return h+gtag(r,c.type==='pole'?68:72)}
+ case'line':{const lf=r&&!dead?r.lf||0:0,glow=lf>.15?'#ff3b30':lf>.02?'#ff9500':null,on=r&&!dead&&r.i>1e-4;let h='';
+  const tower=x=>`<path d="M${x-14} 40L${x} -74L${x+14} 40M${x-11} 16H${x+11}M${x-8} -12H${x+8}M${x-5} -40H${x+5}M${x-12} 40L${x+8} -12M${x+12} 40L${x-8} -12M${x-7} -12L${x+4} -40M${x+7} -12L${x-4} -40" stroke="#6b737b" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M${x-26} -62H${x+26}M${x-20} -48H${x+20}" stroke="#6b737b" stroke-width="3" stroke-linecap="round"/>`;
+  h+=`<rect x="-130" y="38" width="260" height="6" rx="3" fill="#9aa48c" opacity=".6"/>`+tower(-90)+tower(90);
+  [[-62,-20],[-48,20]].forEach(([y,ty])=>{const d=`M-140 ${ty}C-130 ${ty} -116 ${y} -110 ${y}Q-90 ${y+2} -70 ${y}Q0 ${y+26} 70 ${y}Q90 ${y+2} 110 ${y}C116 ${y} 130 ${ty} 140 ${ty}`;
+   if(glow)h+=`<path d="${d}" fill="none" stroke="${glow}" stroke-width="${4+10*Math.min(lf,.5)}" opacity=".45" stroke-linecap="round"/>`;
+   h+=`<path d="${dead&&y===-62?'M-140 -20C-130 -20 -116 -62 -110 -62Q-90 -60 -70 -62Q-30 -40 -14 8':d}" fill="none" stroke="${glow&&lf>.15?'#c0392b':'#2b2f33'}" stroke-width="2.6" stroke-linecap="round"/>`});
+  h+=`<rect x="-34" y="12" width="68" height="20" rx="10" fill="#fff" stroke="#c4c9ce"/><text x="0" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#3d4349">${c.v} km</text>`;
+  return h+gtag(r,60)}
+ case'home':{const v=r&&!dead?Math.abs(r.v):0,b=Math.min(1,(v/230)**2);let h='';
+  h+=`<rect x="-78" y="-22" width="18" height="44" rx="3" fill="#3d4349"/><text x="-69" y="34" text-anchor="middle" font-size="7" font-weight="800" fill="#3d4349">METER</text><rect x="-75" y="-14" width="12" height="8" rx="1" fill="${v>1?'#b7f5c4':'#9aa0a6'}"/>`;
+  h+=`<rect x="-56" y="-28" width="118" height="74" fill="#f2e6cf" stroke="#9a7b4f" stroke-width="1.5"/><path d="M-66 -26L3 -84L72 -26Z" fill="#b5543c" stroke="#8f3f2c" stroke-width="1.5" stroke-linejoin="round"/><rect x="34" y="-74" width="12" height="26" fill="#8f3f2c"/>`;
+  h+=[-40,20].map(x=>`<rect x="${x}" y="-14" width="26" height="22" rx="2" fill="#4b5966"/>`+(b>.02?`<rect x="${x}" y="-14" width="26" height="22" rx="2" fill="#ffd54a" opacity="${b.toFixed(2)}"/>`:'')+`<path d="M${x+13} -14V8M${x} -3H${x+26}" stroke="#fff" stroke-width="1.5"/>`).join('');
+  h+=`<rect x="-8" y="14" width="22" height="32" rx="2" fill="#7a4f2b"/><circle cx="9" cy="31" r="1.8" fill="#e8c26a"/>`;
+  if(dead)h+=`<ellipse cx="10" cy="-40" rx="26" ry="12" fill="#555" opacity=".55"/><ellipse cx="22" cy="-58" rx="18" ry="9" fill="#555" opacity=".4"/>`;
+  return h+gtag(r,66)}
+ case'town':{const v=r&&!dead?Math.abs(r.v):0,b=Math.min(1,(v/11000)**2);let h=`<rect x="-136" y="38" width="272" height="10" rx="4" fill="#9aa48c" opacity=".7"/>`;
+  [[-110,-30,40,68,'#e3d3b5'],[-62,-70,46,108,'#c9d1d8'],[-8,-40,40,78,'#ead9c0'],[40,-86,44,124,'#bfc8d0'],[92,-24,36,62,'#e7d6bb']].forEach(([x,y,w,hh,col])=>{h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${col}" stroke="#8a939b" stroke-width="1.2"/>`;
+   for(let yy=y+8;yy<y+hh-12;yy+=16)for(let xx=x+6;xx<x+w-8;xx+=12)h+=`<rect x="${xx}" y="${yy}" width="7" height="9" fill="#4b5966"/>`+(b>.02?`<rect x="${xx}" y="${yy}" width="7" height="9" fill="#ffd54a" opacity="${b.toFixed(2)}"/>`:'')});
+  h+=[-20,20].map(y=>`<path d="M-140 ${y}H-112" stroke="#2b2f33" stroke-width="3" stroke-linecap="round"/>`).join('');
+  return h+gtag(r,70)}
  case'battery':{const hot=r&&Math.abs(r.i)>3;return`<path d="M62 -20C70 -20 72 -20 80 -20" stroke="#b71f1f" stroke-width="5" stroke-linecap="round"/><path d="M62 -20H80" stroke="#e04848" stroke-width="2" stroke-linecap="round"/><path d="M62 20H80" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M62 20H80" stroke="#444" stroke-width="2" stroke-linecap="round"/><rect x="-70" y="-40" width="104" height="80" rx="7" fill="url(#gBat)"${hot?' stroke="#ff3b30" stroke-width="4"':''}/><rect x="-66" y="-37" width="96" height="10" rx="5" fill="#fff" opacity=".09"/><rect x="-70" y="22" width="104" height="5" fill="#FCE28A" opacity=".85"/><rect x="28" y="-40" width="28" height="80" rx="5" fill="url(#gCu)"/><rect x="28" y="-40" width="5" height="80" fill="#6b3f17" opacity=".3"/><rect x="31" y="-37" width="22" height="6" rx="3" fill="#fff" opacity=".25"/><rect x="54" y="-31" width="11" height="62" rx="3" fill="url(#gMetal)"/><circle cx="60" cy="-20" r="5" fill="#cfd3d6" stroke="#7d8286"/><path d="M57 17h6l3 3-3 3h-6l-3-3z" fill="#cfd3d6" stroke="#7d8286"/><circle cx="42" cy="-20" r="7" fill="none" stroke="#6b3f17" stroke-width="1.6"/><path d="M38 -20h8M42 -24v8" stroke="#6b3f17" stroke-width="1.6"/><circle cx="42" cy="20" r="7" fill="none" stroke="#6b3f17" stroke-width="1.6"/><path d="M38 20h8" stroke="#6b3f17" stroke-width="1.6"/><g ${cr(-18)}><text x="-18" y="8" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif">${c.v}V</text><text x="-18" y="19" text-anchor="middle" font-size="7" letter-spacing="1.5" fill="#fff" opacity=".55">ALKALINE</text></g>`}
  case'resistor':{let v=c.v,e=Math.floor(Math.log10(v))-1,d=Math.round(v/10**e);if(d>=100){d/=10;e++}
   const bc=[BAND[Math.floor(d/10)%10],BAND[d%10],e<0?(e===-1?'#c9a227':'#b8b8b8'):BAND[Math.min(e,9)],'#c9a227'];
@@ -458,6 +542,11 @@ function unoArt(c){const io=IO[c.id]||[],live=running&&IO[c.id],L13=live&&io[13]
 /* ---------- schematic symbols ---------- */
 function sym(c,R){const r=R&&R[c.id],dead=burnt.has(c.id),k='stroke="var(--sink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"',kn=k+' fill="none"',L=a=>`<path d="M-40 0H${-a}M${a} 0H40" ${kn}/>`,hit='<rect x="-44" y="-26" width="88" height="52" fill="transparent"/>',zz=`<path d="M-24 0L-20 -8L-12 8L-4 -8L4 8L12 -8L20 8L24 0" ${kn}/>`,X='<path d="M-14 -14L14 14" stroke="#d23c3c" stroke-width="3"/>';
  switch(c.type){
+ case'station':return hit+L(18)+`<circle r="18" ${k} fill="var(--sfill)"/><path d="M-10 0q5 -10 10 0t10 0" ${kn}/>`+(dead?X:'');
+ case'stepup':case'substation':case'pole':{const coil=(x,d)=>`<path d="M${x} -14`+'a4 3.5 0 0 '+(d>0?1:0)+' 0 7'.repeat(4)+`" ${kn}/>`;
+  return'<rect x="-44" y="-30" width="88" height="60" fill="transparent"/>'+`<path d="M-40 -20H-12V-14M-40 20H-12V14M40 -20H12V-14M40 20H12V14M-3 -16V16M3 -16V16" ${kn}/>`+coil(-12,1)+coil(12,-1)+(dead?X:'')}
+ case'line':return'<rect x="-44" y="-30" width="88" height="60" fill="transparent"/>'+`<path d="M-40 -20H-16M16 -20H40M-40 20H-16M16 20H40" ${kn}/><rect x="-16" y="-25" width="32" height="10" rx="2" ${k} fill="var(--sfill)"/><rect x="-16" y="15" width="32" height="10" rx="2" ${k} fill="var(--sfill)"/>`;
+ case'home':case'town':{const on=r&&!dead&&Math.abs(r.v)>(c.type==='home'?100:5000);return hit+L(18)+`<path d="M-18 16V-2L0 -18L18 -2V16Z" ${k} fill="${on?'#FCE28A':'var(--sfill)'}"/>`+(c.type==='town'?`<path d="M-6 16V4H6V16" ${kn}/>`:'')+(dead?X:'')}
  case'battery':case'cell':case'coin':return hit+L(6)+`<path d="M-6 -10V10" stroke="var(--sink)" stroke-width="5"/><path d="M6 -20V20" ${kn}/><text x="16" y="-12" font-size="15" font-weight="700" fill="var(--sink)">+</text>`;
  case'resistor':return hit+L(24)+`<path d="M-24 0L-20 -8L-12 8L-4 -8L4 8L12 -8L20 8L24 0" ${kn}/>`;
  case'led':{const b=r&&!dead&&r.i>0?clamp(Math.sqrt(r.i/.02),0,1):0,col=LEDC[c.v][0];return hit+L(11)+`<path d="M-11 -12L-11 12L11 0Z" ${k} fill="${b>.03?col:'var(--sfill)'}" fill-opacity="${.4+.6*b}"/><path d="M11 -12V12" ${kn}/><path d="M-2 -16l7 -10M1 -26h4v4M6 -13l7 -10M9 -23h4v4" stroke="${b>.03?col:'var(--sink)'}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+(dead?'<path d="M-14 -14L14 14" stroke="#d23c3c" stroke-width="3"/>':'')}
@@ -519,9 +608,9 @@ function layoutSch(all){const{f,parts}=nets();if(!parts.length)return;
 /* ---------- view box: zoom, pan, fit ---------- */
 function setVB(){const w=sv.clientWidth||1000,h=sv.clientHeight||520;sv.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.w*h/w}`)}
 function fitView(){const B=[];
- S.comps.forEach(c=>{if(view==='sch'){if(c.type!=='breadboard'&&c.s){const m=c.type==='uno'?170:70;B.push([c.s.x-m,c.s.y-m,c.s.x+m,c.s.y+m])}}else if(c.type==='breadboard')B.push([c.x,c.y,c.x+660,c.y+380]);else{const m=c.type==='uno'?290:90;B.push([c.x-m,c.y-(c.type==='uno'?290:70),c.x+m,c.y+(c.type==='uno'?290:70)])}});
+ S.comps.forEach(c=>{if(view==='sch'){if(c.type!=='breadboard'&&c.s){const m=c.type==='uno'?170:70;B.push([c.s.x-m,c.s.y-m,c.s.x+m,c.s.y+m])}}else if(c.type==='breadboard')B.push([c.x,c.y,c.x+660,c.y+380]);else if(T[c.type].cat==='grid'){const b=BOX[c.type],m=Math.max(-b[0],b[0]+b[2],-b[1],b[1]+b[3]);B.push([c.x-m,c.y-m,c.x+m,c.y+m+30])}else{const m=c.type==='uno'?290:90;B.push([c.x-m,c.y-(c.type==='uno'?290:70),c.x+m,c.y+(c.type==='uno'?290:70)])}});
  if(!B.length){VB={x:0,y:80,w:1200};return setVB()}
- const W=sv.clientWidth||1000,H=sv.clientHeight||520,cp=$('codep'),cw=cp&&!cp.hidden&&!isMob()?Math.min(cp.offsetWidth||0,W*.6):0,fv=(W-cw)/W;
+ const W=sv.clientWidth||1000,H=sv.clientHeight||520,cp=$('codep'),mp=$('mis'),cw=isMob()?0:Math.max(cp&&!cp.hidden?Math.min(cp.offsetWidth||0,W*.6):0,mp&&!mp.hidden?Math.min((mp.offsetWidth||340)+24,W*.5):0),fv=(W-cw)/W;
  const x0=Math.min(...B.map(b=>b[0]))-40,y0=Math.min(...B.map(b=>b[1]))-40,x1=Math.max(...B.map(b=>b[2]))+40,y1=Math.max(...B.map(b=>b[3]))+40,a=H/(W-cw);
  const wv=Math.max(x1-x0,(y1-y0)/a,600*fv),w=wv/fv;VB={x:(x0+x1)/2-wv/2,y:(y0+y1)/2-w*H/W/2,w};setVB()}
 function zoom(fct,cx,cy){const a=(sv.clientHeight||520)/(sv.clientWidth||1000),h=VB.w*a;if(cx===undefined){cx=VB.x+VB.w/2;cy=VB.y+h/2}
@@ -561,8 +650,8 @@ function renderSch(){layoutSch(false);const{f,parts}=nets(),R=running?res:null,p
  parts.forEach(c=>sterms(c).forEach((t,i)=>{if(pts[f(c.id+':'+i)].length<2)tc+=`<circle cx="${t.x}" cy="${t.y}" r="4.5" fill="var(--sfill)" stroke="var(--sink)" stroke-width="2"/>`}));
  parts.forEach(c=>{const s=c.s,on=sel&&sel.k==='c'&&sel.id===c.id,hz=s.r%180===0,d=T[c.type].d+(cnt[T[c.type].d]=(cnt[T[c.type].d]||0)+1),r=R&&R[c.id];
   ss+=`<g class="comp" data-c="${c.id}" transform="translate(${s.x} ${s.y}) rotate(${s.r})"><title>${T[c.type].n} ${valTxt(c)}</title>${on?'<rect x="-50" y="-34" width="100" height="68" rx="10" fill="none" stroke="var(--sel)" stroke-width="2.5" stroke-dasharray="7 5"/>':''}${sym(c,R)}</g>`;
-  const v=c.type==='led'?LEDC[c.v][2]:c.type==='bulb'?'6 V':['voltmeter','ammeter','motor','button','rgb','buzzer'].includes(c.type)?'':valTxt(c),tall=['npn','pnp','mosfet'].includes(c.type),mid=['relay','spdt','rgb','solar','pot'].includes(c.type);
-  const rd=r&&c.type!=='uno'?(c.type==='voltmeter'?fmtV(-r.v):c.type==='ammeter'?fmtI(-r.i):isSrc(c)?fmtI(r.i):burnt.has(c.id)?'burned out':fmtI(Math.abs(r.i))):'';
+  const v=c.type==='led'?LEDC[c.v][2]:c.type==='bulb'?'6 V':['voltmeter','ammeter','motor','button','rgb','buzzer'].includes(c.type)?'':valTxt(c),tall=['npn','pnp','mosfet'].includes(c.type),mid=['relay','spdt','rgb','solar','pot','stepup','substation','pole','line'].includes(c.type);
+  const rd=r&&r.tag?r.tag:r&&c.type!=='uno'?(c.type==='voltmeter'?fmtV(-r.v):c.type==='ammeter'?fmtI(-r.i):isSrc(c)?fmtI(r.i):burnt.has(c.id)?'burned out':fmtI(Math.abs(r.i))):'';
   const [lx,ly,an]=c.type==='uno'?[s.x,s.y-162,'middle']:hz?(tall?[s.x+36,s.y-4,'start']:[s.x,s.y-(mid?52:30),'middle']):[s.x+30,s.y-6,'start'];
   ss+=`<text x="${lx}" y="${ly}" text-anchor="${an}"><tspan class="slbl">${d}</tspan>${v?`<tspan class="sval" dx="6">${v}</tspan>`:''}</text>`+(rd?`<text class="srd" x="${tall&&hz?s.x+36:hz?s.x:s.x+30}" y="${hz?(tall?s.y+12:s.y+(mid?50:40)):s.y+14}" text-anchor="${an}">${rd}</text>`:'')});
  sv.innerHTML=GRID('gp')+ws+ss+tc}
@@ -587,6 +676,9 @@ function elems(c){const t=c.type,id=c.id;
   case'npn':case'pnp':return[{k:'Q',c:0,b:1,e:2,p:t==='npn'?1:-1,id}];
   case'mosfet':return[{k:'M',d:0,g:1,s:2,id}];
   case'relay':return[R(1/RELAY_R),{k:'K',a:2,b:3,id}];
+  case'stepup':case'substation':case'pole':{const[vi,vo,pw]=XF[t];return[{k:'X',a:0,b:1,c:2,d:3,n:vo/vi,rs:.01*vo*vo/pw,id}]}
+  case'line':{const g=1/(LINE_R*c.v);return[R(g,0,2),R(g,1,3)]}
+  case'home':return[R(c.v/230**2)];case'town':return[R(c.v*2000/11000**2)];
   case'uno':{const E=[{k:'S',a:UG,b:U5,v:5,r:.05},{k:'S',a:UG,b:U3,v:3.3,r:.5}];if(!running)return E;
    (IO[id]||[]).forEach((q,p)=>{if(!q)return;if(q.m==='out'){const hi=q.d>=1?1:q.d<=0?0:PWMB&&PWMB.has(id+':'+p)?PWMB.get(id+':'+p):q.d;E.push({k:'S',a:UG,b:p,v:5*hi,r:25,pin:p})}else if(q.m==='pullup')E.push({k:'S',a:UG,b:p,v:5,r:35000,pin:p})});return E}}
  return[]}
@@ -607,6 +699,7 @@ function solveOnce(){const{f,parts}=nets();
    case'L':st(N(e.a),N(e.b),DT/e.L);src(N(e.a),N(e.b),DYN[e.id]||0);break;
    case'M':st(N(e.d),N(e.s),on[e.id]||0);break;
    case'K':st(N(e.a),N(e.b),on[e.id]?100:0);break;
+   case'X':{const w=[[N(e.a),e.n],[N(e.b),-e.n],[N(e.c),-1],[N(e.d),1]],g=1/e.rs;w.forEach(([p,x])=>w.forEach(([q,y])=>gx(p,q,g*x*y)));break}
    case'Q':{const s=on[e.id]||0;if(!s)break;const b=N(e.b),c=N(e.c),m=N(e.e),[da,dk]=e.p>0?[b,m]:[m,b];st(da,dk,1/RBE);src(dk,da,.7/RBE);
     if(s===2){st(c,m,1/RSAT);break}
     const gm=BETA/RBE,[x,y,pp,q]=e.p>0?[c,m,b,m]:[m,c,m,b];gx(x,pp,gm);gx(x,q,-gm);gx(y,pp,-gm);gx(y,q,gm);if(x>=0)I[x]+=gm*.7;if(y>=0)I[y]-=gm*.7;break}}});
@@ -630,6 +723,7 @@ function solveOnce(){const{f,parts}=nets();
     case'D':{const s=on[e.id],vd=vn(e.a)-vn(e.b);i=s===1?(vd-e.vf)/e.rs:s===-1?(vd+e.vz)/RZ:0;if(c.type==='rgb')(o.ch=o.ch||[]).push(i);break}
     case'C':{const vd=vn(e.a)-vn(e.b);i=e.C/DT*(vd-(DYN[e.id]||0));NEXT.push([e.id,vd]);break}
     case'L':{const vd=vn(e.a)-vn(e.b);i=vd*DT/e.L+(DYN[e.id]||0);NEXT.push([e.id,i]);break}
+    case'X':{const u=e.n*(vn(e.a)-vn(e.b))-(vn(e.c)-vn(e.d)),i2=u/e.rs,i1=e.n*i2;fl(pre+e.a,i1);fl(pre+e.b,i1);fl(pre+e.c,i2);fl(pre+e.d,i2);o.i=i1;o.i2=i2;o.v2=vn(e.c)-vn(e.d);return}
     case'K':i=(vn(e.a)-vn(e.b))*(on[e.id]?100:0);o.on=!!on[e.id];o.x=[['Coil current',fmtI(Math.abs(o.i))],['Contacts',o.on?'Closed':'Open'],['Load current',fmtI(Math.abs(i))]];break;
     case'M':{const vgs=vn(e.g)-vn(e.s);i=(vn(e.d)-vn(e.s))*(on[e.id]||0);fl(pre+e.d,i);fl(pre+e.s,i);o.i=i;o.x=[['Gate voltage',fmtV(vgs)],['Drain current',fmtI(Math.abs(i))],['Channel',(on[e.id]||0)>.01?'On':'Off']];return}
     case'Q':{const s=on[e.id]||0,vbe=e.p*(vn(e.b)-vn(e.e)),vce=e.p*(vn(e.c)-vn(e.e)),ib=s?(vbe-.7)/RBE:0,ic=s===1?BETA*ib:s===2?vce/RSAT:0;
@@ -639,6 +733,11 @@ function solveOnce(){const{f,parts}=nets();
   if(c.type==='uno'){o.i=o.src||0;const on=(IO[c.id]||[]).map((q,p)=>q&&q.m==='out'&&q.d>0?(p>13?'A'+(p-14):p)+(q.d<1?` (${Math.round(q.d*100)}%)`:''):null).filter(x=>x!==null);o.x=[['Pins on',on.join(', ')||'none'],['Supplying',fmtI(Math.abs(o.i))],['Program',!PROG?'Stopped':PROG.err?'Error':'Running']]}
   if(c.type==='rgb'){const ch=o.ch||[0,0,0];o.x=[['Red',fmtI(ch[0])],['Green',fmtI(ch[1])],['Blue',fmtI(ch[2])]]}
   if(c.type==='cap')o.x=[['Charge',fmtV(v)],['Current',fmtI(Math.abs(o.i))],['Energy',(c.v*1e-6*v*v/2*1000).toFixed(2)+' mJ']];
+  if(c.type==='station'){const P=Math.abs(v*o.i);o.P=P;o.x=[['Voltage',gV(v)],['Current',fmtI(Math.abs(o.i))],['Power sent',fmtP(P)]];o.tag=P>1?`Sending ${fmtP(P)}`:'11 kV · nothing connected'}
+  if(c.type==='line'){const g=1/(LINE_R*c.v),i1=(vv(pre+0)-vv(pre+2))*g,i2=(vv(pre+1)-vv(pre+3))*g,vin=Math.abs(vv(pre+0)-vv(pre+1));o.loss=(i1*i1+i2*i2)/g;o.i=Math.max(Math.abs(i1),Math.abs(i2));o.vin=vin;o.lf=o.loss/Math.max(1e-9,o.loss+Math.abs(vv(pre+2)-vv(pre+3))*o.i);
+   o.x=[['Voltage on the line',gV(vin)],['Current',fmtI(o.i)],['Lost as heat',fmtP(o.loss)]];o.tag=o.i>1e-4?`${gV(vin)} · lost ${fmtP(o.loss)}`:`${c.v} km · no current`}
+  if(XF[c.type]){o.x=[['Input',gV(v)],['Output',gV(o.v2||0)],['Current in → out',fmtI(Math.abs(o.i||0))+' → '+fmtI(Math.abs(o.i2||0))]];o.tag=Math.abs(v)>1?`${gV(v)} → ${gV(o.v2||0)}`:''}
+  if(c.type==='home'||c.type==='town'){const nom=c.type==='home'?230:11000,a=Math.abs(v),P=v*v*(c.type==='home'?c.v/230**2:c.v*2000/11000**2);o.P=P;o.st=a<.05*nom?'no power':a<.87*nom?'too low: dim and weak':a<=1.05*nom?'working well':'too high!';o.x=[['Voltage',gV(a)],['Power used',fmtP(P)],['Lights and fans',o.st]];o.tag=a>1?`${gV(a)} · ${o.st.split(':')[0]}`:'no power'}
   if(c.type==='ldr'||c.type==='ntc')o.x=[['Resistance',fmtR(c.type==='ldr'?ldrR(c):ntcR(c))],['Voltage',fmtV(Math.abs(v))],['Current',fmtI(Math.abs(o.i))]]});
  NODE=f;FLOW=F;VV=vv;return R}
 function solveAvg(){const P=[];S.comps.forEach(c=>{if(c.type==='uno'&&running)(IO[c.id]||[]).forEach((q,p)=>{if(q&&q.m==='out'&&q.d>0&&q.d<1)P.push([c.id+':'+p,q.d])})});
@@ -646,10 +745,10 @@ function solveAvg(){const P=[];S.comps.forEach(c=>{if(c.type==='uno'&&running)(I
  let acc=null,bw=-1,bF,bN,bV;
  for(let m=0;m<1<<P.length;m++){let w=1;PWMB=new Map(P.map(([k,d],j)=>{const b=(m>>j)&1;w*=b?d:1-d;return[k,b]}));if(w<=0)continue;
   const r=solveOnce(),top=w>bw;if(!acc){acc={};for(const k in r)acc[k]={v:0,i:0,ib:0,ch:r[k].ch?[0,0,0]:undefined}}
-  for(const k in r){const a=acc[k],b=r[k];if(!a)continue;a.v+=w*b.v;a.i+=w*b.i;a.ib+=w*(b.ib||0);if(b.ch&&a.ch)b.ch.forEach((x,j)=>a.ch[j]+=w*x);if(top){a.x=b.x;a.on=b.on;a.pmax=b.pmax;a.ppin=b.ppin}}
+  for(const k in r){const a=acc[k],b=r[k];if(!a)continue;a.v+=w*b.v;a.i+=w*b.i;a.ib+=w*(b.ib||0);if(b.ch&&a.ch)b.ch.forEach((x,j)=>a.ch[j]+=w*x);if(top){a.x=b.x;a.on=b.on;a.pmax=b.pmax;a.ppin=b.ppin;['tag','loss','lf','P','st','v2','i2','vin'].forEach(q=>a[q]=b[q])}}
   if(top){bw=w;bF=FLOW;bN=NEXT;bV=VV}}
  PWMB=null;FLOW=bF;NEXT=bN;VV=bV;return acc}
-function solve(){msg=null;let warn=null;for(let k=0;k<6;k++){res=solveAvg();let nb=false;
+function solve(){msg=null;let warn=null,mx=false;for(let k=0;k<6;k++){res=solveAvg();let nb=false;
  S.comps.forEach(c=>{const r=res[c.id];if(!r||burnt.has(c.id))return;const t=c.type,ai=Math.abs(r.i);let m=null;
   if(t==='led'&&r.i>.04)m=`The LED burned out: ${fmtI(r.i)} flowed through it and the limit is 40 mA. Add a resistor in series.`;
   else if(t==='rgb'&&Math.max(...(r.ch||[0]))>.04)m='The RGB LED burned out: one colour took more than 40 mA. Give each colour leg its own resistor.';
@@ -659,8 +758,13 @@ function solve(){msg=null;let warn=null;for(let k=0;k<6;k++){res=solveAvg();let 
   else if(t==='cap'&&r.v<-1)m='The capacitor burst: it is connected backwards. Its striped leg (−) must go to the lower voltage.';
   else if((t==='npn'||t==='pnp')&&r.ib>.05)m='The transistor burned out: too much base current. Put a resistor (1 kΩ–10 kΩ) in series with the base.';
   else if((t==='npn'||t==='pnp')&&ai>.6)m='The transistor burned out: more than 600 mA flowed through the collector. Add a resistor to the load.';
+  else if(t==='home'&&Math.abs(r.v)>280)m=`Your home's lights and fans burned out: they got ${gV(r.v)} but are made for 230 V. A pole transformer must lower the voltage before it reaches your home.`;
+  else if(t==='town'&&Math.abs(r.v)>13500)m=`The town's equipment burned out: it got ${gV(r.v)} but is made for 11 kV.`;
+  else if(t==='line'&&r.i>400)m=`The power line overheated and broke: ${fmtI(r.i)} is far more current than it can carry.`;
+  else if(t==='station'&&ai>3000)m='Short circuit! The power station tripped to protect its generators. Make sure the two wires never meet without something in between.';
+  else if(XF[t]&&(Math.abs(r.v)>1.3*XF[t][0]||Math.abs(r.v2||0)>1.3*XF[t][1]))m=r.v*r.i<-1?`The ${T[t].n.toLowerCase()} burned out: it was connected backwards. Its "${gV(XF[t][0])} in" side must face the power station.`:`The ${T[t].n.toLowerCase()} burned out: its input got ${gV(r.v)} but it is made for ${gV(XF[t][0])}.`;
   if(t==='uno'&&r.pmax>.04)warn=`Pin ${r.ppin>13?'A'+(r.ppin-14):r.ppin} is supplying ${fmtI(r.pmax)}, above the 40 mA a real Arduino pin can give. Add a resistor.`;
-  if(m){burnt.add(c.id);nb=true;msg=m}});if(!nb)break}if(!msg&&warn)msg=warn}
+  if(m){burnt.add(c.id);nb=true;if(!mx)msg=m;if(XF[t])mx=true}});if(!nb)break}if(!msg&&warn)msg=warn}
 function commitDyn(){NEXT.forEach(([id,v])=>DYN[id]=v)}
 function syncDyn(){const need=running&&S.comps.some(c=>c.type==='cap'||c.type==='ind');
  if(need&&!dynT)dynT=setInterval(()=>{commitDyn();solve();render();status();readings()},DT*1000);else if(!need&&dynT){clearInterval(dynT);dynT=null}}
@@ -673,13 +777,17 @@ function status(){const el=$('status');let cls='',t;const bats=S.comps.filter(c=
  else if(!running)t=S.comps.length?'Simulation is off. Press Start Simulation to power the circuit.':'Add a battery and some parts from the Components panel.';
  else if(PROG&&PROG.err){t='Code error: '+PROG.err;cls='err'}
  else if(!bats.length){t='There is no battery or power supply, so nothing can flow. Add one.';cls='warn'}
+ else if(S.comps.some(c=>c.type==='station')){const g=gridStats();
+  if(msg||burnt.size){t=msg||'A part has burned out. Select it and press Replace once the circuit is fixed.';cls='err'}
+  else if(g.sent<1){t='The power station is on, but nothing is using its power. Connect both of its wires.';cls='warn'}
+  else{t=`The power station is sending ${fmtP(g.sent)}. ${fmtP(g.lost)} (${pct(g.lost/g.sent)}) turns into heat in the power lines.`;cls=g.lost/g.sent>.1?'warn':'ok'}}
  else{const I=bats.reduce((s,b)=>s+Math.abs(res[b.id].i),0);
   if(I>3){t=`Short circuit: ${fmtI(I)} is pouring out of the battery.`;cls='err'}
   else if(msg||burnt.size){t=msg||'A part has burned out. Select it and press Replace once the circuit is fixed.';cls='err'}
   else if(I<1e-5&&PROG){t='The Arduino program is running. No current is flowing at this moment.'}
   else if(I<1e-5){const gate=S.comps.some(c=>c.type==='button'||(c.type==='switch'&&!c.v));t=gate?'Open circuit: close the switch or press and hold the button.':'Open circuit: no current is flowing. Check every connection.';cls='warn'}
   else{t=`Circuit is live: ${fmtI(I)} flowing from the ${bats.some(isSrc)?'battery':'Arduino'}.`;cls='ok'}}
- el.className='status '+cls;el.querySelector('span').textContent=t}
+ el.className='status '+cls;el.querySelector('span').textContent=t;renderMis()}
 function readings(){const el=$('rd');if(!el)return;const c=sel&&sel.k==='c'&&byId(sel.id);
  if(!c||c.type==='breadboard'){el.innerHTML='';return}
  if(!running||!res||!res[c.id]){el.innerHTML='<p class="hint">Start the simulation to see live voltage and current.</p>';return}
@@ -703,6 +811,9 @@ function props(){const P=$('prop');if(!sel){P.hidden=true;return}P.hidden=false;
  if(c.type==='cap')h+=`<span class="lab">Capacitance</span>`+chips([10,100,470,1000,2200],c.v,v=>v+' µF');
  if(c.type==='ind')h+=`<span class="lab">Inductance</span>`+chips([10,100,1000,5000],c.v,v=>v>=1000?v/1000+' H':v+' mH');
  if(c.type==='fuse')h+=`<span class="lab">Rating</span>`+chips([.1,.25,.5,1,2],c.v,v=>v+' A');
+ if(c.type==='line')h+=`<span class="lab">Length</span>`+chips([10,50,100,300],c.v,v=>v+' km');
+ if(c.type==='home')h+=`<span class="lab">Appliances switched on</span>`+chips([500,1000,2000,3000],c.v,fmtP);
+ if(c.type==='town')h+=`<span class="lab">Number of homes</span>`+chips([100,500,1000],c.v,v=>v+' homes');
  if(c.type==='zener')h+=`<span class="lab">Breakdown voltage</span>`+chips([3.3,4.7,5.1,6.2,9.1],c.v,v=>v+' V');
  const SL={solar:['Sunlight',0,100,Math.round(c.p*100),'%'],ldr:['Light on the sensor',0,100,Math.round(c.p*100),'%'],ntc:['Temperature',0,100,c.p,' °C']}[c.type];
  if(SL)h+=`<label class="lab" for="knob">${SL[0]}: <output id="ko">${SL[3]}${SL[4]}</output></label><input id="knob" type="range" min="${SL[1]}" max="${SL[2]}" value="${SL[3]}">`;
@@ -817,9 +928,54 @@ $('vbb').addEventListener('click',()=>setView('bb'));$('vsch').addEventListener(
 $('zi').addEventListener('click',()=>zoom(1/1.25));$('zo').addEventListener('click',()=>zoom(1.25));$('zf').addEventListener('click',fitView);
 $('fab').addEventListener('click',()=>{$('menu').hidden=true;$('side').classList.toggle('open')});
 $('trayx').addEventListener('click',()=>$('side').classList.remove('open'));
-function buildMenu(){$('menu').innerHTML=[['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']].concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">Examples</div>'+EX.map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
+function buildMenu(){$('menu').innerHTML=[['misb','Missions: power grid'],['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']].concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">Examples</div>'+EX.map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
 $('more').addEventListener('click',()=>{const m=$('menu');if(m.hidden)buildMenu();m.hidden=!m.hidden;$('more').setAttribute('aria-expanded',!m.hidden);$('side').classList.remove('open')});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('menu').hidden=true;$('more').setAttribute('aria-expanded','false');if(b.dataset.m)$(b.dataset.m).click();else loadEx(+b.dataset.x)});
+
+/* ---------- missions: power station to your home ---------- */
+const pct=x=>(x*100).toFixed(x<.01?2:x<.1?1:0)+'%';
+function gridStats(){const run=running&&!!res,g={run,sent:0,lost:0,home:null,town:null};if(!run)return g;
+ S.comps.forEach(c=>{const r=res[c.id];if(!r)return;if(c.type==='station'&&!burnt.has(c.id))g.sent+=r.P||0;if(c.type==='line'&&!burnt.has(c.id))g.lost+=r.loss||0;
+  if((c.type==='home'||c.type==='town')&&!g[c.type])g[c.type]=burnt.has(c.id)?{v:0,st:'burned out'}:{v:Math.abs(r.v),st:r.st}});return g}
+const okHome=g=>g.home&&g.home.v>=220&&g.home.v<=240,okTown=g=>g.town&&g.town.v>=10500&&g.town.v<=11500;
+const MIS=[
+ {n:'Light up your home',k:'Use a transformer to make the power safe for your home.',
+  s:'The power station makes 11,000 V, but your home needs 230 V. Connect the power station to your home so the lights come on, without burning anything.',
+  hint:'Connect the power station to the left side (11 kV in) of the pole transformer, and its right side (230 V out) to your home. Every connection needs two wires.',
+  setup:{c:[['station',180,300],['pole',560,300],['home',900,300]],w:[]},goals:[['Your home gets 220–240 V',okHome]],
+  done:'The pole transformer lowered 11,000 V to 230 V. Without it, 11,000 V would burn every light and fan in the house.'},
+ {n:'The long road',k:'Why power lines carry high voltage.',
+  s:'Your home is 100 km from the power station. The transformer is next to the power station, so only 230 V travels down the long line. Press Start and look at your home. Then fix it so your home gets full power and almost nothing is lost on the way.',
+  hint:'Move the pole transformer next to your home and rewire: power station → power line → pole transformer → home. Now the long line carries 11,000 V instead of 230 V.',
+  setup:{c:[['station',160,300],['pole',440,300],['line',760,300],['home',1140,300]],w:[[[0,0],[1,0],0],[[0,1],[1,1],1],[[1,2],[2,0],0],[[1,3],[2,1],1],[[2,2],[3,0],0],[[2,3],[3,1],1]]},
+  goals:[['Your home gets 220–240 V',okHome],['Less than 1% of the power is lost on the line',g=>g.sent>1&&g.lost/g.sent<.01]],
+  done:'For the same power, 230 V needs about 48 times more current than 11,000 V. The heat lost in a wire grows with current × current, so the 230 V line wasted almost half the power. Sending high voltage and lowering it near the home keeps the loss tiny.'},
+ {n:'Power for the whole town',k:'Step-up and substation transformers.',
+  s:'Now the power station feeds a town of 500 homes and your home, 300 km away. Even at 11,000 V the long line wastes a third of the power, and the town gets too little. Use the step-up transformer and the grid substation to fix it.',
+  hint:'Power station → step-up transformer (11 kV → 132 kV) → power line → grid substation (132 kV → 11 kV) → town, and also → pole transformer → your home.',
+  setup:{c:[['station',140,300],['line',700,300,0,{v:300}],['town',1300,200],['pole',1100,480],['home',1400,480],['stepup',420,540],['substation',1000,720]],w:[[[0,0],[1,0],0],[[0,1],[1,1],1],[[1,2],[2,0],0],[[1,3],[2,1],1],[[1,2],[3,0],0],[[1,3],[3,1],1],[[3,2],[4,0],0],[[3,3],[4,1],1]]},
+  goals:[['The town gets 10.5–11.5 kV',okTown],['Your home gets 220–240 V',okHome],['Less than 2% of the power is lost on the way',g=>g.sent>1&&g.lost/g.sent<.02]],
+  done:'Raising the voltage 12 times cuts the current 12 times, so the heat lost drops by 12 × 12 = 144 times. That is why long power lines use 132,000 V or more, and substations lower it again near towns.'},
+ {n:'Build the grid yourself',k:'The full path, from scratch.',
+  s:'All the parts are here, but nothing is connected. Build the whole path from the power station to the town and to your home, 300 km away.',
+  hint:'Power station → step-up → power line → grid substation. From the substation, wire the town and the pole transformer. The pole transformer feeds your home.',
+  setup:{c:GRIDP,w:[]},goals:[['The town gets 10.5–11.5 kV',okTown],['Your home gets 220–240 V',okHome],['Less than 2% of the power is lost on the way',g=>g.sent>1&&g.lost/g.sent<.02]],
+  done:'You built a real power grid: power station → step-up transformer → transmission line → grid substation → pole transformer → your home. This is how electricity reaches your house every day.'}];
+let MI=-1,MHINT=false,MLAST='',MDONE=[];try{MDONE=JSON.parse(localStorage.getItem('circuitlab-missions')||'[]')}catch(e){}
+function renderMis(){const el=$('mis');if(!el||el.hidden)return;let h;
+ if(MI<0)h=`<div class="mhd"><span class="grow">Missions · Power grid</span><button class="x" type="button" data-mx aria-label="Close missions">×</button></div><h2>From the power station to your home</h2><p>Bring electricity to your home, step by step. Each mission sets up its own board.</p>`+MIS.map((m,i)=>`<button type="button" class="mrow" data-ms="${i}"><span class="mn${MDONE[i]?' ok':''}">${MDONE[i]?'✓':i+1}</span><span><b>${m.n}</b><small>${m.k}</small></span></button>`).join('');
+ else{const m=MIS[MI],g=gridStats(),ok=m.goals.map(([,f])=>!!(g.run&&f(g))),all=ok.every(Boolean);if(all&&!MDONE[MI]){MDONE[MI]=true;try{localStorage.setItem('circuitlab-missions',JSON.stringify(MDONE))}catch(e){}}
+  const rows=[g.home&&['Your home',gV(g.home.v)+' · '+g.home.st],g.town&&['Town',gV(g.town.v)+' · '+g.town.st],g.sent>1&&['Lost on the way',fmtP(g.lost)+' ('+pct(g.lost/g.sent)+')']].filter(Boolean);
+  h=`<div class="mhd"><button class="lk" type="button" data-ml>‹ All missions</button><span class="grow"></span><span>${MI+1} of ${MIS.length}</span><button class="x" type="button" data-mx aria-label="Close missions">×</button></div><h2>${m.n}</h2><p>${m.s}</p><ul class="goals">${m.goals.map(([t],i)=>`<li class="${ok[i]?'ok':''}">${t}</li>`).join('')}</ul>`+
+   (g.run?(rows.length?`<div class="mlive">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`:''):`<p class="mnote">Press <b>Start Simulation</b> to switch the power on.</p>`)+
+   (g.run&&msg?`<p class="alert">${esc(msg)}</p>`:'')+(all?`<div class="mwin"><b>Mission complete!</b><p>${m.done}</p></div>`:'')+(MHINT&&!all?`<p class="mhint">${m.hint}</p>`:'')+
+   `<div class="macts">${all||MDONE[MI]?(MI+1<MIS.length?`<button type="button" class="pri" data-ms="${MI+1}">Next mission →</button>`:`<button type="button" class="pri" data-ml>All missions</button>`):`<button type="button" data-mh>${MHINT?'Hide hint':'Show a hint'}</button>`}<button type="button" data-ms="${MI}">Start again</button></div>`}
+ if(h!==MLAST){el.innerHTML=h;MLAST=h}}
+function openMis(show){const el=$('mis');el.hidden=show===undefined?!el.hidden:!show;$('misb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){if(isMob())openCode(false);MLAST='';renderMis()}fitView()}
+$('misb').addEventListener('click',()=>{$('menu').hidden=true;openMis()});
+$('mis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if('mx' in b.dataset)return openMis(false);if('ml' in b.dataset){MI=-1;return renderMis()}if('mh' in b.dataset){MHINT=!MHINT;return renderMis()}
+ if('ms' in b.dataset){const i=+b.dataset.ms;if(running)$('run').click();MI=i;MHINT=false;sel=null;loadSetup(MIS[i].setup);MLAST='';renderMis()}});
 /* ---------- Arduino: sketch → JavaScript generator, run against the circuit ---------- */
 const TY='(?:unsigned\\s+long|unsigned\\s+int|unsigned\\s+char|long\\s+long|unsigned|signed|int|long|short|byte|bool|boolean|float|double|char|String|word|void|uint8_t|int8_t|uint16_t|int16_t|uint32_t|int32_t|size_t)';
 function matchParen(s,i){let d=0,q=null;for(;i<s.length;i++){const ch=s[i];if(q){if(ch==='\\')i++;else if(ch===q)q=null;continue}if(ch==='"'||ch==="'"){q=ch;continue}if(ch==='(')d++;else if(ch===')'&&--d===0)return i}return -1}
@@ -985,7 +1141,7 @@ $('blk').addEventListener('change',e=>{const u=codeU(),f=e.target.dataset&&e.tar
 const TN={battery:['− (negative)','+ (positive)'],cell:['−','+'],coin:['−','+'],psu:['− (black)','+ (red)'],solar:['−','+'],resistor:['leg 1','leg 2'],ind:['leg 1','leg 2'],fuse:['leg 1','leg 2'],ldr:['leg 1','leg 2'],ntc:['leg 1','leg 2'],
  led:['anode (+, long bent leg)','cathode (−, short leg)'],diode:['anode','cathode (striped end)'],zener:['anode','cathode (striped end)'],cap:['+ leg','− leg (striped side)'],buzzer:['+','−'],
  pot:['end 1','wiper (middle leg)','end 2'],npn:['collector','base','emitter'],pnp:['collector','base','emitter'],mosfet:['drain','gate','source'],spdt:['common (middle)','A','B'],relay:['coil 1','coil 2','COM','NO'],
- rgb:['red','common cathode (−)','green','blue'],switch:['leg 1','leg 2'],button:['leg 1','leg 2'],bulb:['leg 1','leg 2'],motor:['terminal 1','terminal 2'],voltmeter:['COM','+ (red)'],ammeter:['COM','+ (red)']};
+ rgb:['red','common cathode (−)','green','blue'],switch:['leg 1','leg 2'],button:['leg 1','leg 2'],bulb:['leg 1','leg 2'],motor:['terminal 1','terminal 2'],voltmeter:['COM','+ (red)'],ammeter:['COM','+ (red)'],station:['wire 1','wire 2'],stepup:['11 kV in, wire 1','11 kV in, wire 2','132 kV out, wire 1','132 kV out, wire 2'],substation:['132 kV in, wire 1','132 kV in, wire 2','11 kV out, wire 1','11 kV out, wire 2'],pole:['11 kV in, wire 1','11 kV in, wire 2','230 V out, wire 1','230 V out, wire 2'],line:['start, wire 1','start, wire 2','end, wire 1','end, wire 2'],home:['wire 1','wire 2'],town:['wire 1','wire 2']};
 function describeCircuit(){const{f}=nets(),nm=partNames(),groups={},parts=S.comps.filter(c=>c.type!=='breadboard');
  const tname=(c,i)=>c.type==='uno'?(i<14?'pin '+i:i<20?'pin A'+(i-14):UNOP[i][0]):(TN[c.type]||[])[i]||'leg '+(i+1);
  parts.forEach(c=>terms(c).forEach((t,i)=>{const r=f(c.id+':'+i);(groups[r]=groups[r]||[]).push(`${nm[c.id]} ${tname(c,i)}`)}));
