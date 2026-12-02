@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="moosa.tv Circuit Lab: build circuits on a breadboard, simulate them, see the schematic, and program an Arduino Uno in your browser.">
 <title>moosa.tv Circuit Lab</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -97,6 +98,25 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
 .ch span{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch span.err{color:#d23c3c}.ch span.ok{color:#248a3d}
 .ch{flex-wrap:wrap}
+.mode{flex:none}.mode button{min-height:32px;font-size:14px}
+body.adv .seg[aria-label=View],body.adv #codeb,body.adv #codep,body:not(.adv) #advb{display:none!important}
+.advp{width:380px}
+.ptabs{display:flex;margin:8px 0 12px;width:100%}.ptabs button{flex:1;padding:0 6px;font-size:13.5px}
+.atab{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.atab th{text-align:left;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line);padding:4px 6px}
+.atab td{padding:4px 6px;border-bottom:1px solid var(--line)}.atab td+td,.atab th+th{text-align:right}
+.atab tr.bad td{color:#b3261e;font-weight:700}
+.mis select.num{width:100%;min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-size:15px;color:var(--ink)}
+.mres{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.mres>b{display:block;margin-bottom:8px;font-size:15px}
+.tl{margin:0 0 10px;padding-left:20px;font-size:13.5px;line-height:1.5}.tl li.bad{color:#b3261e;font-weight:700}
+.mok{background:color-mix(in srgb,var(--go) 14%,var(--panel));border:1px solid var(--go);border-radius:9px;padding:8px 10px;font-size:14px}
+.badt{color:#b3261e}
+.achart{width:100%;height:auto;display:block;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin-bottom:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.lk2{border:0;background:none;color:var(--sel);font:inherit;font-weight:700;cursor:pointer;padding:0}
+.mis input[type=range]{width:100%}
+.wv{display:flex;gap:8px;align-items:center;margin:4px 0}.wv .wave{flex:1;min-width:0;height:auto}.wv .phs{width:100px;flex:none}
+.stats.st1{grid-template-columns:1fr}.stats.st1 .stat{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.stats.st1 .stat b{text-align:right}
 .mis{position:absolute;top:12px;right:12px;width:340px;max-height:calc(100% - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.14);z-index:12}
 .mis h2{font-size:18px;margin:6px 0 6px}
 .mis p{font-size:14px;line-height:1.5;margin:0 0 10px;color:var(--ink)}
@@ -181,7 +201,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
 .srd{font-size:13px;font-weight:600;fill:#248a3d}
 #rub{fill:none;stroke:var(--sel);stroke-width:4;stroke-dasharray:7 6;stroke-linecap:round;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.flow,.sflow{display:none}.spin,.badge i,.buzz,.steam{animation:none}}
-@media(max-width:1800px){.tb .lbl:not(#misb .lbl){display:none}.tool{padding:0 10px}}
+@media(max-width:1800px){.tb .lbl:not(#misb .lbl):not(#advb .lbl){display:none}.tool{padding:0 10px}}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 .mob,.rs{display:none}
 .fab{position:absolute;left:12px;bottom:12px;display:none;align-items:center;gap:6px;min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--brand);color:var(--onbrand);font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
@@ -218,9 +238,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
  #trayx{display:block}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.side{transition:none}}
-</style>
-</head>
-<body>
+</style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs">
 <linearGradient id="gBat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55595c"/><stop offset=".45" stop-color="#2c2e30"/><stop offset="1" stop-color="#18191a"/></linearGradient>
@@ -242,7 +260,8 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
 <header class="band">
   <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/></svg></span>
   <h1>moosa.tv Circuit Lab</h1>
-  <p>Build a circuit on the workbench, then press Start Simulation</p>
+  <p id="hdp">Build a circuit on the workbench, then press Start Simulation</p>
+  <div class="seg mode" role="group" aria-label="Mode"><button type="button" id="mbasic" aria-pressed="true">Basic</button><button type="button" id="madv" aria-pressed="false">Advanced (EE)</button></div>
 </header>
 
 <main class="band">
@@ -262,6 +281,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
         <span class="sp"></span>
         <span class="badge" id="badge"><i></i>Simulating <b id="timer">00:00</b></span>
         <button class="tool keep" id="misb" type="button" title="Missions: power station to your home" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="lbl">Missions</span></button>
+        <button class="tool keep" id="advb" type="button" title="Power system study" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl">Study</span></button>
         <button class="tool keep" id="codeb" type="button" title="Arduino code" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="lbl">Code</span></button>
         <button class="run" id="run" type="button"></button>
         <button class="tool mob" id="more" type="button" aria-label="More actions" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
@@ -281,6 +301,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:6px 0 8px}
           <pre id="ser" aria-live="polite"></pre></div>
         </div>
         <div class="mis" id="mis" hidden></div>
+        <div class="mis advp" id="advp" hidden></div>
         <div class="menu" id="menu" hidden></div>
         <button class="fab" id="fab" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Parts</button>
         <div class="zoom"><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zf" type="button">Fit</button><button id="zi" type="button" aria-label="Zoom in">+</button></div>
@@ -409,7 +430,7 @@ const fmtV=v=>Math.abs(v)>=1000?(v/1000).toFixed(Math.abs(v)>=1e4?1:2)+' kV':(Ma
 const gV=v=>{const a=Math.abs(v);return a>=1000?(a/1000).toFixed(a>=1e5?0:1)+' kV':Math.round(a)+' V'};
 const fmtI=i=>{const a=Math.abs(i);return a<1e-6?'0 mA':a<1?(i*1000).toFixed(a<.01?2:1)+' mA':i.toFixed(2)+' A'};
 const fmtP=p=>Math.abs(p)>=1e6?(p/1e6).toFixed(2)+' MW':Math.abs(p)>=1000?(p/1000).toFixed(1)+' kW':Math.abs(p)<1?(p*1000).toFixed(1)+' mW':Math.abs(p)>=100?p.toFixed(0)+' W':p.toFixed(2)+' W';
-const valTxt=c=>({battery:c.v+' V',cell:'1.5 V',coin:'3 V',psu:c.v+' V',solar:Math.round(c.p*100)+'% sun',resistor:fmtR(c.v),cap:c.v+' µF',ind:c.v>=1000?c.v/1000+' H':c.v+' mH',ldr:Math.round(c.p*100)+'% light',ntc:c.p+' °C',fuse:c.v+' A',diode:'1N4007',zener:c.v+' V',npn:'2N3904',pnp:'2N3906',mosfet:'IRLZ44N',led:c.v&&LEDC[c.v]?LEDC[c.v][2]+' LED':'',pot:fmtR(c.v),switch:c.v?'on':'off',spdt:c.v?'A':'B',bulb:'6 V lamp',motor:'DC motor',relay:'5 V',uno:'',station:'11 kV',stepup:'11 → 132 kV',substation:'132 → 11 kV',pole:'11 kV → 230 V',line:c.v+' km',home:fmtP(+c.v||0),town:c.v+' homes'})[c.type]||'';
+const valTxt=c=>({battery:c.v+' V',cell:'1.5 V',coin:'3 V',psu:c.v+' V',solar:Math.round(c.p*100)+'% sun',resistor:fmtR(c.v),cap:c.v+' µF',ind:c.v>=1000?c.v/1000+' H':c.v+' mH',ldr:Math.round(c.p*100)+'% light',ntc:c.p+' °C',fuse:c.v+' A',diode:'1N4007',zener:c.v+' V',npn:'2N3904',pnp:'2N3906',mosfet:'IRLZ44N',led:c.v&&LEDC[c.v]?LEDC[c.v][2]+' LED':'',pot:fmtR(c.v),switch:c.v?'on':'off',spdt:c.v?'A':'B',bulb:'6 V lamp',motor:'DC motor',relay:'5 V',uno:'',station:'11 kV',stepup:'11 → 132 kV',substation:'132 → 11 kV',pole:'11 kV → 230 V',line:c.v+' km',home:fmtP(+c.v||0),town:c.v+' homes'})[c.type]||(isX(c.type)?xval(c):'');
 const BLINK=`// Blink: switch the LED on pin 13 on and off every second
 void setup() {
   pinMode(13, OUTPUT);
@@ -425,7 +446,7 @@ void loop() {
 const BLINKB={setup:[],loop:[{t:'write',pin:13,v:1},{t:'wait',s:1},{t:'write',pin:13,v:0},{t:'wait',s:1}]};
 const snapshot=()=>JSON.stringify(S);
 function push(s){hist.push(s||snapshot());if(hist.length>80)hist.shift()}
-function save(){try{localStorage.setItem('circuitlab-v7',snapshot())}catch(e){}}
+function save(){try{localStorage.setItem(ADV?'circuitlab-adv1':'circuitlab-v7',snapshot())}catch(e){}}
 const byId=id=>S.comps.find(c=>c.id===id);
 const rotP=(x,y,r)=>{const a=r*Math.PI/180,co=Math.round(Math.cos(a)),si=Math.round(Math.sin(a));return[x*co-y*si,x*si+y*co]};
 EX.push({n:'Power grid: station to your home',c:GRIDP,w:[[[0,0],[1,0],0],[[0,1],[1,1],1],[[1,2],[2,0],0],[[1,3],[2,1],1],[[2,2],[3,0],0],[[2,3],[3,1],1],[[3,2],[4,0],0,[[1180,240],[1180,140]]],[[3,3],[4,1],1,[[1240,280],[1240,180]]],[[3,2],[5,0],0,[[1180,240],[1180,500]]],[[3,3],[5,1],1,[[1160,280],[1160,540]]],[[5,2],[6,0],0],[[5,3],[6,1],1]]});
@@ -433,16 +454,16 @@ function terms(c){if(c.type==='breadboard')return HOLES.map(h=>({x:c.x+h[0],y:c.
 function sterms(c){const s=c.s;return STERM(c.type).map(([x,y])=>{const[a,b]=rotP(x,y,s.r),[dx,dy]=rotP(...(Math.abs(x)>=Math.abs(y)?[Math.sign(x),0]:[0,Math.sign(y)]),s.r);return{x:s.x+a,y:s.y+b,dx,dy}})}
 const tOf=k=>{const[id,i]=k.split(':'),c=byId(id);return c&&terms(c)[+i]};
 const P=c=>view==='sch'&&c.s?c.s:c;
-function add(type,x,y,r=0,o={}){const c={id:'c'+(++S.n),type,x,y,r};if(type!=='breadboard'){if('v'in T[type])c.v=T[type].v;if('p'in T[type])c.p=T[type].p}if(type==='uno'){c.mode='blocks';c.blocks=JSON.parse(JSON.stringify(BLINKB));c.code=genCode(c.blocks)}Object.assign(c,o);if(type==='uno'&&o.code)c.mode='code';fit(c);S.comps.push(c);return c}
+function add(type,x,y,r=0,o={}){const c={id:'c'+(++S.n),type,x,y,r};if(type!=='breadboard'){if('v'in T[type])c.v=T[type].v;if('p'in T[type])c.p=T[type].p}if(type==='uno'){c.mode='blocks';c.blocks=JSON.parse(JSON.stringify(BLINKB));c.code=genCode(c.blocks)}Object.assign(c,o);if(T[type].q)c.q=Object.assign(JSON.parse(JSON.stringify(T[type].q)),o.q||{});if(type==='uno'&&o.code)c.mode='code';fit(c);S.comps.push(c);return c}
 function fit(c,o=c){if(c.type==='breadboard'){o.x=clamp(snap(o.x),-200,1800);o.y=clamp(snap(o.y),-200,1200)}else{o.x=clamp(snap(o.x),-200,2200);o.y=clamp(snap(o.y),-200,1600)}}
-function loadEx(i){loadSetup(EX[i])}
+function loadEx(i){loadSetup((ADV?EXA:EX)[i])}
 function loadSetup(E){push();S={comps:[],wires:[],n:0};burnt.clear();DYN={};ON={};const cs=E.c.map(a=>add(...a)),bb=cs.find(c=>c.type==='breadboard');
  const end=e=>{if(e[0]==='h'){const j=HOLES.findIndex(h=>bb.x+h[0]===e[1]&&bb.y+h[1]===e[2]);if(j<0)throw new Error('no hole '+e);return bb.id+':'+j}return cs[e[0]].id+':'+e[1]};
  E.w.forEach(([a,b,col,pts])=>S.wires.push({id:'w'+(++S.n),a:end(a),b:end(b),col:WCOL[col],pts:pts||[]}));sel=null;pend=null;layoutSch(true);changed();fitView()}
 
 /* ---------- realistic artwork ---------- */
 const gtag=(r,y)=>r&&r.tag?`<g transform="translate(0 ${y})"><rect x="${-r.tag.length*3.4-8}" y="-11" width="${r.tag.length*6.8+16}" height="22" rx="11" fill="#1d1d1f" opacity=".88"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${r.tag}</text></g>`:'';
-function body(c,R){const r=R&&R[c.id],dead=burnt.has(c.id),cr=x=>`transform="rotate(${-(c.r||0)} ${x} 0)"`;
+function body(c,R){if(isX(c.type))return xbody(c,R);const r=R&&R[c.id],dead=burnt.has(c.id),cr=x=>`transform="rotate(${-(c.r||0)} ${x} 0)"`;
   switch(c.type){
  case'station':{const on=r&&!dead&&Math.abs(r.i)>1e-3;let h=`<rect x="-110" y="44" width="220" height="34" rx="6" fill="#9aa48c"/><rect x="-110" y="44" width="220" height="6" rx="3" fill="#fff" opacity=".18"/>`;
   h+=`<path d="M48 46C58 14 58 -22 50 -64H98C90 -22 90 14 100 46Z" fill="url(#gWall)" stroke="#8a939b" stroke-width="1.5"/><path d="M52 -50H96" stroke="#8a939b" stroke-width="1.2"/>`;
@@ -575,7 +596,7 @@ function sym(c,R){const r=R&&R[c.id],dead=burnt.has(c.id),k='stroke="var(--sink)
 
 /* ---------- nets (shared by solver and schematic) ---------- */
 function nets(){const par={},f=k=>{while(par[k]!==k){par[k]=par[par[k]];k=par[k]}return k},u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[a]=b},pos={};
- S.comps.forEach(c=>terms(c).forEach((t,i)=>{const k=c.id+':'+i;par[k]=k;if(c.type==='uno'&&i===UGND.at(-1))UGND.forEach(j=>u(c.id+':'+j,k));if(c.type==='breadboard'){const sk=c.id+'#'+t.s;if(!(sk in par))par[sk]=sk;u(k,sk);pos[t.x+','+t.y]=k}}));
+ S.comps.forEach(c=>terms(c).forEach((t,i)=>{const k=c.id+':'+i;par[k]=k;if(c.type==='bus'&&i)u(c.id+':0',k);if(c.type==='uno'&&i===UGND.at(-1))UGND.forEach(j=>u(c.id+':'+j,k));if(c.type==='breadboard'){const sk=c.id+'#'+t.s;if(!(sk in par))par[sk]=sk;u(k,sk);pos[t.x+','+t.y]=k}}));
  const parts=S.comps.filter(c=>c.type!=='breadboard');
  parts.forEach(c=>terms(c).forEach((t,i)=>{const h=pos[t.x+','+t.y];if(h)u(c.id+':'+i,h)}));
  S.wires.forEach(w=>{if(w.a in par&&w.b in par)u(w.a,w.b)});return{f,parts}}
@@ -608,9 +629,9 @@ function layoutSch(all){const{f,parts}=nets();if(!parts.length)return;
 /* ---------- view box: zoom, pan, fit ---------- */
 function setVB(){const w=sv.clientWidth||1000,h=sv.clientHeight||520;sv.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.w*h/w}`)}
 function fitView(){const B=[];
- S.comps.forEach(c=>{if(view==='sch'){if(c.type!=='breadboard'&&c.s){const m=c.type==='uno'?170:70;B.push([c.s.x-m,c.s.y-m,c.s.x+m,c.s.y+m])}}else if(c.type==='breadboard')B.push([c.x,c.y,c.x+660,c.y+380]);else if(T[c.type].cat==='grid'){const b=BOX[c.type],m=Math.max(-b[0],b[0]+b[2],-b[1],b[1]+b[3]);B.push([c.x-m,c.y-m,c.x+m,c.y+m+30])}else{const m=c.type==='uno'?290:90;B.push([c.x-m,c.y-(c.type==='uno'?290:70),c.x+m,c.y+(c.type==='uno'?290:70)])}});
+ S.comps.forEach(c=>{if(view==='sch'){if(c.type!=='breadboard'&&c.s){const m=c.type==='uno'?170:70;B.push([c.s.x-m,c.s.y-m,c.s.x+m,c.s.y+m])}}else if(c.type==='breadboard')B.push([c.x,c.y,c.x+660,c.y+380]);else if(T[c.type].cat==='grid'||isX(c.type)){const b=BOX[c.type],m=Math.max(-b[0],b[0]+b[2],-b[1],b[1]+b[3]);B.push([c.x-m,c.y-m,c.x+m,c.y+m+30])}else{const m=c.type==='uno'?290:90;B.push([c.x-m,c.y-(c.type==='uno'?290:70),c.x+m,c.y+(c.type==='uno'?290:70)])}});
  if(!B.length){VB={x:0,y:80,w:1200};return setVB()}
- const W=sv.clientWidth||1000,H=sv.clientHeight||520,cp=$('codep'),mp=$('mis'),cw=isMob()?0:Math.max(cp&&!cp.hidden?Math.min(cp.offsetWidth||0,W*.6):0,mp&&!mp.hidden?Math.min((mp.offsetWidth||340)+24,W*.5):0),fv=(W-cw)/W;
+ const W=sv.clientWidth||1000,H=sv.clientHeight||520,cp=$('codep'),mp=[$('mis'),$('advp')].find(x=>x&&!x.hidden),cw=isMob()?0:Math.max(cp&&!cp.hidden?Math.min(cp.offsetWidth||0,W*.6):0,mp&&!mp.hidden?Math.min((mp.offsetWidth||340)+24,W*.5):0),fv=(W-cw)/W;
  const x0=Math.min(...B.map(b=>b[0]))-40,y0=Math.min(...B.map(b=>b[1]))-40,x1=Math.max(...B.map(b=>b[2]))+40,y1=Math.max(...B.map(b=>b[3]))+40,a=H/(W-cw);
  const wv=Math.max(x1-x0,(y1-y0)/a,600*fv),w=wv/fv;VB={x:(x0+x1)/2-wv/2,y:(y0+y1)/2-w*H/W/2,w};setVB()}
 function zoom(fct,cx,cy){const a=(sv.clientHeight||520)/(sv.clientWidth||1000),h=VB.w*a;if(cx===undefined){cx=VB.x+VB.w/2;cy=VB.y+h/2}
@@ -636,7 +657,7 @@ function renderBB(){let b='',cm='',wr='',tm='',hd='';const R=running?res:null;
   cm+=`<g class="comp" data-c="${c.id}" transform="translate(${c.x} ${c.y}) rotate(${c.r})"><title>${T[c.type].n} ${valTxt(c)}</title><rect x="${x[0]-4}" y="${x[1]-4}" width="${x[2]+8}" height="${x[3]+8}" fill="transparent"/>${s?`<rect x="${x[0]-8}" y="${x[1]-8}" width="${x[2]+16}" height="${x[3]+16}" rx="10" fill="none" stroke="var(--sel)" stroke-width="2.5" stroke-dasharray="7 5"/>`:''}<g filter="url(#sh)">${body(c,R)}</g></g>`;
   terms(c).forEach((p,i)=>{const k=c.id+':'+i;tm+=`<g class="tg${pend===k?' pend':''}" data-t="${k}">${c.type==='uno'?`<title>${UNOP[i][0]}</title>`:''}<circle cx="${p.x}" cy="${p.y}" r="10" fill="transparent"/><rect class="term" x="${p.x-5}" y="${p.y-5}" width="10" height="10" rx="2"/></g>`})});
  S.wires.forEach(w=>{const a=tOf(w.a),z=tOf(w.b);if(!a||!z)return;const d=wpath(a,w.pts,z),s=sel&&sel.k==='w'&&sel.id===w.id,live=R&&NODE&&FLOW[NODE(w.a)]>1e-4;
-  wr+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="7" stroke-linecap="round" transform="translate(2 4)"/><path d="${d}" fill="none" stroke="${s?'var(--sel)':'rgba(0,0,0,.5)'}" stroke-width="${s?9:7.5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${w.col}" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".35" stroke-linecap="round" transform="translate(-.8 -1.2)"/>`+(live?`<path class="flow" d="${d}"${w.col==='#f2f2f2'||w.col==='#f2c230'?' style="stroke:#1d1d1f"':''}/>`:'')+[a,z].map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3.6" fill="#c3c7ca" stroke="#6f7478" stroke-width="1"/>`).join('')+`<path class="whit" data-w="${w.id}" d="${d}"/>`;
+  if(ADV){const d2=w.pts&&w.pts.length?d:(a.x===z.x||a.y===z.y?`M${a.x} ${a.y}L${z.x} ${z.y}`:`M${a.x} ${a.y}V${(a.y+z.y)/2}H${z.x}V${z.y}`);wr+=`<path d="${d2}" fill="none" stroke="${s?'var(--sel)':live?'#248a3d':'var(--ink)'}" stroke-width="${s?5:3}" stroke-linecap="round" stroke-linejoin="round"/>`+(live?`<path class="flow" d="${d2}"/>`:'')+`<path class="whit" data-w="${w.id}" d="${d2}"/>`}else wr+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="7" stroke-linecap="round" transform="translate(2 4)"/><path d="${d}" fill="none" stroke="${s?'var(--sel)':'rgba(0,0,0,.5)'}" stroke-width="${s?9:7.5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${w.col}" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".35" stroke-linecap="round" transform="translate(-.8 -1.2)"/>`+(live?`<path class="flow" d="${d}"${w.col==='#f2f2f2'||w.col==='#f2c230'?' style="stroke:#1d1d1f"':''}/>`:'')+[a,z].map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3.6" fill="#c3c7ca" stroke="#6f7478" stroke-width="1"/>`).join('')+`<path class="whit" data-w="${w.id}" d="${d}"/>`;
   if(s){const P=[a,...(w.pts||[]).map(([x,y])=>({x,y})),z];hd+=P.slice(0,-1).map((q,i)=>{const n=P[i+1];return Math.hypot(n.x-q.x,n.y-q.y)<30?'':`<circle class="wm" data-wm="${w.id}:${i}" cx="${(q.x+n.x)/2}" cy="${(q.y+n.y)/2}" r="5"><title>Drag to add a bend</title></circle>`}).join('')+(w.pts||[]).map(([x,y],i)=>`<circle class="wh" data-wp="${w.id}:${i}" cx="${x}" cy="${y}" r="7"><title>Drag to move, double-click to remove</title></circle>`).join('')}});
  let ru='';if(pend)ru=`<path id="rub" d="${rubD(mouse)}"/>`+pendPts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--sel)"/>`).join('');
  sv.innerHTML=GRID('gd')+b+cm+wr+tm+hd+'<g id="hov"></g>'+ru}
@@ -748,7 +769,7 @@ function solveAvg(){const P=[];S.comps.forEach(c=>{if(c.type==='uno'&&running)(I
   for(const k in r){const a=acc[k],b=r[k];if(!a)continue;a.v+=w*b.v;a.i+=w*b.i;a.ib+=w*(b.ib||0);if(b.ch&&a.ch)b.ch.forEach((x,j)=>a.ch[j]+=w*x);if(top){a.x=b.x;a.on=b.on;a.pmax=b.pmax;a.ppin=b.ppin;['tag','loss','lf','P','st','v2','i2','vin'].forEach(q=>a[q]=b[q])}}
   if(top){bw=w;bF=FLOW;bN=NEXT;bV=VV}}
  PWMB=null;FLOW=bF;NEXT=bN;VV=bV;return acc}
-function solve(){msg=null;let warn=null,mx=false;for(let k=0;k<6;k++){res=solveAvg();let nb=false;
+function solve(){if(ADV)return advSolve();msg=null;let warn=null,mx=false;for(let k=0;k<6;k++){res=solveAvg();let nb=false;
  S.comps.forEach(c=>{const r=res[c.id];if(!r||burnt.has(c.id))return;const t=c.type,ai=Math.abs(r.i);let m=null;
   if(t==='led'&&r.i>.04)m=`The LED burned out: ${fmtI(r.i)} flowed through it and the limit is 40 mA. Add a resistor in series.`;
   else if(t==='rgb'&&Math.max(...(r.ch||[0]))>.04)m='The RGB LED burned out: one colour took more than 40 mA. Give each colour leg its own resistor.';
@@ -771,7 +792,7 @@ function syncDyn(){const need=running&&S.comps.some(c=>c.type==='cap'||c.type===
 function buzz(on){if(TOSC)on=false;try{if(on&&!OSC){AC=AC||new(window.AudioContext||window.webkitAudioContext)();const g=AC.createGain();g.gain.value=.04;OSC=AC.createOscillator();OSC.type='triangle';OSC.frequency.value=2300;OSC.connect(g).connect(AC.destination);OSC.start()}else if(!on&&OSC){OSC.stop();OSC=null}}catch(e){}}
 
 /* ---------- status, inspector ---------- */
-function status(){const el=$('status');let cls='',t;const bats=S.comps.filter(c=>isSrc(c)||c.type==='uno');buzz(running&&!!res&&S.comps.some(c=>c.type==='buzzer'&&!burnt.has(c.id)&&res[c.id]&&res[c.id].i>.005));
+function status(){if(ADV)return advStatus();const el=$('status');let cls='',t;const bats=S.comps.filter(c=>isSrc(c)||c.type==='uno');buzz(running&&!!res&&S.comps.some(c=>c.type==='buzzer'&&!burnt.has(c.id)&&res[c.id]&&res[c.id].i>.005));
  if(armed)t=`Tap the workbench where the ${T[armed].n} should go.`;
  else if(pend)t='Drawing a wire: click empty space to add a bend, click a terminal or hole to finish, Esc to cancel.';
  else if(!running)t=S.comps.length?'Simulation is off. Press Start Simulation to power the circuit.':'Add a battery and some parts from the Components panel.';
@@ -792,14 +813,14 @@ function readings(){const el=$('rd');if(!el)return;const c=sel&&sel.k==='c'&&byI
  if(!c||c.type==='breadboard'){el.innerHTML='';return}
  if(!running||!res||!res[c.id]){el.innerHTML='<p class="hint">Start the simulation to see live voltage and current.</p>';return}
  const r=res[c.id],bat=isSrc(c),v=bat?-r.v:Math.abs(r.v),i=Math.abs(r.i),st=r.x||[[bat?'Terminal':'Voltage',fmtV(v)],['Current',fmtI(i)],['Power',fmtP(v*i)]];
- el.innerHTML=`<span class="lab">Live readings</span><div class="stats">${st.map(([a,b])=>`<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`}
+ el.innerHTML=`<span class="lab">Live readings</span><div class="stats${ADV?' st1':''}">${st.map(([a,b])=>`<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`+(ADV&&r.wave?waveSVG(r.wave):'')+(ADV&&r.math?`<span class="lab">The maths</span><p class="hint">${r.math}</p>`:'')}
 function props(){const P=$('prop');if(!sel){P.hidden=true;return}P.hidden=false;
  const chips=(arr,cur,lab,cls='')=>`<div class="chips">${arr.map(v=>`<button class="chip${cls}${String(v)===String(cur)?' on':''}" data-act="set" data-val="${v}">${lab(v)}</button>`).join('')}</div>`;
  let h='<button class="x" data-act="close" aria-label="Close">×</button>';
  if(sel.k==='w'){const w=S.wires.find(x=>x.id===sel.id);if(!w){sel=null;return props()}
   P.innerHTML=h+`<h2>Wire</h2><p class="hint">Joins two points so they sit at the same voltage. Drag the white dots to reroute it, drag a blue dot to add a bend, double-click a white dot to remove it.</p><span class="lab">Colour</span>`+chips(WCOL,w.col,v=>`<span class="sw" style="background:${v}"></span>`,' dot')+`<span class="lab">Shape</span><div class="chips"><button class="chip" data-act="wl">Right-angle</button><button class="chip" data-act="ws">Straight</button></div>`+`<div class="acts"><button class="act del" data-act="del">Delete wire</button></div>`;return}
  const c=byId(sel.id);if(!c){sel=null;return props()}
- h+=`<h2>${T[c.type].n}</h2><p class="hint">${T[c.type].h}</p>`;
+ h+=`<h2>${T[c.type].n}</h2><p class="hint">${T[c.type].h}</p>`;if(isX(c.type))h+=advProps(c);
  if(burnt.has(c.id))h+=`<p class="alert">This part has burned out. Fix the circuit, then replace it.</p>`;
  if(c.type==='battery')h+=`<span class="lab">Voltage</span>`+chips([1.5,3,4.5,6,9,12],c.v,v=>v+' V');
  if(c.type==='resistor')h+=`<span class="lab">Resistance</span>`+chips([100,220,330,470,1000,4700,10000],c.v,fmtR)+`<label class="lab" for="rval">Custom (Ω)</label><input class="num" id="rval" type="number" min="1" max="1000000" value="${c.v}">`;
@@ -823,7 +844,7 @@ function props(){const P=$('prop');if(!sel){P.hidden=true;return}P.hidden=false;
  const kn=$('knob');if(kn){kn.addEventListener('pointerdown',()=>push());kn.addEventListener('input',()=>{c.p=c.type==='ntc'?+kn.value:kn.value/100;const ko=$('ko');if(ko&&SL)ko.textContent=kn.value+SL[4];if(running)solve();render();status();readings();save()})}}
 function updRun(){const b=$('run');b.classList.toggle('on',running);$('cv').classList.toggle('running',running);$('badge').style.visibility=running?'visible':'hidden';syncDyn();
  b.innerHTML=running?'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span class="rl">Stop Simulation</span><span class="rs">Stop</span>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span class="rl">Start Simulation</span><span class="rs">Start</span>'}
-function changed(){if(running)solve();else res=null;render();props();status();save();updRun();refreshCode()}
+let ADVSN='';function changed(){if(ADV){const sn=snapshot();if(sn!==ADVSN){ADVSN=sn;ADVF=null;ADVFQ=null;ADVD=null;ADVH=null}if(!running){ADVF=null;ADVFQ=null}}if(running)solve();else res=null;render();props();status();save();updRun();refreshCode()}
 function del(){if(!sel)return;push();if(sel.k==='c'){const id=sel.id;S.comps=S.comps.filter(c=>c.id!==id);S.wires=S.wires.filter(w=>!w.a.startsWith(id+':')&&!w.b.startsWith(id+':'));burnt.delete(id)}else S.wires=S.wires.filter(w=>w.id!==sel.id);sel=null;changed()}
 function rot(){const c=sel&&sel.k==='c'&&byId(sel.id);if(!c||c.type==='breadboard')return;push();const o=P(c);o.r=(o.r+90)%360;changed()}
 function undo(){const s=hist.pop();if(!s)return;S=JSON.parse(s);sel=null;pend=null;burnt.clear();changed()}
@@ -896,7 +917,7 @@ function endPtr(e){ptrs.delete(e.pointerId);
  if(pan){pan=null;sv.classList.remove('pan');return}if(!drag)return;const d=drag;drag=null;
  if(d.wp){changed();return}
  if(d.press){pressed=null;solve();render();status();readings();return}
- if(!d.moved&&running&&(d.c.type==='switch'||d.c.type==='spdt')){push();d.c.v=!d.c.v}changed()}
+ if(!d.moved&&running&&(d.c.type==='switch'||d.c.type==='spdt')){push();d.c.v=!d.c.v}if(!d.moved&&running&&d.c.type==='xcb'){push();d.c.q.closed=+d.c.q.closed?0:1}changed()}
 sv.addEventListener('pointerup',endPtr);sv.addEventListener('pointercancel',endPtr);
 sv.addEventListener('pointerleave',()=>{const g=$('hov');if(g)g.innerHTML=''});
 sv.addEventListener('wheel',e=>{e.preventDefault();const p=wpt(e);zoom(Math.exp(e.deltaY*.0015),p.x,p.y)},{passive:false});
@@ -909,6 +930,480 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textar
  if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();del()}
  if(e.key.toLowerCase()==='r'&&!e.metaKey&&!e.ctrlKey)rot();
  if(e.key==='+'||e.key==='=')zoom(1/1.25);if(e.key==='-')zoom(1.25)});
+
+/* ================= ADVANCED MODE: power systems (phasor domain, per-unit, 3-phase) ================= */
+const xe=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let ADV=false,ADVR=null,ADVF=null,ADVD=null,ADVH=null,ADVFQ=null,APT='lf',ADVSHOW=false,ACACHE={};
+const SB=100,F0=50;
+const cx=(a,b)=>[a[0]+b[0],a[1]+b[1]],cs=(a,b)=>[a[0]-b[0],a[1]-b[1]],cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1]||1e-30;return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},
+ ca=a=>Math.hypot(a[0],a[1]),cg=a=>Math.atan2(a[1],a[0]),cj=a=>[a[0],-a[1]],cpol=(m,t)=>[m*Math.cos(t),m*Math.sin(t)],ck=(a,k)=>[a[0]*k,a[1]*k],cinv=a=>cd([1,0],a);
+const DEG=r=>r*180/Math.PI,RAD=d=>d*Math.PI/180,AOP=cpol(1,RAD(120)),AOP2=cpol(1,RAD(240));
+function csolve(Y,b){const n=b.length,M=Array.from({length:2*n},()=>new Float64Array(2*n)),B=new Float64Array(2*n);
+ for(let i=0;i<n;i++){for(let j=0;j<n;j++){const[g,h]=Y[i][j];M[i][j]=g;M[i][j+n]=-h;M[i+n][j]=h;M[i+n][j+n]=g}B[i]=b[i][0];B[i+n]=b[i][1]}
+ const x=gauss(M,B);return Array.from({length:n},(_,i)=>[x[i],x[i+n]])}
+const LT={ohl132:{n:'132 kV overhead line',kv:132,r:.07,x:.40,b:2.8,amp:600},ohl33:{n:'33 kV overhead line',kv:33,r:.18,x:.38,b:3,amp:400},ohl11:{n:'11 kV overhead line',kv:11,r:.30,x:.36,b:3.2,amp:300},cab11:{n:'11 kV cable',kv:11,r:.16,x:.10,b:100,amp:300},lv:{n:'400 V cable',kv:.4,r:.32,x:.08,b:0,amp:250}};
+const FUEL={coal:{n:'Coal',c:45,co2:.95,min:.4,h:5,tg:6,col:'#7a5c45'},gas:{n:'Gas',c:70,co2:.45,min:.2,h:4,tg:2,col:'#f08c2b'},hydro:{n:'Hydro',c:5,co2:0,min:0,h:3,tg:2.5,col:'#2f7bff'},nuclear:{n:'Nuclear',c:12,co2:0,min:.8,h:6,tg:10,col:'#7c3aed'},diesel:{n:'Diesel',c:180,co2:.75,min:.1,h:1.5,tg:.8,col:'#8a8a8a'}};
+const VGS={YNd1:['YN','d',-30],Dyn11:['D','yn',30],YNyn0:['YN','yn',0],Yd1:['Y','d',-30]};
+const PROF={res:[.45,.4,.38,.37,.38,.45,.6,.75,.7,.62,.6,.62,.65,.63,.62,.66,.75,.9,1,.98,.92,.8,.65,.52],com:[.3,.28,.27,.27,.28,.32,.45,.7,.9,.97,1,1,.98,1,.98,.95,.9,.75,.6,.5,.42,.38,.34,.32],ind:[.75,.75,.74,.74,.76,.8,.9,.97,1,1,1,.98,.95,1,1,.99,.97,.92,.88,.85,.82,.8,.78,.76],flat:Array(24).fill(1)};
+const PROFN={res:'Homes',com:'Offices & shops',ind:'Industry',flat:'Flat'};
+const WINDP=[.62,.66,.7,.68,.6,.55,.48,.4,.35,.3,.28,.3,.34,.38,.45,.5,.55,.6,.66,.7,.72,.7,.68,.65],sunAt=h=>Math.max(0,Math.sin(Math.PI*(h-6)/12))**1.2;
+const CURVE={SI:[.14,.02,'Standard inverse'],VI:[13.5,1,'Very inverse'],EI:[80,2,'Extremely inverse']};
+const isX=t=>!!T[t]&&T[t].cat[0]==='x',SRCX=['xgrid','xgen','xpv','xwind'];
+const n2=(v,d=2)=>(+v).toFixed(d),kvS=v=>v>=1?+(+v).toFixed(2)+' kV':Math.round(v*1000)+' V',mw=v=>(Math.abs(v)>=100?v.toFixed(1):Math.abs(v)>=10?v.toFixed(2):v.toFixed(3)),amp=v=>v>=10000?(v/1000).toFixed(2)+' kA':v>=1000?(v/1000).toFixed(2)+' kA':v.toFixed(v<10?2:0)+' A';
+const qOf=c=>c.q||T[c.type].q,mt=v=>Math.abs(v)>=100?v.toFixed(0):v.toFixed(1);
+
+/* ---------- network model ---------- */
+function advNet(over){const{f}=nets(),names=partNames(),parts=S.comps.filter(c=>isX(c.type)),bus={},B=[],warn=[],OPEN=over&&over.open||new Set();
+ const bi=k=>{const r=f(k);if(!(r in bus)){bus[r]=B.length;B.push({r,kv:0,ph:0,name:'',live:false,isl:-1})}return bus[r]};
+ parts.forEach(c=>terms(c).forEach((t,i)=>{if(c.type!=='bus'||i===0)bi(c.id+':'+i)}));
+ parts.filter(c=>c.type==='bus').forEach(c=>{const b=B[bi(c.id+':0')];if(!b.name)b.name=names[c.id];b.bar=c.id});
+ const br=[],sh=[],h=over&&'h'in over?over.h:ADVH,disp=over&&over.disp||(ADVD&&h!==null&&ADVD.hours[h]?ADVD.hours[h].disp:null);
+ parts.forEach(c=>{const q=qOf(c),N=i=>bi(c.id+':'+i),nm=names[c.id];
+  switch(c.type){
+   case'xline':{const L=LT[q.kind]||LT.ohl11;br.push({c,nm,k:'line',i:N(0),j:N(1),L,km:Math.max(.01,+q.km)});break}
+   case'xtr':br.push({c,nm,k:'tr',i:N(0),j:N(1),q});break;
+   case'xcb':{const cl=+q.closed&&!OPEN.has(c.id);br.push({c,nm,k:'cb',i:N(0),j:N(1),closed:cl});break}
+   case'xgrid':sh.push({c,nm,k:'grid',b:N(0),q});break;
+   case'xgen':{const P=disp&&c.id in disp?disp[c.id]:+q.p;sh.push({c,nm,k:'gen',b:N(0),q,P,on:!(disp&&c.id in disp)||P>1e-6||!q.auto});break}
+   case'xpv':sh.push({c,nm,k:'ren',b:N(0),q,P:+q.mw*(h!==null?sunAt(h):q.sun/100)*(disp&&disp._cur?disp._cur:1)});break;
+   case'xwind':sh.push({c,nm,k:'ren',b:N(0),q,P:+q.mw*(h!==null?WINDP[h]:q.wind/100)*(disp&&disp._cur?disp._cur:1)});break;
+   case'xload':{const s=(h!==null?PROF[q.prof||'flat'][h]:1)*(disp&&disp._shed?1-disp._shed:1),P=+q.mw*s;sh.push({c,nm,k:'load',b:N(0),P,Q:P*Math.tan(Math.acos(clamp(+q.pf,.1,1)))});break}
+   case'xmotor':{const s=h!==null?PROF.ind[h]:1,P=+q.mw*s;sh.push({c,nm,k:'motor',b:N(0),P,Q:P*Math.tan(Math.acos(clamp(+q.pf,.1,1))),q});break}
+   case'xcap':sh.push({c,nm,k:'cap',b:N(0),B:+q.on?+q.mvar/SB:0});break;
+   case'xul':{const tp=Math.tan(Math.acos(clamp(+q.pf,.1,1))),P=(+q.a+ +q.b+ +q.c)/1000;sh.push({c,nm,k:'ul',b:N(0),P,Q:P*tp,q});break}}});
+ // islands through closed branches
+ const par=B.map((_,i)=>i),fd=i=>{while(par[i]!==i)i=par[i]=par[par[i]];return i};
+ br.forEach(e=>{if(e.k!=='cb'||e.closed)par[fd(e.i)]=fd(e.j)});
+ // base kV + phase shift by BFS from sources
+ const adj=B.map(()=>[]);br.forEach(e=>{if(e.k==='cb'&&!e.closed)return;adj[e.i].push([e,e.j,1]);adj[e.j].push([e,e.i,0])});
+ const Q=[];sh.forEach(s=>{if(s.k==='grid'||s.k==='gen'||s.k==='ren'){const kv=+s.q.kv;if(!B[s.b].kv){B[s.b].kv=kv;Q.push(s.b)}else if(Math.abs(B[s.b].kv-kv)/kv>.05)warn.push(`${s.nm} is rated ${kvS(kv)} but its bus runs at ${kvS(B[s.b].kv)}.`)}});
+ while(Q.length){const i=Q.shift();adj[i].forEach(([e,j,fwd])=>{let kv=B[i].kv,ph=B[i].ph;if(e.k==='tr'){const hv=+e.q.hv,lv=+e.q.lv,sft=(VGS[e.q.vg]||VGS.Dyn11)[2];kv=fwd?B[i].kv*lv/hv:B[i].kv*hv/lv;ph=fwd?ph+sft:ph-sft}
+  if(!B[j].kv){B[j].kv=kv;B[j].ph=ph;Q.push(j)}})}
+ br.forEach(e=>{if(e.k==='tr'){const kvi=B[e.i].kv,kvj=B[e.j].kv;if(kvi&&Math.abs(kvi-e.q.hv)/e.q.hv>.1)warn.push(`${e.nm}: its HV side (${kvS(+e.q.hv)}) is connected to a ${kvS(kvi)} bus. Check which way up it is.`)}
+  if(e.k==='line'&&B[e.i].kv&&Math.abs(B[e.i].kv-e.L.kv)/e.L.kv>.2)warn.push(`${e.nm} is a ${e.L.n} but runs at ${kvS(B[e.i].kv)}.`)});
+ // slack per island
+ const isl={};B.forEach((b,i)=>{const r=fd(i);(isl[r]=isl[r]||{bus:[],src:[]}).bus.push(i);b.isl=r});
+ sh.forEach(s=>{if(s.k==='grid'||(s.k==='gen'&&s.on))isl[fd(s.b)].src.push(s)});
+ Object.values(isl).forEach(I=>{if(!I.src.length){if(sh.some(s=>s.k==='ren'&&fd(s.b)===fd(I.bus[0])))warn.push('Solar and wind inverters follow the grid: they need a generator or an external grid in the same network to run.');return}
+  const sl=I.src.find(s=>s.k==='grid')||I.src.filter(s=>s.k==='gen').sort((a,b)=>b.q.mva-a.q.mva)[0];I.slack=sl;sl.slack=true;I.bus.forEach(i=>{if(B[i].kv)B[i].live=true})});
+ B.forEach(b=>{b.zb=b.kv*b.kv/SB;b.ib=b.kv?SB/(Math.sqrt(3)*b.kv)*1000:0});
+ return{B,br,sh,warn,isl,fd,f,names,parts}}
+function brY(e,N,seq){const B=N.B;if(e.k==='cb')return e.closed?{y:[0,-1e4]}:null;
+ if(e.k==='line'){const zb=B[e.i].zb||1,r=e.L.r*e.km/zb,x=e.L.x*e.km/zb,z=seq===0?[r*2.5,x*3]:[r,x];return{y:cinv(z),b:seq===1&&!e.flt?e.L.b*1e-6*e.km*zb:0,zo:[r,x]}}
+ const q=e.q,Z=q.z/100*SB/q.mva,th=Math.atan(+q.xr||10),z=[Z*Math.cos(th),Z*Math.sin(th)],t=seq===1&&!e.flt?1+q.tap/100:1;return{y:cinv(z),t,z}}
+function ybus(N,seq,opt={}){const n=N.B.length,Y=Array.from({length:n},()=>Array.from({length:n},()=>[0,0])),add=(i,j,v)=>{Y[i][j]=cx(Y[i][j],v)};
+ N.br.forEach(e=>{if(!N.B[e.i].live||!N.B[e.j].live)return;const p=brY(Object.assign(e,{flt:!!opt.flt}),N,seq);if(!p)return;const{y}=p;
+  if(e.k==='tr'&&seq===0){const[hw,lw]=VGS[e.q.vg]||VGS.Dyn11,hg=hw==='YN',lg=lw==='yn',hd=hw==='D',ld=lw==='d';
+   if(hg&&lg){add(e.i,e.i,y);add(e.j,e.j,y);add(e.i,e.j,ck(y,-1));add(e.j,e.i,ck(y,-1))}else if(hg&&ld)add(e.i,e.i,y);else if(hd&&lg)add(e.j,e.j,y);return}
+  if(e.k==='tr'&&p.t!==1){const t=p.t;add(e.i,e.i,ck(y,1/(t*t)));add(e.j,e.j,y);add(e.i,e.j,ck(y,-1/t));add(e.j,e.i,ck(y,-1/t));return}
+  add(e.i,e.i,y);add(e.j,e.j,y);add(e.i,e.j,ck(y,-1));add(e.j,e.i,ck(y,-1));if(p.b){add(e.i,e.i,[0,p.b/2]);add(e.j,e.j,[0,p.b/2])}});
+ N.sh.forEach(s=>{if(!N.B[s.b].live)return;if(s.k==='cap'&&!opt.flt)add(s.b,s.b,[0,s.B]);
+  if(opt.flt){if(s.k==='grid'){const z=SB/s.q.sc,th=Math.atan(10);add(s.b,s.b,cinv([z*Math.cos(th),z*Math.sin(th)]))}
+   if(s.k==='gen'&&s.on){const x=s.q.xd/100*SB/s.q.mva;if(seq!==0)add(s.b,s.b,cinv([x/40,x]));else if(s.q.gnd!=='none')add(s.b,s.b,cinv([s.q.gnd==='res'?3*10/(N.B[s.b].zb||1):x/40,.4*x]))}
+   if(seq!==0&&s.k==='motor'&&s.P>0){const x=.17*SB/(s.P/.85);add(s.b,s.b,cinv([x/10,x]))}
+   if(seq!==0&&(s.k==='load'||s.k==='ul')&&s.P>0){const v=opt.V?ca(opt.V[s.b])||1:1;add(s.b,s.b,ck(cj([s.P/SB,s.Q/SB]),1/(v*v)))}}});
+ for(let i=0;i<n;i++)Y[i][i]=cx(Y[i][i],[1e-9,0]);return Y}
+
+/* ---------- Newton-Raphson load flow ---------- */
+function advLF(N){const n=N.B.length,Y=ybus(N,1),B=N.B,Pi=new Float64Array(n),Qi=new Float64Array(n),type=B.map(b=>b.live?0:3),Vs=new Float64Array(n).fill(1),Qmin=new Float64Array(n),Qmax=new Float64Array(n),hasPV=new Array(n).fill(false);
+ N.sh.forEach(s=>{const b=s.b;if(!B[b].live)return;
+  if(s.k==='load'||s.k==='motor'||s.k==='ul'){Pi[b]-=s.P/SB;Qi[b]-=s.Q/SB}
+  if(s.k==='ren')Pi[b]+=s.P/SB;
+  if(s.k==='gen'&&s.on){if(!s.slack){Pi[b]+=s.P/SB;hasPV[b]=true}Vs[b]=+s.q.vs;Qmin[b]-=.6*s.q.mva/SB;Qmax[b]+=.6*s.q.mva/SB;if(type[b]!==2)type[b]=s.slack?2:1}
+  if(s.k==='grid'){type[b]=2;Vs[b]=+s.q.vs}});
+ Object.values(N.isl).forEach(I=>{if(!I.slack)I.bus.forEach(i=>type[i]=3)});
+ const th=new Float64Array(n),vm=new Float64Array(n);for(let i=0;i<n;i++)vm[i]=type[i]===3?0:type[i]===0?1:Vs[i];
+ let conv=false,it=0,lim=[];
+ const calc=()=>{const V=Array.from({length:n},(_,i)=>cpol(vm[i],th[i])),S=[];for(let i=0;i<n;i++){let I=[0,0];for(let k=0;k<n;k++)if(Y[i][k][0]||Y[i][k][1])I=cx(I,cm(Y[i][k],V[k]));S.push(cm(V[i],cj(I)))}return{V,S}};
+ for(let outer=0;outer<4;outer++){
+  const ia=[],iv=[];for(let i=0;i<n;i++){if(type[i]===0||type[i]===1)ia.push(i);if(type[i]===0)iv.push(i)}
+  const m=ia.length+iv.length;if(!m){conv=true;break}
+  const F=()=>{const{S}=calc(),r=new Float64Array(m);ia.forEach((i,k)=>r[k]=Pi[i]-S[i][0]);iv.forEach((i,k)=>r[ia.length+k]=Qi[i]-S[i][1]);return r};
+  const set=(x)=>{ia.forEach((i,k)=>th[i]=x[k]);iv.forEach((i,k)=>vm[i]=x[ia.length+k])},get=()=>{const x=new Float64Array(m);ia.forEach((i,k)=>x[k]=th[i]);iv.forEach((i,k)=>x[ia.length+k]=vm[i]);return x};
+  conv=false;for(it=0;it<30;it++){const x=get(),r=F();let mx=0;for(const v of r)mx=Math.max(mx,Math.abs(v));if(mx<1e-8){conv=true;break}if(!isFinite(mx)||mx>1e6)break;
+   const J=Array.from({length:m},()=>new Float64Array(m));for(let k=0;k<m;k++){const h=1e-7;x[k]+=h;set(x);const r2=F();for(let a=0;a<m;a++)J[a][k]=(r2[a]-r[a])/h;x[k]-=h}set(x);
+   const dx=gauss(J,Array.from(r));let st=1;for(const v of dx)st=Math.max(st,Math.abs(v)/.5);for(let k=0;k<m;k++)x[k]-=dx[k]/st;set(x)}
+  if(!conv)break;
+  const{S}=calc();let ch=false;for(let i=0;i<n;i++)if(type[i]===1){const qg=S[i][1]-Qi[i];if(qg>Qmax[i]+1e-6||qg<Qmin[i]-1e-6){type[i]=0;Qi[i]+=qg>Qmax[i]?Qmax[i]:Qmin[i];lim.push(i);ch=true}}
+  if(!ch)break}
+ const{V,S}=calc();return{conv,it,V,S,type,Y,lim,Pi,Qi}}
+
+/* ---------- solve + results ---------- */
+function advSolve(){msg=null;const N=advNet(),L=advLF(N),R={},B=N.B,F={},nm=N.names;ADVR={N,L,conv:L.conv,warn:N.warn};
+ const kv=i=>B[i].kv,vk=i=>ca(L.V[i])*kv(i),ang=i=>DEG(cg(L.V[i]))+B[i].ph,ib=i=>B[i].ib;
+ const W=(v,i,extra)=>Object.assign({v,i},extra||{});
+ let Pg=0,Qg=0,Pl=0,Ql=0,over=[],vmin=null,vmax=null;
+ B.forEach((b,i)=>{if(!b.live||!L.conv)return;const pu=ca(L.V[i]);if(!vmin||pu<vmin[0])vmin=[pu,i];if(!vmax||pu>vmax[0])vmax=[pu,i];if(pu>1e-6)F[b.r]=1});
+ const busTxt=i=>B[i].name||('node at '+(N.parts.find(c=>terms(c).some((t,k)=>N.f(c.id+':'+k)===B[i].r))?nm[N.parts.find(c=>terms(c).some((t,k)=>N.f(c.id+':'+k)===B[i].r)).id]:'?'));
+ ADVR.busTxt=busTxt;
+ const vph=i=>{const vln=ca(L.V[i])*kv(i)*1000/Math.sqrt(3);return cpol(vln,RAD(ang(i)))};
+ N.parts.forEach(c=>{const q=qOf(c),N0=bus=>{const r=N.f(c.id+':'+bus);return B.findIndex(b=>b.r===r)};let o={v:0,i:0};R[c.id]=o;
+  if(!L.conv){o.tag=c.type==='bus'?'no solution':'';return}
+  if(c.type==='bus'){const i=N0(0);if(!B[i].live){o.tag='de-energised';o.x=[['Status','De-energised']];return}const pu=ca(L.V[i]);o.pu=pu;o.kv=vk(i);
+   o.tag=`${pu<.95||pu>1.05?'⚠ ':''}${kvS(vk(i))} · ${n2(pu,3)} pu ∠${n2(ang(i),1)}°`;o.x=[['Voltage',`${kvS(vk(i))} (${n2(pu,3)} pu)`],['Angle',n2(ang(i),2)+'°'],['Base',`${kvS(kv(i))}, Zbase ${n2(B[i].zb,3)} Ω, Ibase ${amp(ib(i))}`]];
+   o.wave={kind:'bus',V:vph(i)};o.warn=pu<.95||pu>1.05;return}
+  const br=N.br.find(e=>e.c===c),sh=N.sh.find(s=>s.c===c);
+  if(br){const i=br.i,j=br.j;if(!B[i].live&&!B[j].live){o.tag=br.k==='cb'&&!br.closed?'OPEN':'de-energised';o.x=[['Status',o.tag]];return}
+   const p=brY(br,N,1);let Iij=[0,0],Iji=[0,0];
+   if(p&&B[i].live&&B[j].live){const Vi=L.V[i],Vj=L.V[j];if(br.k==='tr'&&p.t!==1){Iij=cm(p.y,cs(ck(Vi,1/(p.t*p.t)),ck(Vj,1/p.t)));Iji=cm(p.y,cs(Vj,ck(Vi,1/p.t)))}else{Iij=cx(cm(p.y,cs(Vi,Vj)),cm([0,(p.b||0)/2],Vi));Iji=cx(cm(p.y,cs(Vj,Vi)),cm([0,(p.b||0)/2],Vj))}}
+   const Sij=ck(cm(L.V[i]||[0,0],cj(Iij)),SB),Sji=ck(cm(L.V[j]||[0,0],cj(Iji)),SB),Ai=ca(Iij)*ib(i),Aj=ca(Iji)*ib(j),loss=cx(Sij,Sji);
+   o.i=Math.max(Ai,Aj);o.P=Sij[0];o.Qf=Sij[1];o.dir=Sij[0]>=0?1:-1;o.loss=loss[0];
+   if(br.k==='line'){const ld=o.i/br.L.amp*100;o.load=ld;if(ld>100)over.push(`${nm[c.id]} ${ld.toFixed(0)}%`);
+    o.tag=`${ld>100?'⚠ ':''}${mt(Math.abs(Sij[0]))} MW ${Sij[1]>=0?'+':'−'} j${mt(Math.abs(Sij[1]))} MVAr · ${ld.toFixed(0)}%`;
+    const zb=B[i].zb||1;o.x=[['Sending end',`${mw(Sij[0])} MW, ${mw(Sij[1])} MVAr`],['Receiving end',`${mw(-Sji[0])} MW, ${mw(-Sji[1])} MVAr`],['Current',`${amp(o.i)} of ${br.L.amp} A (${ld.toFixed(0)}%)`],['Losses',`${mw(loss[0])} MW, ${mw(loss[1])} MVAr`]];
+    o.math=`Z = (${br.L.r} + j${br.L.x}) Ω/km × ${br.km} km = ${n2(br.L.r*br.km)} + j${n2(br.L.x*br.km)} Ω. Zbase = ${kvS(kv(i))}² / ${SB} MVA = ${n2(zb,3)} Ω, so z = ${n2(br.L.r*br.km/zb,4)} + j${n2(br.L.x*br.km/zb,4)} pu. Loss = I²R per phase × 3.`;
+    o.wave={kind:'br',V:vph(i),I:cpol(Ai,cg(Iij)+RAD(B[i].ph))}}
+   else if(br.k==='tr'){const ld=ca(Sij)/q.mva*100;o.load=ld;if(ld>100)over.push(`${nm[c.id]} ${ld.toFixed(0)}%`);
+    o.tag=`${ld>100?'⚠ ':''}${mt(ca(Sij))} MVA · ${ld.toFixed(0)}%`;const Z=q.z/100*SB/q.mva;
+    o.x=[['HV side',`${mw(Sij[0])} MW, ${mw(Sij[1])} MVAr, ${amp(Ai)}`],['LV side',`${mw(-Sji[0])} MW, ${mw(-Sji[1])} MVAr, ${amp(Aj)}`],['Loading',`${ld.toFixed(1)}% of ${q.mva} MVA`],['Tap / losses',`${q.tap>0?'+':''}${q.tap}% · ${mw(loss[0])} MW`]];
+    o.math=`z = ${q.z}% × (${SB} MVA / ${q.mva} MVA) = ${n2(Z,4)} pu on the ${SB} MVA base. ${q.vg}: LV ${VGS[q.vg][2]>=0?'leads':'lags'} HV by ${Math.abs(VGS[q.vg][2])}°.`;
+    o.wave={kind:'br',V:vph(i),I:cpol(Ai,cg(Iij)+RAD(B[i].ph))}}
+   else{o.tag=br.closed?amp(o.i):'OPEN';o.x=[['Status',br.closed?'Closed':'Open'],['Current',amp(o.i)],['Relay',`${CURVE[q.curve][2]}, Is ${q.is} A, TMS ${q.tms}`],['Breaking capacity',q.ka+' kA']];if(br.closed)o.wave={kind:'br',V:vph(i),I:cpol(Ai,cg(Iij)+RAD(B[i].ph))}}
+   return}
+  if(sh){const b=sh.b;if(!B[b].live){o.tag=sh.k==='ren'&&sh.P>0?'no grid to follow':'de-energised';o.x=[['Status',o.tag]];return}
+   const V=L.V[b],pu=ca(V),Vp=vph(b);
+   if(sh.k==='grid'||sh.k==='gen'){let P,Qv;if(sh.slack){let p0=L.S[b][0]-L.Pi[b],q0=L.S[b][1]-L.Qi[b];
+     const others=N.sh.filter(s=>s!==sh&&s.b===b&&(s.k==='gen'&&s.on&&!s.slack));others.forEach(s=>p0-=s.P/SB);P=p0*SB;Qv=q0*SB}
+    else{P=sh.k==='gen'?(sh.on?sh.P:0):0;const qs=N.sh.filter(s=>s.b===b&&s.k==='gen'&&s.on),tot=qs.reduce((a,s)=>a+s.q.mva,0)||1;Qv=(L.S[b][1]-L.Qi[b])*SB*(sh.q.mva/tot)}
+    if(sh.k==='gen'&&!sh.on){P=0;Qv=0}
+    o.P=P;o.Q=Qv;Pg+=P;Qg+=Qv;const I=Math.hypot(P,Qv)/(Math.sqrt(3)*vk(b))*1000,pf=Math.hypot(P,Qv)?Math.abs(P)/Math.hypot(P,Qv):1;o.i=I;
+    if(sh.k==='grid'){o.tag=`${P>=0?'Import':'Export'} ${mt(Math.abs(P))} MW · ${mt(Qv)} MVAr`;o.x=[['Active power',mw(P)+' MW'],['Reactive power',mw(Qv)+' MVAr'],['Current',amp(I)],['Fault level',q.sc+' MVA']];o.math=`Source impedance = ${SB} / ${q.sc} = ${n2(SB/q.sc,4)} pu (X/R = 10).`}
+    else{const ld=Math.hypot(P,Qv)/q.mva*100;o.tag=sh.on?`${mt(P)} MW · ${mt(Qv)} MVAr`:'offline';o.x=[['Output',`${mw(P)} MW, ${mw(Qv)} MVAr`],['Power factor',n2(pf,3)+(Qv>=0?' lagging':' leading')],['Loading',ld.toFixed(0)+'% of '+q.mva+' MVA'],['Role',sh.slack?'Swing (balances the network)':'PV (holds P and V)']];
+     if(L.lim.includes(b))o.x.push(['Limit','Reactive power limit reached: voltage not held']);o.math=`X″d = ${q.xd}% × ${SB}/${q.mva} = ${n2(q.xd/100*SB/q.mva,4)} pu. ${FUEL[q.fuel].n}: ${FUEL[q.fuel].c} $/MWh, ${FUEL[q.fuel].co2} t CO₂/MWh.`}
+    o.wave={kind:'br',V:Vp,I:cpol(I,cg(cj([P,Qv]))+cg(Vp))};return}
+   if(sh.k==='ren'){const P=sh.P;o.P=P;Pg+=P;o.i=P/(Math.sqrt(3)*vk(b))*1000;o.tag=`${mt(P)} MW`;o.x=[['Output',mw(P)+' MW at unity power factor'],['Available',`${Math.round(P/q.mw*100)}% of ${q.mw} MW`]];o.wave={kind:'br',V:Vp,I:cpol(o.i,cg(Vp))};return}
+   if(sh.k==='cap'){const Qc=sh.B*pu*pu*SB;o.Q=Qc;o.tag=+q.on?`${mt(Qc)} MVAr`:'switched off';o.x=[['Reactive power',`${mw(Qc)} MVAr (rated ${q.mvar} at 1 pu)`],['Note','Q = B·V²: it gives less when the voltage sags']];o.i=Qc/(Math.sqrt(3)*vk(b))*1000;o.wave={kind:'br',V:Vp,I:cpol(o.i,cg(Vp)+Math.PI/2)};return}
+   const P=sh.P,Qv=sh.Q;Pl+=P;Ql+=Qv;const S=Math.hypot(P,Qv),I=S/(Math.sqrt(3)*vk(b))*1000,pf=S?P/S:1;o.P=P;o.Q=Qv;o.i=I;
+   if(sh.k==='ul'){const vln=ca(Vp),cn=q.conn==='D',tp=Math.tan(Math.acos(clamp(+q.pf,.1,1))),ph=[0,-120,120].map(a=>cx(cpol(1,cg(Vp)+RAD(a)),[0,0]));
+    const Sx=['a','b','c'].map(k=>[+q[k]*1000,+q[k]*1000*tp]);let I3;
+    if(!cn)I3=Sx.map((s,k)=>cj(cd(s,ck(ph[k],vln))));else{const VL=[0,1,2].map(k=>cs(ck(ph[k],vln),ck(ph[(k+1)%3],vln))),Id=Sx.map((s,k)=>cj(cd(s,VL[k])));I3=[cs(Id[0],Id[2]),cs(Id[1],Id[0]),cs(Id[2],Id[1])]}
+    const In=cx(cx(I3[0],I3[1]),I3[2]),mx=Math.max(...I3.map(ca));o.In=ca(In);o.Imax=mx;o.Iph=I3.map(ca);
+    o.tag=`Ia ${ca(I3[0]).toFixed(0)} · Ib ${ca(I3[1]).toFixed(0)} · Ic ${ca(I3[2]).toFixed(0)} · In ${ca(In).toFixed(0)} A`;
+    o.x=[['Phase currents',I3.map((x,k)=>'abc'[k]+' '+ca(x).toFixed(1)+' A').join(', ')],['Neutral current',ca(In).toFixed(1)+' A'+(cn?' (delta: no neutral)':'')],['Total',`${mw(P*1000)} kW, ${mw(Qv*1000)} kVAr`],['Model','The supply voltages are assumed balanced']];
+    o.math=cn?'In a delta load each phase load sits between two lines, so there is no neutral wire: Ia = Iab − Ica, and so on.':'In = Ia + Ib + Ic (phasor sum). Balanced phases cancel to zero; unbalanced ones leave a current in the neutral.';
+    o.wave={kind:'ul',V:Vp,I3,In};return}
+   o.tag=`${mt(P)} MW · ${mt(Qv)} MVAr · pf ${n2(pf,2)}`;o.x=[['Demand',`${mw(P)} MW, ${mw(Qv)} MVAr`],['Power factor',n2(pf,3)+' lagging'],['Current',amp(I)],['Voltage',`${kvS(vk(b))} (${n2(pu,3)} pu)`]];
+   if(c.type==='xload'&&ADVH!==null)o.x.push(['At '+pad(ADVH)+':00',`${PROFN[q.prof]} profile, ${Math.round(PROF[q.prof][ADVH]*100)}% of peak`]);
+   o.math=`S = P + jQ, Q = P·tan(cos⁻¹ pf) = ${mw(P)} × ${n2(Math.tan(Math.acos(clamp(+q.pf,.1,1))),3)} = ${mw(Qv)} MVAr. I = S / (√3·V) = ${amp(I)}.`;
+   o.wave={kind:'br',V:Vp,I:cpol(I,cg(Vp)-Math.acos(clamp(pf,0,1)))};return}});
+ const loss=Pg-Pl;ADVR.sum={Pg,Qg,Pl,Ql,loss,vmin,vmax,over,lim:L.lim};
+ if(ADVF&&ADVSHOW)ADVF.overlay.forEach(([id,t])=>{if(R[id])R[id].tag=t});
+ res=R;FLOW=F;NODE=N.f;
+ if(!L.conv)msg='The load flow did not converge: the network cannot carry this load (voltage collapse). Reduce the load, shorten the lines, or add generation or reactive support.';}
+function advStatus(){let t,cls='';if(armed)t=`Tap the workbench where the ${T[armed].n} should go.`;else if(pend)t='Drawing a wire: click empty space to add a bend, click a terminal to finish, Esc to cancel.';
+ else if(!running)t=S.comps.length?'The network is switched off. Press Start Simulation to energise it and run a load flow.':'Add an External Grid or a Generator, a Busbar and some loads from the panel.';
+ else if(!ADVR||!ADVR.conv){t=msg||'No solution.';cls='err'}
+ else{const s=ADVR.sum;if(!s.Pg&&!s.Pl){t='Nothing is energised. Every network needs an External Grid or a Generator connected to it.';cls='warn'}
+  else{t=`Load flow converged in ${ADVR.L.it} iterations · Generation ${mw(s.Pg)} MW · Load ${mw(s.Pl)} MW · Losses ${mw(s.loss)} MW (${s.Pg?n2(s.loss/s.Pg*100,1):0}%)`+(s.vmin?` · V ${n2(s.vmin[0],3)}–${n2(s.vmax[0],3)} pu`:'');
+   const w=[...s.over.map(x=>'Overloaded: '+x),...ADVR.warn];if(s.vmin&&(s.vmin[0]<.95||s.vmax[0]>1.05))w.unshift(`Voltage out of limits at ${ADVR.busTxt(s.vmin[0]<.95?s.vmin[1]:s.vmax[1])}`);
+   if(w.length){t+=' · '+w[0];cls='warn'}else cls='ok'}}
+ const el=$('status');el.className='status '+cls;el.querySelector('span').textContent=t;renderMis();renderAdvP()}
+
+/* ---------- faults + protection ---------- */
+function advFaultRun(busI,type,zfOhm,opts={}){if(!ADVR||!ADVR.conv)return null;const open=new Set(opts.open||[]),events=[],acc={},failed=new Set();let t=0,first=null,cleared=false,tclear=null;
+ const Vpre=ADVR.L.V,srcIn=(N)=>{const k=N.fd(busI);return N.sh.some(s=>(s.k==='grid'||(s.k==='gen'&&s.on))&&N.fd(s.b)===k)};
+ const one=()=>{const N=advNet({open,h:ADVH});N.B.forEach((b,i)=>b.live=b.live&&!!ADVR.N.B[i]&&ADVR.N.B[i].live);
+  if(!srcIn(N))return null;const Y=[1,2,0].map(s=>ybus(N,s,{flt:true,V:Vpre})),n=N.B.length,e=Array.from({length:n},(_,i)=>i===busI?[1,0]:[0,0]);
+  const Zc=Y.map(y=>csolve(y,e)),Z1=Zc[0][busI],Z2=Zc[1][busI],Z0=Zc[2][busI],zb=N.B[busI].zb||1,Zf=[zfOhm/zb,0],Vf=Vpre[busI];let I1=[0,0],I2=[0,0],I0=[0,0];
+  if(type==='3ph')I1=cd(Vf,cx(Z1,Zf));else if(type==='slg'){I1=cd(Vf,cx(cx(cx(Z1,Z2),Z0),ck(Zf,3)));I2=I1;I0=I1}
+  else if(type==='ll'){I1=cd(Vf,cx(cx(Z1,Z2),Zf));I2=ck(I1,-1)}else{const z03=cx(Z0,ck(Zf,3)),par=cd(cm(Z2,z03),cx(Z2,z03));I1=cd(Vf,cx(Z1,par));I2=ck(cm(I1,cd(z03,cx(Z2,z03))),-1);I0=ck(cm(I1,cd(Z2,cx(Z2,z03))),-1)}
+  const Vs=[0,1,2].map(s=>Array.from({length:n},(_,i)=>{const z=Zc[s][i],I=[I1,I2,I0][s];return s===0?cs(Vpre[i],cm(z,I)):ck(cm(z,I),-1)}));
+  const phs=(i,a1,a2,a0)=>{const ph=RAD(N.B[i].ph-N.B[busI].ph),x1=cm(a1,cpol(1,ph)),x2=cm(a2,cpol(1,-ph));return[cx(cx(a0,x1),x2),cx(cx(a0,cm(AOP2,x1)),cm(AOP,x2)),cx(cx(a0,cm(AOP,x1)),cm(AOP2,x2))]};
+  const If=phs(busI,I1,I2,I0).map(x=>ca(x)*N.B[busI].ib),bI={};
+  N.br.forEach(e2=>{if(!N.B[e2.i].live||!N.B[e2.j].live)return;const p1=brY(Object.assign(e2,{flt:true}),N,1);if(!p1)return;const p0=brY(e2,N,0);
+   const sI=s=>{const V=Vs[s];if(e2.k==='tr'&&s===2){const[hw,lw]=VGS[e2.q.vg]||VGS.Dyn11;if(hw==='YN'&&lw==='yn')return cm(p0.y,cs(V[e2.i],V[e2.j]));if(hw==='YN'&&lw==='d')return cm(p0.y,V[e2.i]);return[0,0]}return cm(s===2?p0.y:p1.y,cs(V[e2.i],V[e2.j]))};
+   const a=phs(e2.i,sI(0),sI(1),sI(2)),ip=Math.max(...a.map(ca))*N.B[e2.i].ib;bI[e2.c.id]={I:ip,I0:ca(sI(2))*3*N.B[e2.i].ib}});
+  return{N,Z1,Z2,Z0,Zf,Vf,I1,I2,I0,If,bI,Vs}};
+ let r=one();if(!r)return{none:true};first=r;
+ for(let k=0;k<8;k++){if(!r){cleared=true;tclear=t;break}
+  let best=null;r.N.br.forEach(e2=>{if(e2.k!=='cb'||!e2.closed||failed.has(e2.c.id))return;const q=qOf(e2.c),m=r.bI[e2.c.id];if(!m)return;const[kk,al]=CURVE[q.curve]||CURVE.SI;
+   const tt=(I,is,tms,inst)=>{let x=I>1.05*is&&is>0?tms*kk/((I/is)**al-1):Infinity;if(inst>0&&I>inst)x=Math.min(x,.02);return x+.05};
+   const tp=Math.min(tt(m.I,+q.is,+q.tms,+q.inst),+q.ie>0?tt(m.I0,+q.ie,+q.tmse,0):Infinity);if(!isFinite(tp))return;const rate=1/tp,rem=(1-(acc[e2.c.id]||0))/rate;
+   if(!best||rem<best.rem)best={e2,rem,rate,I:m.I,I0:m.I0,q}});
+  if(!best||t+best.rem>10){events.push({t:Math.min(10,t+(best?best.rem:10)),txt:'No relay operates: the fault is NOT cleared. Equipment would be badly damaged.',bad:true});break}
+  const dt=best.rem;r.N.br.forEach(e2=>{if(e2.k!=='cb'||!e2.closed)return;const q=qOf(e2.c),m=r.bI[e2.c.id];if(!m)return;const[kk,al]=CURVE[q.curve]||CURVE.SI;
+   const tt=(I,is,tms,inst)=>{let x=I>1.05*is&&is>0?tms*kk/((I/is)**al-1):Infinity;if(inst>0&&I>inst)x=Math.min(x,.02);return x+.05};
+   const tp=Math.min(tt(m.I,+q.is,+q.tms,+q.inst),+q.ie>0?tt(m.I0,+q.ie,+q.tmse,0):Infinity);if(isFinite(tp))acc[e2.c.id]=(acc[e2.c.id]||0)+dt/tp});
+  t+=dt;const nmB=r.N.names[best.e2.c.id];
+  if(best.I>best.q.ka*1000){failed.add(best.e2.c.id);events.push({t,cb:best.e2.c.id,txt:`${nmB} tried to trip but could not break ${amp(best.I)}: it is rated ${best.q.ka} kA. It failed.`,bad:true});continue}
+  open.add(best.e2.c.id);events.push({t,cb:best.e2.c.id,txt:`${nmB} trips at ${n2(t,3)} s (${amp(best.I)}${best.I0>1&&+best.q.ie>0?', earth '+amp(best.I0):''})`});r=one()}
+ if(!r&&!cleared){cleared=true;tclear=t}
+ // coordination: compare the buses lost with the best single breaker that would isolate the fault
+ const tripped=events.filter(e=>e.cb&&!e.bad).map(e=>e.cb);let unnec=[],best=null;
+ const lost=op=>{const N=advNet({open:op}),fed=i=>N.sh.some(s=>(s.k==='grid'||(s.k==='gen'&&s.on))&&N.fd(s.b)===N.fd(i));if(fed(busI))return null;return N.B.filter((b,i)=>!fed(i)).length};
+ if(cleared&&tripped.length){const tc=lost(new Set(tripped));first.N.br.forEach(e2=>{if(e2.k!=='cb'||!e2.closed)return;const l=lost(new Set([e2.c.id]));if(l!==null&&(!best||l<best.l))best={id:e2.c.id,l}});
+  if(best&&tc!==null&&tc>best.l)unnec=tripped.filter(x=>x!==best.id)}
+ let margin=null,marginCB=null;if(cleared&&first){const N=first.N;N.br.forEach(e2=>{if(e2.k!=='cb'||!e2.closed||tripped.includes(e2.c.id))return;const q=qOf(e2.c),m=first.bI[e2.c.id];if(!m)return;const[kk,al]=CURVE[q.curve]||CURVE.SI;
+  let x=m.I>1.05*q.is?q.tms*kk/((m.I/q.is)**al-1):Infinity;if(+q.inst>0&&m.I>+q.inst)x=Math.min(x,.02);x+=.05;if(isFinite(x)){const mg=x-tclear;if(margin===null||mg<margin){margin=mg;marginCB=e2.c.id}}})}
+ const N=first.N,nm=N.names,overlay=[];N.br.forEach(e2=>{const m=first.bI[e2.c.id];if(m&&m.I>1)overlay.push([e2.c.id,`⚡ ${amp(m.I)}${tripped.includes(e2.c.id)?' · TRIPPED':''}`])});
+ N.sh.forEach(s=>{if(s.k==='grid'||s.k==='gen'){}});const bar=N.B[busI].bar;if(bar)overlay.push([bar,`⚡ FAULT ${amp(Math.max(...first.If))}`]);
+ return{bus:busI,busName:ADVR.busTxt(busI),type,zf:zfOhm,first,If:first.If,events,cleared,tclear,unnec,best,margin,marginCB,failed:[...failed],overlay,names:nm}}
+const FTN={'3ph':'Three-phase (balanced)',slg:'Single line-to-ground (a–g)',ll:'Line-to-line (b–c)',dlg:'Double line-to-ground (b–c–g)'};
+
+/* ---------- 24-hour dispatch ---------- */
+function advDay(){const hours=[];let lossEst=0;const save=ADVH;
+ for(let h=0;h<24;h++){ADVH=h;let N=advNet({h,disp:{}});const gens=N.sh.filter(s=>s.k==='gen'),grid=N.sh.find(s=>s.k==='grid');
+  const dem=N.sh.filter(s=>s.k==='load'||s.k==='motor'||s.k==='ul').reduce((a,s)=>a+s.P,0),ren=N.sh.filter(s=>s.k==='ren').reduce((a,s)=>a+s.P,0);
+  const pmax=g=>.9*g.q.mva,pmin=g=>FUEL[g.q.fuel].min*pmax(g),disp={};let need=dem+lossEst-ren,cur=1,shed=0;
+  const fixed=gens.filter(g=>!+g.q.auto),auto=gens.filter(g=>+g.q.auto).sort((a,b)=>FUEL[a.q.fuel].c-FUEL[b.q.fuel].c);
+  fixed.forEach(g=>{disp[g.c.id]=+g.q.p;need-=+g.q.p});const com=[];let cap=0;
+  for(const g of auto){if(cap>=need-1e-9&&!grid&&com.length)break;if(grid&&FUEL[g.q.fuel].c>+grid.q.price)break;com.push(g);cap+=pmax(g)}
+  let mins=com.reduce((a,g)=>a+pmin(g),0);if(mins>need&&ren>0){const sp=Math.min(ren,mins-need);cur=1-sp/ren;need+=sp}
+  let rem=need-mins;com.forEach(g=>disp[g.c.id]=pmin(g));for(const g of com){const add=clamp(rem,0,pmax(g)-pmin(g));disp[g.c.id]+=add;rem-=add}
+  auto.filter(g=>!com.includes(g)).forEach(g=>disp[g.c.id]=0);
+  if(rem>1e-6&&!grid){shed=clamp(rem/dem,0,1)}
+  disp._cur=cur;disp._shed=shed;N=advNet({h,disp});const L=advLF(N);
+  const row={h,disp,dem:dem*(1-shed),unserved:dem*shed,curt:ren*(1-cur),by:{},cost:0,co2:0,loss:0,vmin:9,conv:L.conv};
+  if(L.conv){let Pg=0;N.sh.forEach(s=>{if(!N.B[s.b].live)return;let P=0;
+    if(s.k==='gen'){P=s.slack?(L.S[s.b][0]-L.Pi[s.b])*SB-N.sh.filter(o=>o!==s&&o.b===s.b&&o.k==='gen'&&o.on&&!o.slack).reduce((a,o)=>a+o.P,0):(s.on?s.P:0);row.by[s.q.fuel]=(row.by[s.q.fuel]||0)+P;row.cost+=P*FUEL[s.q.fuel].c;row.co2+=P*FUEL[s.q.fuel].co2;if(s.slack)disp[s.c.id]=P}
+    if(s.k==='grid'){P=(L.S[s.b][0]-L.Pi[s.b])*SB;row.by.import=(row.by.import||0)+P;row.cost+=Math.max(0,P)*s.q.price;row.co2+=Math.max(0,P)*.5}
+    if(s.k==='ren'){P=s.P;const k=s.c.type==='xpv'?'solar':'wind';row.by[k]=(row.by[k]||0)+P}Pg+=P});
+   row.loss=Pg-row.dem;lossEst=Math.max(0,row.loss);N.B.forEach((b,i)=>{if(b.live)row.vmin=Math.min(row.vmin,ca(L.V[i]))})}
+  hours.push(row)}
+ ADVH=save;const tot=k=>hours.reduce((a,r)=>a+(r[k]||0),0);
+ ADVD={hours,energy:tot('dem'),unserved:tot('unserved'),curt:tot('curt'),cost:tot('cost'),co2:tot('co2'),loss:tot('loss'),peak:Math.max(...hours.map(r=>r.dem+r.unserved)),conv:hours.every(r=>r.conv)};return ADVD}
+
+/* ---------- frequency after a generator trip ---------- */
+function advFreq(genId){if(!ADVR||!ADVR.conv)return null;const N=ADVR.N;if(N.sh.some(s=>s.k==='grid'&&N.B[s.b].live))return{grid:true};
+ const gens=N.sh.filter(s=>s.k==='gen'&&s.on&&N.B[s.b].live).map(s=>({s,P0:res[s.c.id]?res[s.c.id].P:s.P,M:s.q.mva,H:FUEL[s.q.fuel].h,R:(+s.q.droop||5)/100,Tg:FUEL[s.q.fuel].tg,dP:0})),trip=gens.find(g=>g.s.c.id===genId);if(!trip)return null;
+ const rest=gens.filter(g=>g!==trip),Lp=ADVR.sum.Pl;let Ek=rest.reduce((a,g)=>a+g.H*g.M,0),f=F0,shed=0,stages=[49.2,48.8,48.4],st=0,nadir=F0,tn=0,black=false;const pts=[],dt=.01,D=1;
+ if(!rest.length)return{trip:trip.s.c.id,black:true,pts:[[0,F0],[.5,45]],nadir:0,rocof:Infinity,fend:0,shed:0,P:trip.P0};
+ let rocof=null;for(let t=0;t<=30;t+=dt){const df=f-F0;rest.forEach(g=>{const tgt=clamp(-(df/F0)/g.R*g.M*.9,-g.P0,Math.max(0,.9*g.M-g.P0));g.dP+=(tgt-g.dP)*dt/g.Tg});
+  const acc=F0/(2*Ek)*(rest.reduce((a,g)=>a+g.dP,0)-trip.P0+shed-D*Lp*(df/F0));if(rocof===null)rocof=acc;f+=acc*dt;
+  if(st<3&&f<stages[st]){shed+=.1*Lp;st++}if(f<nadir){nadir=f;tn=t}if(f<47.5){black=true;pts.push([t,f]);break}if(Math.round(t/dt)%10===0)pts.push([t,f])}
+ return{trip:trip.s.c.id,P:trip.P0,nadir,tn,rocof,fend:f,shed,black,pts,stages:st}}
+
+/* ---------- study panel ---------- */
+let APLAST='';const advSel={bus:null,type:'3ph',zf:0,gen:null};
+function renderAdvP(){const el=$('advp');if(!el||el.hidden||APHOLD)return;const tabs=[['lf','Load flow'],['flt','Faults'],['day','24 hours'],['frq','Frequency']];let h=`<div class="mhd"><span class="grow">Power system study</span><button class="x" type="button" data-px aria-label="Close study">×</button></div><div class="seg ptabs">${tabs.map(([k,n])=>`<button type="button" data-pt="${k}" aria-pressed="${APT===k}">${n}</button>`).join('')}</div>`;
+ if(!running||!ADVR)h+=`<p class="mnote">Press <b>Start Simulation</b> to energise the network. Every study starts from a load flow.</p>`;
+ else if(!ADVR.conv)h+=`<p class="alert">${xe(msg||'No load-flow solution.')}</p>`;
+ else if(APT==='lf'){const s=ADVR.sum,N=ADVR.N,L=ADVR.L;
+  h+=`<div class="mlive"><div><span>Generation</span><b>${mw(s.Pg)} MW + j${mw(s.Qg)} MVAr</b></div><div><span>Load</span><b>${mw(s.Pl)} MW + j${mw(s.Ql)} MVAr</b></div><div><span>Losses</span><b>${mw(s.loss)} MW (${s.Pg?n2(s.loss/s.Pg*100,2):0}%)</b></div><div><span>Iterations</span><b>${L.it} (Newton–Raphson)</b></div></div>`;
+  h+=`<table class="atab"><tr><th>Bus</th><th>kV</th><th>pu</th><th>∠°</th></tr>${N.B.map((b,i)=>b.live&&b.name?`<tr class="${ca(L.V[i])<.95||ca(L.V[i])>1.05?'bad':''}"><td>${xe(b.name)}</td><td>${n2(ca(L.V[i])*b.kv,2)}</td><td>${n2(ca(L.V[i]),3)}</td><td>${n2(DEG(cg(L.V[i]))+b.ph,1)}</td></tr>`:'').join('')}</table>`;
+  const brs=N.br.filter(e=>e.k!=='cb'&&res[e.c.id]&&res[e.c.id].load!==undefined);if(brs.length)h+=`<table class="atab"><tr><th>Branch</th><th>MW</th><th>MVAr</th><th>Load</th></tr>${brs.map(e=>{const r=res[e.c.id];return`<tr class="${r.load>100?'bad':''}"><td>${N.names[e.c.id]}</td><td>${mw(r.P)}</td><td>${mw(r.Qf)}</td><td>${r.load.toFixed(0)}%</td></tr>`}).join('')}</table>`;
+  if(ADVR.warn.length)h+=ADVR.warn.map(w=>`<p class="alert">${xe(w)}</p>`).join('');
+  if(ADVH!==null)h+=`<p class="mnote">Showing hour ${pad(ADVH)}:00 from the 24-hour study. <button type="button" class="lk2" data-hclr>Back to rated values</button></p>`}
+ else if(APT==='flt'){const N=ADVR.N,bl=N.B.map((b,i)=>[b,i]).filter(([b])=>b.live&&b.name);if(advSel.bus===null||!bl.some(([,i])=>i===advSel.bus))advSel.bus=bl.length?bl[bl.length-1][1]:null;
+  h+=`<p>Apply a fault to a busbar. Pre-fault voltages come from the load flow; generators use X″d, loads become impedances, and inverter plants are left out.</p>`;
+  h+=`<label class="lab">Fault location</label><select class="num" data-fs="bus">${bl.map(([b,i])=>`<option value="${i}"${i===advSel.bus?' selected':''}>${xe(b.name)} (${kvS(b.kv)})</option>`).join('')}</select>`;
+  h+=`<label class="lab">Fault type</label><select class="num" data-fs="type">${Object.entries(FTN).map(([k,n])=>`<option value="${k}"${k===advSel.type?' selected':''}>${n}</option>`).join('')}</select>`;
+  h+=`<label class="lab">Fault impedance Zf (Ω)</label><input class="num" type="number" min="0" max="1000" step="0.1" value="${advSel.zf}" data-fs="zf"><div class="macts" style="margin-top:10px"><button type="button" class="pri" data-frun${bl.length?'':' disabled'}>Apply fault</button>${ADVF?'<button type="button" data-fclr>Clear fault</button>':''}</div>`;
+  if(!bl.length)h+=`<p class="mnote">Add a Busbar to the network: faults are applied to busbars.</p>`;
+  const F=ADVF;if(F&&F.none)h+=`<p class="alert">That busbar is not connected to any source.</p>`;
+  if(F&&!F.none){const fr=F.first,zb=fr.N.B[F.bus].zb,Zs=z=>`${n2(z[0],4)} + j${n2(z[1],4)} pu`;
+   h+=`<div class="mres"><b>${FTN[F.type]} at ${xe(F.busName)}</b><div class="mlive"><div><span>Fault current</span><b>Ia ${amp(F.If[0])} · Ib ${amp(F.If[1])} · Ic ${amp(F.If[2])}</b></div><div><span>Z1 / Z2 / Z0</span><b>${n2(ca(fr.Z1),4)} / ${n2(ca(fr.Z2),4)} / ${ca(fr.Z0)>1e5?'∞':n2(ca(fr.Z0),4)} pu</b></div><div><span>Sequence currents</span><b>${n2(ca(fr.I1),3)} / ${n2(ca(fr.I2),3)} / ${n2(ca(fr.I0),3)} pu</b></div><div><span>Fault level</span><b>${mw(Math.sqrt(3)*fr.N.B[F.bus].kv*Math.max(...F.If)/1000)} MVA</b></div></div>`;
+   h+=`<p class="hint">${F.type==='3ph'?`If = Vf / (Z1 + Zf) = ${n2(ca(fr.Vf),3)} / |${Zs(fr.Z1)}| → × Ibase ${amp(fr.N.B[F.bus].ib)}`:F.type==='slg'?'I0 = I1 = I2 = Vf / (Z1 + Z2 + Z0 + 3Zf), Ia = 3·I0':F.type==='ll'?'I1 = −I2 = Vf / (Z1 + Z2 + Zf), I0 = 0':'I1 = Vf / (Z1 + Z2∥(Z0 + 3Zf))'}. Zbase here = ${n2(zb,3)} Ω.</p>`;
+   h+=`<ol class="tl">${F.events.length?F.events.map(e=>`<li class="${e.bad?'bad':''}">${xe(e.txt)}</li>`).join(''):''}</ol>`;
+   if(F.cleared)h+=`<p class="${F.unnec.length||(F.margin!==null&&F.margin<.3)?'alert':'mok'}">${F.unnec.length?`Poor discrimination: ${F.unnec.map(id=>F.names[id]).join(', ')} tripped and cut off more of the network than needed. ${F.best?F.names[F.best.id]+' alone could have isolated the fault. ':''}`:'Only the breakers needed to isolate the fault tripped. '}${F.margin!==null?`The next relay (${F.names[F.marginCB]}) would have tripped ${n2(F.margin,2)} s later${F.margin<.3?': the grading margin should be at least 0.3 s.':'.'}`:''}</p>`;
+   h+='</div>'}}
+ else if(APT==='day'){h+=`<p>Each hour the loads follow their daily profile, solar follows the sun and wind follows a typical day. Generators with <b>Auto dispatch</b> run in merit order (cheapest first, within their minimum and maximum). The External Grid, if any, covers the rest.</p><div class="macts"><button type="button" class="pri" data-drun>Run 24 hours</button></div>`;
+  const D=ADVD;if(D){h+=dayChart(D)+`<div class="mlive"><div><span>Energy served</span><b>${mw(D.energy)} MWh</b></div><div><span>Peak demand</span><b>${mw(D.peak)} MW</b></div><div><span>Unserved energy</span><b class="${D.unserved>.01?'badt':''}">${mw(D.unserved)} MWh</b></div><div><span>Curtailed renewables</span><b>${mw(D.curt)} MWh</b></div><div><span>Losses</span><b>${mw(D.loss)} MWh</b></div><div><span>Cost</span><b>$${Math.round(D.cost).toLocaleString('en')}</b></div><div><span>CO₂</span><b>${mw(D.co2)} t</b></div></div>`;
+   h+=`<label class="lab">Show hour on the diagram: <output>${ADVH===null?'rated values':pad(ADVH)+':00'}</output></label><input type="range" min="-1" max="23" value="${ADVH===null?-1:ADVH}" data-hr>`}}
+ else{const N=ADVR.N,gens=N.sh.filter(s=>s.k==='gen'&&s.on&&N.B[s.b].live);if(!gens.some(g=>g.c.id===advSel.gen))advSel.gen=gens.length?gens.slice().sort((a,b)=>(res[b.c.id].P||0)-(res[a.c.id].P||0))[0].c.id:null;
+  h+=`<p>Trip a generator and watch the frequency. Inertia (H) slows the fall; governors with droop R pick up the lost power; under-frequency load shedding removes 10% of the load at 49.2, 48.8 and 48.4 Hz.</p>`;
+  if(N.sh.some(s=>s.k==='grid'&&N.B[s.b].live))h+=`<p class="mnote">This network is tied to an External Grid, which is far larger, so the frequency stays at 50 Hz. Remove the grid to study an island.</p>`;
+  else if(!gens.length)h+=`<p class="mnote">Add generators to study frequency.</p>`;
+  else{h+=`<label class="lab">Generator to trip</label><select class="num" data-fs="gen">${gens.map(g=>`<option value="${g.c.id}"${g.c.id===advSel.gen?' selected':''}>${N.names[g.c.id]} · ${FUEL[g.q.fuel].n} · ${mw(res[g.c.id].P)} MW</option>`).join('')}</select><div class="macts" style="margin-top:10px"><button type="button" class="pri" data-qrun>Trip it</button></div>`;
+   const Q=ADVFQ;if(Q&&!Q.grid)h+=freqChart(Q)+`<div class="mlive"><div><span>Power lost</span><b>${mw(Q.P)} MW</b></div><div><span>Initial RoCoF</span><b>${isFinite(Q.rocof)?n2(Q.rocof,3)+' Hz/s':'—'}</b></div><div><span>Nadir</span><b class="${Q.nadir<49.2?'badt':''}">${Q.black?'collapse':n2(Q.nadir,3)+' Hz at '+n2(Q.tn,1)+' s'}</b></div><div><span>After 30 s</span><b>${Q.black?'blackout':n2(Q.fend,3)+' Hz'}</b></div><div><span>Load shed</span><b>${mw(Q.shed)} MW</b></div></div>`+(Q.black?`<p class="alert">The frequency fell below 47.5 Hz: generators disconnect to protect themselves and the island blacks out.</p>`:'')}}
+ if(h!==APLAST){el.innerHTML=h;APLAST=h}}
+const SRCCOL={coal:'#7a5c45',gas:'#f08c2b',hydro:'#2f7bff',nuclear:'#7c3aed',diesel:'#8a8a8a',solar:'#f2c230',wind:'#22a06b',import:'#9aa0a6'};
+function dayChart(D){const W=300,H=150,pl=30,pb=18,mx=Math.max(1,...D.hours.map(r=>Math.max(r.dem+r.unserved,Object.values(r.by).reduce((a,v)=>a+Math.max(0,v),0))))*1.1,X=h=>pl+h*(W-pl-6)/23,Y=v=>H-pb-v*(H-pb-8)/mx;
+ const keys=['nuclear','hydro','coal','gas','diesel','wind','solar','import'].filter(k=>D.hours.some(r=>(r.by[k]||0)>1e-3));let base=D.hours.map(()=>0),s='';
+ keys.forEach(k=>{const top=D.hours.map((r,i)=>base[i]+Math.max(0,r.by[k]||0));s+=`<path d="M${top.map((v,i)=>X(i)+' '+Y(v)).join('L')}L${base.map((v,i)=>X(i)+' '+Y(v)).reverse().join('L')}Z" fill="${SRCCOL[k]}" opacity=".85"/>`;base=top});
+ s+=`<path d="M${D.hours.map((r,i)=>X(i)+' '+Y(r.dem+r.unserved)).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ if(ADVH!==null)s+=`<path d="M${X(ADVH)} 6V${H-pb}" stroke="var(--sel)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+ for(let v=0;v<=mx;v+=Math.max(10,Math.round(mx/4/10)*10))s+=`<text x="${pl-4}" y="${Y(v)+3}" text-anchor="end" font-size="9" fill="var(--mut)">${v}</text>`;
+ [0,6,12,18,23].forEach(h=>s+=`<text x="${X(h)}" y="${H-4}" text-anchor="middle" font-size="9" fill="var(--mut)">${pad(h)}h</text>`);
+ return`<svg class="achart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Generation by source over 24 hours">${s}</svg><div class="legend">${keys.map(k=>`<span><i style="background:${SRCCOL[k]}"></i>${k==='import'?'Grid import':k[0].toUpperCase()+k.slice(1)}</span>`).join('')}<span><i style="background:var(--ink);height:2px"></i>Demand (MW)</span></div>`}
+function freqChart(Q){const W=300,H=140,pl=34,pb=18,lo=Math.min(48,Math.floor(Math.min(...Q.pts.map(p=>p[1]))*2)/2),hi=50.2,X=t=>pl+t*(W-pl-6)/30,Y=f=>H-pb-(f-lo)*(H-pb-8)/(hi-lo);
+ let s=[49.2,48.8,48.4].filter(v=>v>lo).map(v=>`<path d="M${pl} ${Y(v)}H${W-6}" stroke="#d23c3c" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>`).join('');
+ s+=`<path d="M${Q.pts.map(([t,f])=>X(t)+' '+Y(f)).join('L')}" fill="none" stroke="var(--sel)" stroke-width="2"/>`;
+ for(let f=Math.ceil(lo);f<=50;f++)s+=`<text x="${pl-4}" y="${Y(f)+3}" text-anchor="end" font-size="9" fill="var(--mut)">${f} Hz</text>`;
+ [0,10,20,30].forEach(t=>s+=`<text x="${X(t)}" y="${H-4}" text-anchor="middle" font-size="9" fill="var(--mut)">${t} s</text>`);
+ return`<svg class="achart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Frequency after the trip">${s}</svg>`}
+function waveSVG(w){const W=270,H=96,T2=.04,pts=n=>Array.from({length:121},(_,k)=>k*T2/120),om=2*Math.PI*F0;const sig=(ph,pk)=>pts().map(t=>pk*Math.sin(om*t+cg(ph))),X=k=>6+k*(W-12)/120,line=(arr,col,dash)=>`<path d="M${arr.map((v,k)=>X(k).toFixed(1)+' '+(H/2-v*(H/2-8)).toFixed(1)).join('L')}" fill="none" stroke="${col}" stroke-width="1.8"${dash?' stroke-dasharray="4 3"':''}/>`;
+ let s=`<path d="M6 ${H/2}H${W-6}" stroke="var(--line)"/>`,lg='',ph='',R=44;const arrow=(z,sc,col,lab,dash)=>{const m=ca(z)*sc,a=cg(z),x=R+6+m*Math.cos(a),y=R+6-m*Math.sin(a);return`<path d="M${R+6} ${R+6}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${col}" stroke-width="2"${dash?' stroke-dasharray="4 3"':''}/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="${col}"/><text x="${(x+4*Math.cos(a)).toFixed(1)}" y="${(y-4*Math.sin(a)+3).toFixed(1)}" font-size="9" fill="${col}" text-anchor="${Math.cos(a)<0?'end':'start'}">${lab}</text>`};
+ const cA='#d23c3c',cB='#e0a800',cC='#2f7bff',cI='var(--ink)';
+ if(w.kind==='bus'){const Vb=cm(w.V,AOP2),Vc=cm(w.V,AOP),Vab=cs(w.V,Vb);s+=line(sig(w.V,1),cA)+line(sig(Vb,1),cB)+line(sig(Vc,1),cC);
+  ph=arrow(w.V,R/ca(Vab)*1,cA,'Va')+arrow(Vb,R/ca(Vab),cB,'Vb')+arrow(Vc,R/ca(Vab),cC,'Vc')+arrow(Vab,R/ca(Vab),cI,'Vab',1);
+  lg=`Phase voltage ${kvS(ca(w.V)/1000)} · line voltage Vab = √3 × Vphase = ${kvS(ca(Vab)/1000)}, leading Va by 30°.`}
+ else if(w.kind==='ul'){const m=Math.max(...w.I3.map(ca),1);s+=line(sig(w.V,1),cA,1)+w.I3.map((x,k)=>line(sig(x,ca(x)/m),[cA,cB,cC][k])).join('')+line(sig(w.In,ca(w.In)/m),cI);
+  ph=w.I3.map((x,k)=>arrow(x,R/m,[cA,cB,cC][k],'I'+'abc'[k])).join('')+arrow(w.In,R/m,cI,'In',1);lg=`Neutral current In = Ia + Ib + Ic = ${ca(w.In).toFixed(1)} A.`}
+ else{const phi=DEG(cg(w.V)-cg(w.I));const pf=Math.cos(RAD(phi));s+=line(sig(w.V,1),cA)+(ca(w.I)>1e-6?line(sig(w.I,.75),cI):'');ph=arrow(w.V,R/ca(w.V),cA,'V')+(ca(w.I)>1e-6?arrow(w.I,R*.75/ca(w.I),cI,'I'):'');
+  const ph2=((phi+540)%360)-180;lg=ca(w.I)>1e-6?`Phase a: I ${Math.abs(ph2)<.5?'is in phase with':ph2>0?'lags':'leads'} V${Math.abs(ph2)<.5?'':' by '+Math.abs(ph2).toFixed(1)+'°'} · pf = cos φ = ${Math.abs(pf).toFixed(3)}`:'No current.'}
+ return`<span class="lab">Waveforms (2 cycles) and phasors</span><div class="wv"><svg viewBox="0 0 ${W} ${H}" class="wave">${s}</svg><svg viewBox="-10 -10 ${2*R+32} ${2*R+32}" class="phs"><circle cx="${R+6}" cy="${R+6}" r="${R}" fill="none" stroke="var(--line)"/><path d="M6 ${R+6}H${2*R+6}M${R+6} 6V${2*R+6}" stroke="var(--line)"/>${ph}</svg></div><p class="hint">${lg}</p>`}
+
+/* ---------- inspector fields ---------- */
+const AP={xgrid:[['kv','Voltage',[33,132,220],v=>v+' kV'],['sc','Fault level',[500,1000,2500,5000],v=>v+' MVA'],['vs','Voltage set-point (pu)','n',.9,1.1,.01],['price','Import price ($/MWh)','n',0,500,5]],
+ xgen:[['fuel','Fuel',Object.keys(FUEL),k=>FUEL[k].n],['kv','Terminal voltage',[.4,11,33,132],v=>v+' kV'],['mva','Rating',[10,20,60,120,200,400],v=>v+' MVA'],['p','Output set-point (MW)','n',0,500,1],['vs','Voltage set-point (pu)','n',.9,1.1,.01],['xd','X″d (%)','n',5,40,1],['gnd','Neutral earthing',['solid','res','none'],v=>({solid:'Solid',res:'10 Ω resistor',none:'Unearthed'})[v]],['droop','Governor droop (%)','n',2,10,.5],['auto','Auto dispatch (24 h)',[1,0],v=>v?'On':'Off']],
+ xpv:[['kv','Voltage',[.4,11,33],v=>v+' kV'],['mw','Rating (MW)','n',.1,500,1],['sun','Sunlight now (%)','n',0,100,5]],
+ xwind:[['kv','Voltage',[.4,11,33],v=>v+' kV'],['mw','Rating (MW)','n',.1,500,1],['wind','Wind now (% of rated)','n',0,100,5]],
+ xtr:[['rt','Voltage ratio',['220/132','132/33','132/11','33/11','11/0.4'],v=>v+' kV'],['mva','Rating',[1,7.5,10,20,40,60,120,200],v=>v+' MVA'],['z','Impedance Z (%)','n',2,25,.5],['xr','X/R ratio','n',1,40,1],['vg','Vector group',Object.keys(VGS),v=>v],['tap','Tap on HV side (%)','n',-10,10,1.25]],
+ xline:[['kind','Type',Object.keys(LT),k=>LT[k].n],['km','Length (km)','n',.1,500,1]],
+ xload:[['mw','Active power P (MW)','n',0,500,.5],['pf','Power factor (lagging)','n',.5,1,.01],['prof','Daily profile',Object.keys(PROFN),k=>PROFN[k]]],
+ xmotor:[['mw','Mechanical load (MW)','n',0,100,.5],['pf','Power factor (lagging)','n',.5,1,.01]],
+ xcap:[['mvar','Rating (MVAr at 1 pu)','n',0,100,.25],['on','Switched',[1,0],v=>v?'In':'Out']],
+ xul:[['a','Phase a (kW)','n',0,500,5],['b','Phase b (kW)','n',0,500,5],['c','Phase c (kW)','n',0,500,5],['pf','Power factor','n',.5,1,.01],['conn','Connection',['Y4','D'],v=>v==='Y4'?'Star, 4-wire':'Delta, 3-wire']],
+ xcb:[['closed','Breaker',[1,0],v=>v?'Closed':'Open'],['curve','Relay curve (IEC)',Object.keys(CURVE),k=>CURVE[k][2]],['is','Overcurrent pickup Is (A)','n',10,10000,10],['tms','Time multiplier TMS','n',.025,1.5,.025],['inst','Instantaneous I>> (A, 0 = off)','n',0,50000,100],['ie','Earth-fault pickup (A, 0 = off)','n',0,5000,10],['tmse','Earth-fault TMS','n',.025,1.5,.025],['ka','Breaking capacity',[12.5,16,25,31.5,40],v=>v+' kA']]};
+function advProps(c){const q=c.q||(c.q=T[c.type].q?JSON.parse(JSON.stringify(T[c.type].q)):{});if(c.type==='xtr')q.rt=q.hv+'/'+q.lv;return(AP[c.type]||[]).map(([k,lab,o,a,b,st])=>{
+  if(o==='n')return`<label class="lab">${lab}</label><input class="num" type="number" data-ak="${k}" min="${a}" max="${b}" step="${st}" value="${q[k]}">`;
+  return`<span class="lab">${lab}</span><div class="chips">${o.map(v=>`<button type="button" class="chip${String(v)===String(q[k])?' on':''}" data-ak="${k}" data-av="${v}">${xe(a(v))}</button>`).join('')}</div>`}).join('')}
+function advSet(c,k,v){const q=c.q;const spec=(AP[c.type]||[]).find(x=>x[0]===k);if(!spec)return;if(spec[2]==='n')v=clamp(+v||0,spec[3],spec[4]);else if(typeof spec[2][0]==='number')v=+v;
+ push();if(k==='rt'){const[hv,lv]=String(v).split('/').map(Number);q.hv=hv;q.lv=lv}else q[k]=v;ADVF=null;ADVD=k==='mw'||k==='p'||k==='auto'||k==='fuel'||k==='mva'||k==='prof'||k==='kind'||k==='km'?null:ADVD;changed()}
+
+/* ---------- advanced parts: single-line-diagram symbols ---------- */
+Object.assign(T,{
+ xgrid:{cat:'xsrc',n:'External Grid',d:'Grid',q:{kv:132,sc:2500,vs:1,price:90},h:'The rest of the national grid, seen as a strong voltage source behind its fault-level impedance (Z = 100 MVA / fault level, X/R = 10). It holds its voltage and supplies or absorbs whatever power is needed (the swing bus).'},
+ xgen:{cat:'xsrc',n:'Generator',d:'G',q:{fuel:'gas',kv:11,mva:60,p:40,vs:1,xd:18,gnd:'solid',droop:5,auto:1},h:'A synchronous generator. It holds its output P and terminal voltage (a PV bus) until it reaches its reactive power limit (±0.6 × MVA). With no External Grid, the biggest one becomes the swing bus.'},
+ xpv:{cat:'xsrc',n:'Solar Farm',d:'PV',q:{kv:11,mw:20,sun:80},h:'An inverter plant at unity power factor. Inverters follow the grid: they need a generator or an External Grid in the same network to run, and they add almost nothing to fault current.'},
+ xwind:{cat:'xsrc',n:'Wind Farm',d:'WT',q:{kv:33,mw:30,wind:60},h:'Wind turbines connected through inverters, at unity power factor. Output follows the wind.'},
+ bus:{cat:'xnet',n:'Busbar',d:'Bus',h:'A node where equipment joins. Every terminal on the bar is the same electrical point. Its voltage is shown in kV, per-unit and angle.'},
+ xtr:{cat:'xnet',n:'Transformer',d:'T',q:{hv:132,lv:11,mva:40,z:12,xr:20,vg:'Dyn11',tap:0},h:'A two-winding three-phase transformer. The top terminal is the HV side. Z% is on its own MVA rating; the vector group sets the phase shift and how zero-sequence (earth-fault) current flows.'},
+ xline:{cat:'xnet',n:'Line / Cable',d:'L',q:{kind:'ohl11',km:5},h:'A three-phase line modelled as a π-circuit: series R + jX and shunt charging B, per km. Its thermal rating is in amps.'},
+ xcb:{cat:'xprot',n:'Circuit Breaker',d:'CB',q:{closed:1,curve:'SI',is:400,tms:.1,inst:0,ie:0,tmse:.1,ka:25},h:'A breaker with an IEC inverse-time overcurrent relay: t = TMS × k / ((I/Is)^α − 1). It trips in a fault study. Click it while the simulation runs to open or close it.'},
+ xload:{cat:'xload',n:'Load',d:'LD',q:{mw:10,pf:.9,prof:'res'},h:'A constant-power load P + jQ, with Q = P·tan(cos⁻¹ pf). In a fault study it becomes a constant impedance.'},
+ xmotor:{cat:'xload',n:'Induction Motor',d:'M',q:{mw:2,pf:.85},h:'A large motor load. It draws reactive power to magnetise and feeds current into a nearby fault for a few cycles (X″ ≈ 17%).'},
+ xcap:{cat:'xload',n:'Capacitor Bank',d:'C',q:{mvar:2,on:0},h:'Shunt capacitors supply reactive power locally: Q = B·V². They raise the power factor and the voltage.'},
+ xul:{cat:'xload',n:'Unbalanced LV Load',d:'UL',q:{a:120,b:30,c:60,pf:.95,conn:'Y4'},h:'Single-phase loads on a 400 V system, given per phase in kW. In a 4-wire star the unbalance returns through the neutral.'}});
+CATS.push(['xsrc','Sources'],['xnet','Network'],['xprot','Protection'],['xload','Loads']);
+Object.assign(TERM,{xgrid:[[0,60]],xgen:[[0,-60]],xpv:[[0,-60]],xwind:[[0,-60]],xload:[[0,-60]],xmotor:[[0,-60]],xcap:[[0,-60]],xul:[[0,-60]],bus:[-150,-100,-50,0,50,100,150].map(x=>[x,0]),xtr:[[0,-60],[0,60]],xline:[[-100,0],[100,0]],xcb:[[0,-40],[0,40]]});
+Object.assign(BOX,{xgrid:[-44,-54,88,118],xgen:[-40,-64,80,112],xpv:[-40,-64,80,112],xwind:[-40,-64,80,124],xload:[-36,-64,72,112],xmotor:[-36,-64,72,104],xcap:[-36,-64,72,112],xul:[-40,-64,80,112],bus:[-164,-14,328,28],xtr:[-34,-64,68,128],xline:[-104,-24,208,48],xcb:[-22,-44,44,88]});
+const kvCol=kv=>kv>=100?'#d23c3c':kv>=20?'#2f7bff':kv>=1?'#248a3d':'#e08a00';
+function xtag(r,x,y,anchor='middle'){if(!r||!r.tag)return'';const w=r.tag.length*6.6+14,x0=anchor==='start'?x:anchor==='end'?x-w:x-w/2,bad=r.tag[0]==='⚠'||r.tag[0]==='⚡';
+ return`<g transform="translate(${x0} ${y})"><rect y="-11" width="${w}" height="22" rx="11" fill="${bad?'#b3261e':'#1d1d1f'}" opacity=".9"/><text x="${w/2}" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${xe(r.tag)}</text></g>`}
+function xbody(c,R){const r=R&&R[c.id],q=qOf(c)||{},k='stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"',kn=k+' fill="none"',bg='fill="var(--panel)"',nm=c.id[0]==='_'?'':(partNames()[c.id]||''),
+ lbl=(x,y,t,a='start')=>`<g transform="rotate(${-(c.r||0)})"><text x="${x}" y="${y}" font-size="12" font-weight="700" fill="var(--mut)" text-anchor="${a}">${xe(t)}</text></g>`,lead=`<path d="M0 -60V-30" ${kn}/>`,cr=`transform="rotate(${-(c.r||0)})"`,tg=(x,y,a)=>`<g ${cr}>${xtag(r,x,y,a)}</g>`;
+ switch(c.type){
+  case'bus':{const live=r&&r.pu>1e-6,col=live?kvCol(r.kv):'var(--ink)';return`<rect x="-160" y="-6" width="320" height="12" rx="3" fill="${col}"/>${lbl(-160,-14,nm)}`+(r&&r.tag?`<g ${cr}>${xtag(r,-160+(nm.length*7.5+10),-20,'start')}</g>`:'')}
+  case'xgrid':return`<rect x="-34" y="-44" width="68" height="68" ${bg} ${k}/><path d="M-34 -10L0 -44M-34 24L34 -44M0 24L34 -10" ${kn} stroke-width="1.6"/><path d="M0 24V60" ${kn}/>${lbl(40,-30,nm)}${lbl(40,-14,(q.kv||'')+' kV')}${tg(0,-56)}`;
+  case'xgen':return lead+`<circle cy="0" r="30" ${bg} ${k}/><g ${cr}><text y="-2" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">G</text><path d="M-10 12q5 -7 10 0t10 0" ${kn} stroke-width="2"/></g><circle cx="24" cy="-24" r="7" fill="${(FUEL[q.fuel]||FUEL.gas).col}"/>${lbl(36,-8,nm)}${lbl(36,8,(FUEL[q.fuel]||FUEL.gas).n)}${tg(0,46)}`;
+  case'xpv':return lead+`<rect x="-30" y="-30" width="60" height="56" rx="4" ${bg} ${k}/><path d="M-30 26L30 -30" ${kn} stroke-width="1.6"/><circle cx="-14" cy="12" r="6" fill="#f2c230"/>${lbl(36,-8,nm)}${lbl(36,8,q.mw+' MW')}${tg(0,46)}`;
+  case'xwind':return lead+`<path d="M0 -30V50" ${kn}/><circle cy="-4" r="4" fill="var(--ink)"/>${[0,120,240].map(a=>`<path d="M0 -4L0 -34" ${kn} transform="rotate(${a} 0 -4)"/>`).join('')}${lbl(36,-8,nm)}${lbl(36,8,q.mw+' MW')}${tg(0,60)}`;
+  case'xload':return lead+`<path d="M0 -30V14" ${kn}/><path d="M-14 4L0 26L14 4Z" fill="var(--ink)"/>${lbl(20,-10,nm)}${lbl(20,6,q.mw+' MW')}${tg(0,44)}`;
+  case'xmotor':return lead+`<circle r="26" ${bg} ${k}/><text y="6" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">M</text>${lbl(32,-8,nm)}${lbl(32,8,q.mw+' MW')}${tg(0,40)}`;
+  case'xcap':return lead+`<path d="M-20 -30H20M-20 -18H20" ${kn} stroke-width="3"/><path d="M0 -18V20M-14 20H14M-9 26H9M-4 32H4" ${kn}/>${lbl(26,-24,nm)}${lbl(26,-8,q.mvar+' MVAr')}${lbl(26,8,+q.on?'In':'Out')}${tg(0,48)}`;
+  case'xul':return lead+`<rect x="-30" y="-30" width="60" height="50" rx="6" ${bg} ${k}/>${['a','b','c'].map((p,i)=>`<rect x="${-20+i*15}" y="${12-Math.min(34,q[p]/6)}" width="10" height="${Math.min(34,q[p]/6)}" rx="2" fill="${['#d23c3c','#e0a800','#2f7bff'][i]}"/>`).join('')}${lbl(36,-8,nm)}${lbl(36,8,'400 V')}${tg(0,40)}`;
+  case'xtr':return`<path d="M0 -60V-36M0 36V60" ${kn}/><circle cy="-14" r="22" fill="none" ${k}/><circle cy="14" r="22" fill="none" ${k}/>${lbl(30,-30,nm)}${lbl(30,-14,q.hv+'/'+q.lv+' kV')}${lbl(30,2,q.mva+' MVA '+q.vg)}${+q.tap?lbl(30,18,'tap '+(q.tap>0?'+':'')+q.tap+'%'):''}${tg(30,36,'start')}`;
+  case'xline':return`<path d="M-100 0H-40M40 0H100" ${kn}/><rect x="-40" y="-12" width="80" height="24" rx="4" ${bg} ${k}/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" ${cr}>${q.km} km</text>${(c.r||0)%180?lbl(16,-6,nm+' · '+(LT[q.kind]||LT.ohl11).n)+tg(16,20,'start'):lbl(0,-20,nm+' · '+(LT[q.kind]||LT.ohl11).n,'middle')+tg(0,30)}`;
+  case'xcb':{const cl=+q.closed&&!(r&&r.tag==='OPEN');return`<path d="M0 -40V-14M0 14V40" ${kn}/><rect x="-14" y="-14" width="28" height="28" rx="3" fill="${cl?'var(--ink)':'var(--panel)'}" ${k}/>${lbl(22,-4,nm)}${lbl(22,12,q.ka+' kA')}${tg(22,30,'start')}`}}
+ return''}
+const xval=c=>{const q=qOf(c)||{};return({xgrid:q.kv+' kV, '+q.sc+' MVA',xgen:q.mva+' MVA '+(FUEL[q.fuel]||{}).n,xpv:q.mw+' MW',xwind:q.mw+' MW',xtr:q.hv+'/'+q.lv+' kV '+q.mva+' MVA',xline:q.km+' km',xcb:+q.closed?'closed':'open',xload:q.mw+' MW pf '+q.pf,xmotor:q.mw+' MW',xcap:q.mvar+' MVAr',xul:'a '+q.a+' / b '+q.b+' / c '+q.c+' kW',bus:''})[c.type]||''};
+
+/* ---------- advanced exercises ---------- */
+const AX_W=(a,b,pts)=>[a,b,0,pts];
+const axid=i=>'c'+(i+1),RR=i=>res&&res[axid(i)];
+const busPu=i=>RR(i)&&RR(i).pu,inR=(v,a,b)=>v!==undefined&&v>=a&&v<=b;
+const gridPF=i=>{const r=RR(i);if(!r||r.P===undefined)return null;const s=Math.hypot(r.P,r.Q);return s?r.P/s*(r.Q<-1e-6?-1:1):1};
+const fltAt=(i,t)=>ADVF&&!ADVF.none&&ADVF.first.N.B[ADVF.bus].bar===axid(i)&&(!t||ADVF.type===t);
+const AXS=[
+ {n:'Power factor correction',k:'Capacitor banks, reactive power and line loading.',
+  s:'A factory on Bus2 takes 4 MW at a poor power factor of 0.70 lagging, through 3 km of 11 kV overhead line. The line runs at full rating and the voltage sags. Size and switch in the capacitor bank so the grid sees a power factor of at least 0.95 lagging.',
+  hint:'Q = P·tan(cos⁻¹ pf). At pf 0.70 the factory needs 4 × 1.02 = 4.08 MVAr. At pf 0.95 only 4 × 0.329 = 1.31 MVAr may come from the grid, so the bank must supply at least 2.8 MVAr, plus a little more for the reactive power the line itself absorbs (I²X). Do not overshoot: too much makes the power factor leading.',
+  setup:{c:[['xgrid',300,60,0,{q:{kv:11,sc:250}}],['bus',300,180],['xcb',400,260,0,{q:{is:400}}],['xline',400,420,90,{q:{kind:'ohl11',km:3}}],['bus',400,580],['xload',300,700,0,{q:{mw:4,pf:.7,prof:'ind'}}],['xcap',500,700,0,{q:{mvar:1,on:0}}]],
+   w:[AX_W([0,0],[1,3]),AX_W([1,5],[2,0]),AX_W([2,1],[3,0]),AX_W([3,1],[4,3]),AX_W([4,1],[5,0]),AX_W([4,5],[6,0])]},
+  goals:[['Power factor at the grid is 0.95 or better, and still lagging',()=>{const p=gridPF(0);return p!==null&&p>=.95}],['Bus2 voltage is 0.95–1.05 pu',()=>inR(busPu(4),.95,1.05)],['The line is loaded below 90%',()=>RR(3)&&RR(3).load<90]],
+  live:()=>[['Grid power factor',gridPF(0)===null?'—':n2(Math.abs(gridPF(0)),3)+(gridPF(0)<0?' leading':' lagging')],['Bus2',busPu(4)?n2(busPu(4),3)+' pu':'—'],['Line loading',RR(3)&&RR(3).load!==undefined?RR(3).load.toFixed(0)+'%':'—']],
+  done:'The capacitors now supply the factory\'s magnetising current locally. The grid only sends real power, so the line current falls by about a quarter, I²R losses fall by almost half, and the voltage drop ΔV ≈ (PR + QX)/V shrinks because Q is smaller.'},
+ {n:'Voltage regulation with a tap changer',k:'Off-nominal taps and feeder voltage drop.',
+  s:'A 6 km 11 kV feeder supplies 3 MW at pf 0.9. The far end (Bus3) sags below the statutory limit. Use the transformer tap changer to bring both 11 kV busbars inside 0.95–1.05 pu.',
+  hint:'The tap is on the HV winding. A negative tap means fewer HV turns, so the turns ratio falls and the LV voltage rises: V_LV ≈ V_HV / (1 + tap). Move it in −2.5% steps and watch both busbars: too far and Bus2 goes above 1.05 pu.',
+  setup:{c:[['xgrid',300,60,0,{q:{kv:33,sc:800}}],['bus',300,180],['xtr',300,300,0,{q:{hv:33,lv:11,mva:10,z:8,xr:10,vg:'Dyn11',tap:0}}],['bus',300,420],['xcb',400,500,0,{q:{is:300}}],['xline',400,660,90,{q:{kind:'ohl11',km:6}}],['bus',400,820],['xload',400,940,0,{q:{mw:3,pf:.9}}]],
+   w:[AX_W([0,0],[1,3]),AX_W([1,3],[2,0]),AX_W([2,1],[3,3]),AX_W([3,5],[4,0]),AX_W([4,1],[5,0]),AX_W([5,1],[6,3]),AX_W([6,3],[7,0])]},
+  goals:[['Bus3 (far end) is 0.95–1.05 pu',()=>inR(busPu(6),.95,1.05)],['Bus2 stays at or below 1.05 pu',()=>inR(busPu(3),.9,1.05)]],
+  live:()=>[['Bus2 (substation)',busPu(3)?n2(busPu(3),3)+' pu':'—'],['Bus3 (far end)',busPu(6)?n2(busPu(6),3)+' pu':'—'],['Tap',(byId(axid(2))?qOf(byId(axid(2))).tap:0)+'%']],
+  done:'A tap changer moves the whole LV voltage profile up or down. Real on-load tap changers do this automatically in about 1.25% steps, keeping the far end above the limit at peak load without pushing the near end too high at light load.'},
+ {n:'Unbalanced loads and the neutral',k:'Phasor sums, sequence components and neutral current.',
+  s:'A 400 V street has its single-phase houses badly spread across the phases: 120 kW on phase a, 30 kW on b, 60 kW on c. The neutral carries a large current. Re-balance the phases to bring the neutral current below 10% of the largest phase current, keeping the total at 210 kW.',
+  hint:'In = Ia + Ib + Ic as phasors, 120° apart. Equal phase currents cancel exactly. Move houses (kW) from phase a to phase b until all three are close to 70 kW.',
+  setup:{c:[['xgrid',300,60,0,{q:{kv:11,sc:250}}],['bus',300,180],['xtr',300,300,0,{q:{hv:11,lv:.4,mva:1,z:5,xr:6,vg:'Dyn11',tap:0}}],['bus',300,420],['xul',300,540,0,{q:{a:120,b:30,c:60,pf:.95,conn:'Y4'}}]],
+   w:[AX_W([0,0],[1,3]),AX_W([1,3],[2,0]),AX_W([2,1],[3,3]),AX_W([3,3],[4,0])]},
+  goals:[['Neutral current is below 10% of the largest phase current',()=>{const r=RR(4);return r&&r.Imax>0&&r.In<.1*r.Imax&&byId(axid(4))&&qOf(byId(axid(4))).conn==='Y4'}],['Total load is still 210 kW or more',()=>{const c=byId(axid(4));if(!c)return false;const q=qOf(c);return +q.a+ +q.b+ +q.c>=209.9}]],
+  live:()=>{const r=RR(4);return r&&r.Iph?[['Phase currents',r.Iph.map(x=>x.toFixed(0)).join(' / ')+' A'],['Neutral',r.In.toFixed(1)+' A']]:[]},
+  done:'Balanced three-phase currents sum to zero, so the neutral carries nothing and the transformer is used evenly. In sequence terms, unbalance creates negative- and zero-sequence currents; the zero-sequence part is what flows in the neutral (In = 3·I0).'},
+ {n:'Fault level and breaker rating',k:'Per-unit fault calculation by hand, then check the breaker.',
+  s:'A 132/11 kV, 40 MVA, 12% transformer feeds Bus2 through incomer CB1, rated 12.5 kA. The 132 kV grid has a fault level of 3000 MVA. Work out the three-phase fault current at Bus2 by hand, then check it with a fault study and make sure CB1 can break it.',
+  hint:'On a 100 MVA base: z_grid = 100/3000 = 0.0333 pu, z_T = 0.12 × 100/40 = 0.30 pu. I_f = 1/(0.0333 + 0.30) pu. Ibase at 11 kV = 100 MVA / (√3 × 11 kV) = 5249 A. Then pick a breaker rating above the fault current.',
+  ans:'Your hand calculation: 3-phase fault current at Bus2 (kA)',ansOk:v=>{const F=ADVF&&fltAt(3,'3ph')?Math.max(...ADVF.If)/1000:15.75;return Math.abs(v-F)/F<.06},
+  setup:{c:[['xgrid',300,60,0,{q:{kv:132,sc:3000}}],['bus',300,180],['xtr',300,300,0,{q:{hv:132,lv:11,mva:40,z:12,xr:20,vg:'Dyn11',tap:0}}],['xcb',300,440,0,{q:{is:2500,tms:.1,ka:12.5}}],['bus',300,560],['xcb',400,640,0,{q:{is:600,tms:.05}}],['xline',400,800,90,{q:{kind:'cab11',km:2}}],['bus',400,960],['xload',400,1080,0,{q:{mw:4,pf:.92,prof:'com'}}]],
+   w:[AX_W([0,0],[1,3]),AX_W([1,3],[2,0]),AX_W([2,1],[3,0]),AX_W([3,1],[4,3]),AX_W([4,5],[5,0]),AX_W([5,1],[6,0]),AX_W([6,1],[7,3]),AX_W([7,3],[8,0])]},
+  goals:[['Your hand-calculated fault current is within 6%',ax=>ax.ans!==undefined&&AXS[3].ansOk(+ax.ans)],['A three-phase fault study has been run at Bus2',()=>fltAt(4,'3ph')],['CB1 can break the fault current',()=>{const c=byId(axid(3));return fltAt(4,'3ph')&&c&&qOf(c).ka*1000>=ADVF.first.bI[axid(3)].I}]],
+  live:()=>fltAt(4)?[['Fault current at Bus2',amp(Math.max(...ADVF.If))],['CB1 rating',qOf(byId(axid(3))).ka+' kA']]:[['Fault study','Open Study → Faults, pick Bus2']],
+  done:'z_total = 0.333 pu, so I_f = 3.0 pu × 5249 A ≈ 15.7 kA: a 12.5 kA breaker would fail to interrupt it and could explode. Fault level grows as the network is reinforced, so switchgear ratings must be checked every time a transformer or generator is added.'},
+ {n:'Earth faults and vector groups',k:'Zero-sequence paths through transformer windings.',
+  s:'A single line-to-ground fault on the 11 kV Bus2 produces almost no current: the relays cannot see it, but the healthy phases rise towards line voltage. Find out why, and change the transformer so an earth fault at Bus2 gives at least 1 kA.',
+  hint:'Zero-sequence current needs an earthed star (YN or yn) winding on the side of the fault. A delta (d) winding traps zero sequence; an unearthed system has no return path at all. Dyn11 earths the 11 kV side.',
+  setup:{c:[['xgrid',300,60,0,{q:{kv:132,sc:2500}}],['bus',300,180],['xtr',300,300,0,{q:{hv:132,lv:11,mva:40,z:12,xr:20,vg:'YNd1',tap:0}}],['bus',300,420],['xload',300,540,0,{q:{mw:15,pf:.9}}]],
+   w:[AX_W([0,0],[1,3]),AX_W([1,3],[2,0]),AX_W([2,1],[3,3]),AX_W([3,3],[4,0])]},
+  goals:[['A line-to-ground fault study has been run at Bus2',()=>fltAt(3,'slg')],['The earth-fault current at Bus2 is at least 1 kA',()=>fltAt(3,'slg')&&ADVF.If[0]>=1000]],
+  live:()=>fltAt(3,'slg')?[['Earth-fault current',amp(ADVF.If[0])],['Z0 seen from Bus2',ca(ADVF.first.Z0)>1e5?'∞ (open circuit)':n2(ca(ADVF.first.Z0),4)+' pu']]:[['Fault study','Study → Faults → Bus2, line-to-ground']],
+  done:'I_f = 3E/(Z1 + Z2 + Z0). With YNd1 the 11 kV side is delta, so Z0 is open and almost no earth-fault current flows. Dyn11 gives an earthed 11 kV neutral, Z0 ≈ Z_T, and the earth fault becomes large enough for protection to detect, which is why distribution transformers are almost always Dyn11.'},
+ {n:'Protection grading',k:'Inverse-time overcurrent coordination.',
+  s:'Two relays protect a radial 33 kV feeder. For a fault at Bus3 only CB2 should trip, and CB1 must wait at least 0.3 s longer as back-up. Right now both have TMS 0.1 and discrimination is poor. Set the relays, then prove it with a three-phase fault at Bus3.',
+  hint:'With the standard inverse curve t = TMS × 0.14 / ((I/Is)^0.02 − 1), raising CB1\'s TMS delays it in proportion. Try CB1 TMS 0.3 and keep CB2 at 0.1. Then also check a fault at Bus2 is still cleared by CB1.',
+  setup:{c:[['xgrid',260,60,0,{q:{kv:33,sc:1000}}],['bus',260,180],['xcb',360,260,0,{q:{is:400,tms:.1,ka:25}}],['xline',360,420,90,{q:{kind:'ohl33',km:10}}],['bus',360,580],['xcb',460,660,0,{q:{is:200,tms:.1,ka:25}}],['xline',460,820,90,{q:{kind:'ohl33',km:8}}],['bus',460,980],['xload',260,700,0,{q:{mw:6,pf:.9}}],['xload',460,1100,0,{q:{mw:5,pf:.9}}]],
+   w:[AX_W([0,0],[1,3]),AX_W([1,5],[2,0]),AX_W([2,1],[3,0]),AX_W([3,1],[4,3]),AX_W([4,5],[5,0]),AX_W([5,1],[6,0]),AX_W([6,1],[7,3]),AX_W([4,1],[8,0]),AX_W([7,3],[9,0])]},
+  goals:[['A three-phase fault at Bus3 is cleared by CB2 alone',()=>fltAt(7,'3ph')&&ADVF.cleared&&!ADVF.unnec.length&&ADVF.events.filter(e=>e.cb&&!e.bad).map(e=>e.cb).join()===axid(5)],['CB1 grades at least 0.3 s behind CB2',()=>fltAt(7,'3ph')&&ADVF.cleared&&ADVF.margin!==null&&ADVF.margin>=.3]],
+  live:()=>fltAt(7)&&ADVF.cleared?[['Cleared in',n2(ADVF.tclear,2)+' s'],['Back-up margin',ADVF.margin===null?'—':n2(ADVF.margin,2)+' s']]:[['Fault study','Study → Faults → Bus3']],
+  done:'Discrimination means the breaker nearest the fault trips first and the upstream one only acts as back-up. A 0.3–0.4 s grading margin covers the breaker opening time, relay overshoot and errors. Real feeders grade every relay this way from the load end back to the source.'},
+ {n:'Congestion and dispatch',k:'Line ratings limit the cheapest generation.',
+  s:'A cheap coal station must send power 100 km over a 132 kV line to a city that needs 150 MW. Only the expensive gas plant sits in the city. Right now the coal station sends everything and the line is overloaded. Set the gas plant output so the line is within its rating, but still carries at least 85%: cheap power first.',
+  hint:'The coal unit is the swing machine: it supplies whatever the gas plant does not. Each MW from gas costs 70 $/MWh instead of 45 $/MWh, so use only as much as the line limit forces. Try 20–40 MW.',
+  setup:{c:[['xgen',200,420,0,{q:{fuel:'coal',kv:11,mva:250,p:200,vs:1.02,auto:1}}],['bus',200,300],['xtr',200,180,0,{q:{hv:132,lv:11,mva:250,z:12,xr:30,vg:'YNd1',tap:0}}],['bus',300,60],['xline',720,60,0,{q:{kind:'ohl132',km:100}}],['bus',1140,60],['xtr',1140,180,0,{q:{hv:132,lv:33,mva:200,z:12,xr:30,vg:'YNd1',tap:-2.5}}],['bus',1140,300],['xload',1040,420,0,{q:{mw:150,pf:.95,prof:'com'}}],['xgen',1240,420,0,{q:{fuel:'gas',kv:33,mva:120,p:0,vs:1,auto:1}}]],
+   w:[AX_W([0,0],[1,3]),AX_W([1,3],[2,1]),AX_W([2,0],[3,1]),AX_W([3,6],[4,0]),AX_W([4,1],[5,0]),AX_W([5,3],[6,0]),AX_W([6,1],[7,3]),AX_W([7,1],[8,0]),AX_W([7,5],[9,0])]},
+  goals:[['The 132 kV line is loaded 85–100%',()=>RR(4)&&inR(RR(4).load,85,100)],['City bus voltage is 0.95–1.05 pu',()=>inR(busPu(7),.95,1.05)]],
+  live:()=>{const c=RR(0),g=RR(9);return[['Line loading',RR(4)&&RR(4).load!==undefined?RR(4).load.toFixed(0)+'%':'—'],['Coal / gas',c&&g?mw(c.P)+' / '+mw(g.P)+' MW':'—'],['Hourly cost',c&&g?'$'+Math.round(c.P*45+g.P*70).toLocaleString('en'):'—']]},
+  done:'This is congestion: the line rating, not the price, decides how much cheap power reaches the city. Grid operators run an optimal power flow every few minutes to find the cheapest dispatch that respects every line limit, and congestion is why electricity prices differ from place to place.'},
+ {n:'A day on an island grid',k:'Merit order, renewables and frequency stability.',
+  s:'An island has no link to the mainland. Coal and gas plants, a solar farm and a wind farm must cover homes and offices for 24 hours. First run the day with no unserved energy. Then trip the gas generator: the frequency must not fall to 48.8 Hz (the second load-shedding stage).',
+  hint:'Select the gas generator and set Auto dispatch On, so the merit order can bring it in at the evening peak. For the trip, set its output to 10 MW or more. Then lower the coal unit\'s governor droop to 3%: the coal machine then picks up the lost power harder and the frequency nadir rises.',
+  setup:{c:[['xgen',210,200,180,{q:{fuel:'coal',kv:33,mva:35,p:20,vs:1.02,auto:1,droop:5}}],['xgen',360,200,180,{q:{fuel:'gas',kv:33,mva:25,p:0,vs:1,auto:0,droop:5}}],['bus',360,300],['xpv',510,200,180,{q:{kv:33,mw:12,sun:80}}],['xload',360,420,0,{q:{mw:32,pf:.95,prof:'res'}}],['xline',710,300,0,{q:{kind:'ohl33',km:10}}],['bus',1060,300],['xload',1060,420,0,{q:{mw:18,pf:.92,prof:'com'}}],['xwind',1210,200,180,{q:{kv:33,mw:10,wind:60}}]],
+   w:[AX_W([0,0],[2,0]),AX_W([1,0],[2,3]),AX_W([3,0],[2,6]),AX_W([4,0],[2,3]),AX_W([2,6],[5,0]),AX_W([5,1],[6,0]),AX_W([7,0],[6,3]),AX_W([8,0],[6,6])]},
+  latch:true,goals:[['24 hours with no unserved energy',()=>ADVD&&ADVD.unserved<.01&&ADVD.conv],['Trip the gas unit while it makes at least 10 MW: frequency stays above 48.8 Hz',()=>ADVFQ&&!ADVFQ.grid&&ADVFQ.trip===axid(1)&&ADVFQ.P>=10&&!ADVFQ.black&&ADVFQ.nadir>48.8]],
+  live:()=>[['Unserved energy',ADVD?mw(ADVD.unserved)+' MWh':'run Study → 24 hours'],['Nadir after gas trip',ADVFQ&&ADVFQ.trip===axid(1)?(ADVFQ.black?'collapse':n2(ADVFQ.nadir,3)+' Hz'):'run Study → Frequency']],
+  done:'Merit order commits the cheapest units first, solar and wind take priority because their fuel is free, and the flexible gas unit follows the evening peak. When a unit trips, inertia sets the initial rate of fall and governor droop sets how hard the rest respond. Islands with lots of inverter-based generation have little inertia, so their frequency falls faster.'}];
+let AXI=-1,AXH=false,AXLAST='',AXDONE=[],AXANS={},AXL={};try{AXDONE=JSON.parse(localStorage.getItem('circuitlab-axdone')||'[]')}catch(e){}
+function renderAx(){const el=$('mis');if(!el||el.hidden)return;let h;
+ if(AXI<0)h=`<div class="mhd"><span class="grow">Exercises · Power systems</span><button class="x" type="button" data-mx aria-label="Close exercises">×</button></div><h2>Power system engineering</h2><p>University-level studies: load flow, power factor, three-phase unbalance, faults, protection and dispatch. Each exercise sets up its own network.</p>`+AXS.map((m,i)=>`<button type="button" class="mrow" data-as="${i}"><span class="mn${AXDONE[i]?' ok':''}">${AXDONE[i]?'✓':i+1}</span><span><b>${m.n}</b><small>${m.k}</small></span></button>`).join('');
+ else{const m=AXS[AXI],ax={ans:AXANS[AXI]},run=running&&ADVR&&ADVR.conv,ok=m.goals.map(([,f],gi)=>{let v=false;try{v=!!(run&&f(ax))}catch(e){}if(m.latch){if(v)AXL[gi]=true;v=v||!!AXL[gi]}return v}),all=ok.every(Boolean);if(all&&!AXDONE[AXI]){AXDONE[AXI]=true;try{localStorage.setItem('circuitlab-axdone',JSON.stringify(AXDONE))}catch(e){}}
+  let rows=[];try{rows=run?m.live():[]}catch(e){}
+  h=`<div class="mhd"><button class="lk" type="button" data-al>‹ All exercises</button><span class="grow"></span><span>${AXI+1} of ${AXS.length}</span><button class="x" type="button" data-mx aria-label="Close exercises">×</button></div><h2>${m.n}</h2><p>${m.s}</p><ul class="goals">${m.goals.map(([t],i)=>`<li class="${ok[i]?'ok':''}">${t}</li>`).join('')}</ul>`+
+   (m.ans?`<label class="lab" for="axans">${m.ans}</label><input class="num" id="axans" type="number" step="0.01" value="${ax.ans??''}" placeholder="e.g. 10.5">`:'')+
+   (run?(rows.length?`<div class="mlive">${rows.map(([a,b])=>`<div><span>${a}</span><b>${xe(b)}</b></div>`).join('')}</div>`:''):`<p class="mnote">Press <b>Start Simulation</b> to energise the network.</p>`)+
+   (all?`<div class="mwin"><b>Exercise complete!</b><p>${m.done}</p></div>`:'')+(AXH&&!all?`<p class="mhint">${m.hint}</p>`:'')+
+   `<div class="macts">${all||AXDONE[AXI]?(AXI+1<AXS.length?`<button type="button" class="pri" data-as="${AXI+1}">Next exercise →</button>`:`<button type="button" class="pri" data-al>All exercises</button>`):`<button type="button" data-ah>${AXH?'Hide hint':'Show a hint'}</button>`}<button type="button" data-study>Open study</button><button type="button" data-as="${AXI}">Start again</button></div>`}
+ if(h!==AXLAST){el.innerHTML=h;AXLAST=h}}
+const EXA=[...AXS.map(m=>({n:m.n,c:m.setup.c,w:m.setup.w}))];
+
+/* ---------- mode switch, study panel wiring ---------- */
+function openAdvP(show){const el=$('advp');el.hidden=show===undefined?!el.hidden:!show;$('advb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){$('mis').hidden=true;$('misb').setAttribute('aria-pressed','false');APLAST='';renderAdvP()}fitView()}
+function buildTiles(){$('tiles').innerHTML=CATS.filter(([ck])=>(ck[0]==='x')===ADV).map(([ck,cn])=>`<section class="cat"><h3>${cn}</h3><div class="tiles">`+Object.keys(T).filter(k=>T[k].cat===ck).map(k=>{const x=BOX[k];const vb=k==='breadboard'?'-10 -10 680 400':`${x[0]-4} ${x[1]-4} ${x[2]+8} ${x[3]+8}`;
+ return`<button class="tile" type="button" draggable="true" data-p="${k}" data-n="${(T[k].n+' '+cn).toLowerCase()}"><svg viewBox="${vb}" aria-hidden="true">${k==='breadboard'?BBART:body({type:k,v:T[k].v,p:T[k].p,q:T[k].q,r:0,id:'_'+k},null)}</svg>${T[k].n}</button>`}).join('')+'</div></section>').join('');$('q').value=''}
+function buildEx(){$('ex').innerHTML=`<option value="">${ADV?'Networks…':'Examples…'}</option>`+(ADV?EXA:EX).map((x,i)=>`<option value="${i}">${x.n}</option>`).join('')}
+function setMode(adv,init){if(!init&&adv===ADV)return;if(running)$('run').click();if(!init)save();ADV=adv;try{localStorage.setItem('circuitlab-mode',adv?'adv':'basic')}catch(e){}
+ document.body.classList.toggle('adv',adv);$('mbasic').setAttribute('aria-pressed',!adv);$('madv').setAttribute('aria-pressed',adv);
+ if(view!=='bb')setView('bb');openCode(false);$('mis').hidden=true;$('advp').hidden=true;$('misb').setAttribute('aria-pressed','false');$('advb').setAttribute('aria-pressed','false');
+ $('misb').querySelector('.lbl').textContent=adv?'Exercises':'Missions';$('misb').title=adv?'Power system exercises':'Missions: power station to your home';$('hdp').textContent=adv?'Advanced mode: three-phase power systems, per-unit load flow, faults and protection':'Build a circuit on the workbench, then press Start Simulation';
+ buildTiles();buildEx();MI=-1;AXI=-1;ADVR=null;ADVF=null;ADVD=null;ADVH=null;ADVFQ=null;sel=null;pend=null;props();
+ let s=null;try{s=JSON.parse(localStorage.getItem(adv?'circuitlab-adv1':'circuitlab-v7')||(adv?'null':localStorage.getItem('circuitlab-v6')))}catch(e){}
+ if(s&&s.comps&&s.comps.length){S=s;burnt.clear();changed();fitView()}else{if(adv){loadSetup(EXA[0]);if(!init)openMis(true)}else loadEx(0)}hist=[]}
+$('mbasic').addEventListener('click',()=>setMode(false));$('madv').addEventListener('click',()=>setMode(true));
+$('advb').addEventListener('click',()=>{$('menu').hidden=true;openAdvP()});
+$('mis').addEventListener('click',e=>{if(!ADV)return;const b=e.target.closest('button');if(!b)return;
+ if('al' in b.dataset){AXI=-1;return renderAx()}if('ah' in b.dataset){AXH=!AXH;return renderAx()}if('study' in b.dataset)return openAdvP(true);
+ if('as' in b.dataset){const i=+b.dataset.as;if(running)$('run').click();AXI=i;AXH=false;AXL={};sel=null;loadSetup(AXS[i].setup);AXLAST='';$('run').click();renderAx()}});
+$('mis').addEventListener('change',e=>{if(e.target.id==='axans'){AXANS[AXI]=e.target.value===''?undefined:+e.target.value;renderAx()}});
+$('advp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('px' in d)return openAdvP(false);if(d.pt){APT=d.pt;return renderAdvP()}
+ if('frun' in d){ADVF=advFaultRun(advSel.bus,advSel.type,+advSel.zf||0);ADVSHOW=true;solve();render();status();return}
+ if('fclr' in d){ADVF=null;solve();render();status();return}
+ if('drun' in d){b.textContent='Running…';setTimeout(()=>{advDay();ADVH=null;solve();render();status()},20);return}
+ if('hclr' in d){ADVH=null;solve();render();status();return}
+ if('qrun' in d){ADVFQ=advFreq(advSel.gen);status();return}});
+$('advp').addEventListener('change',e=>{const t=e.target;if(t.dataset.fs){advSel[t.dataset.fs]=t.dataset.fs==='type'||t.dataset.fs==='gen'?t.value:+t.value;return}if('hr' in t.dataset){APHOLD=false;status()}});
+let APHOLD=false;$('advp').addEventListener('input',e=>{const t=e.target;if('hr' in t.dataset){APHOLD=true;const v=+t.value;ADVH=v<0?null:v;solve();render();const o=t.previousElementSibling&&t.previousElementSibling.querySelector('output');if(o)o.textContent=ADVH===null?'rated values':pad(ADVH)+':00';status()}});
+$('prop').addEventListener('click',e=>{const b=e.target.closest('[data-ak][data-av]');if(!b)return;const c=sel&&byId(sel.id);if(c)advSet(c,b.dataset.ak,b.dataset.av)});
+$('prop').addEventListener('change',e=>{const t=e.target;if(!t.matches('input[data-ak]'))return;const c=sel&&byId(sel.id);if(c)advSet(c,t.dataset.ak,t.value)});
 
 /* ---------- toolbar, tiles, view switch, start ---------- */
 $('tiles').innerHTML=CATS.map(([ck,cn])=>`<section class="cat"><h3>${cn}</h3><div class="tiles">`+Object.keys(T).filter(k=>T[k].cat===ck).map(k=>{const x=BOX[k];const vb=k==='breadboard'?'-10 -10 680 400':`${x[0]-4} ${x[1]-4} ${x[2]+8} ${x[3]+8}`;
@@ -928,7 +1423,7 @@ $('vbb').addEventListener('click',()=>setView('bb'));$('vsch').addEventListener(
 $('zi').addEventListener('click',()=>zoom(1/1.25));$('zo').addEventListener('click',()=>zoom(1.25));$('zf').addEventListener('click',fitView);
 $('fab').addEventListener('click',()=>{$('menu').hidden=true;$('side').classList.toggle('open')});
 $('trayx').addEventListener('click',()=>$('side').classList.remove('open'));
-function buildMenu(){$('menu').innerHTML=[['misb','Missions: power grid'],['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']].concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">Examples</div>'+EX.map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
+function buildMenu(){$('menu').innerHTML=[['misb',ADV?'Exercises':'Missions: power grid']].concat(ADV?[['advb','Power system study'],['mbasic','Switch to Basic mode']]:[['madv','Advanced mode (EE)']]).concat([['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']]).concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">'+(ADV?'Networks':'Examples')+'</div>'+(ADV?EXA:EX).map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
 $('more').addEventListener('click',()=>{const m=$('menu');if(m.hidden)buildMenu();m.hidden=!m.hidden;$('more').setAttribute('aria-expanded',!m.hidden);$('side').classList.remove('open')});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('menu').hidden=true;$('more').setAttribute('aria-expanded','false');if(b.dataset.m)$(b.dataset.m).click();else loadEx(+b.dataset.x)});
 
@@ -962,7 +1457,7 @@ const MIS=[
   setup:{c:GRIDP,w:[]},goals:[['The town gets 10.5–11.5 kV',okTown],['Your home gets 220–240 V',okHome],['Less than 2% of the power is lost on the way',g=>g.sent>1&&g.lost/g.sent<.02]],
   done:'You built a real power grid: power station → step-up transformer → transmission line → grid substation → pole transformer → your home. This is how electricity reaches your house every day.'}];
 let MI=-1,MHINT=false,MLAST='',MDONE=[];try{MDONE=JSON.parse(localStorage.getItem('circuitlab-missions')||'[]')}catch(e){}
-function renderMis(){const el=$('mis');if(!el||el.hidden)return;let h;
+function renderMis(){if(ADV)return renderAx();const el=$('mis');if(!el||el.hidden)return;let h;
  if(MI<0)h=`<div class="mhd"><span class="grow">Missions · Power grid</span><button class="x" type="button" data-mx aria-label="Close missions">×</button></div><h2>From the power station to your home</h2><p>Bring electricity to your home, step by step. Each mission sets up its own board.</p>`+MIS.map((m,i)=>`<button type="button" class="mrow" data-ms="${i}"><span class="mn${MDONE[i]?' ok':''}">${MDONE[i]?'✓':i+1}</span><span><b>${m.n}</b><small>${m.k}</small></span></button>`).join('');
  else{const m=MIS[MI],g=gridStats(),ok=m.goals.map(([,f])=>!!(g.run&&f(g))),all=ok.every(Boolean);if(all&&!MDONE[MI]){MDONE[MI]=true;try{localStorage.setItem('circuitlab-missions',JSON.stringify(MDONE))}catch(e){}}
   const rows=[g.home&&['Your home',gV(g.home.v)+' · '+g.home.st],g.town&&['Town',gV(g.town.v)+' · '+g.town.st],g.sent>1&&['Lost on the way',fmtP(g.lost)+' ('+pct(g.lost/g.sent)+')']].filter(Boolean);
@@ -971,7 +1466,7 @@ function renderMis(){const el=$('mis');if(!el||el.hidden)return;let h;
    (g.run&&msg?`<p class="alert">${esc(msg)}</p>`:'')+(all?`<div class="mwin"><b>Mission complete!</b><p>${m.done}</p></div>`:'')+(MHINT&&!all?`<p class="mhint">${m.hint}</p>`:'')+
    `<div class="macts">${all||MDONE[MI]?(MI+1<MIS.length?`<button type="button" class="pri" data-ms="${MI+1}">Next mission →</button>`:`<button type="button" class="pri" data-ml>All missions</button>`):`<button type="button" data-mh>${MHINT?'Hide hint':'Show a hint'}</button>`}<button type="button" data-ms="${MI}">Start again</button></div>`}
  if(h!==MLAST){el.innerHTML=h;MLAST=h}}
-function openMis(show){const el=$('mis');el.hidden=show===undefined?!el.hidden:!show;$('misb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){if(isMob())openCode(false);MLAST='';renderMis()}fitView()}
+function openMis(show){const el=$('mis');el.hidden=show===undefined?!el.hidden:!show;$('misb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){if(isMob())openCode(false);$('advp').hidden=true;$('advb').setAttribute('aria-pressed','false');MLAST='';AXLAST='';renderMis()}fitView()}
 $('misb').addEventListener('click',()=>{$('menu').hidden=true;openMis()});
 $('mis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if('mx' in b.dataset)return openMis(false);if('ml' in b.dataset){MI=-1;return renderMis()}if('mh' in b.dataset){MHINT=!MHINT;return renderMis()}
@@ -1205,10 +1700,8 @@ $('run').addEventListener('click',()=>{running=!running;burnt.clear();pressed=nu
  if(running){t0=Date.now();$('timer').textContent='00:00';tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=pad(Math.floor(s/60))+':'+pad(s%60)},500)}changed()});
 const ro=new ResizeObserver(()=>setVB());ro.observe(sv);
 
-let saved=null;try{saved=JSON.parse(localStorage.getItem('circuitlab-v7')||localStorage.getItem('circuitlab-v6'))}catch(e){}
-if(saved&&saved.comps&&saved.comps.length){S=saved;changed();fitView()}else{loadEx(0);hist=[]}
+let MODE0=null;try{MODE0=localStorage.getItem('circuitlab-mode')}catch(e){}
+setMode(MODE0==='adv',true);
 }
 </script>
-
-</body>
-</html>
+</body></html>
