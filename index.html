@@ -117,6 +117,16 @@ body.adv .seg[aria-label=View],body.adv #codeb,body.adv #codep,body:not(.adv) #a
 .mis input[type=range]{width:100%}
 .wv{display:flex;gap:8px;align-items:center;margin:4px 0}.wv .wave{flex:1;min-width:0;height:auto}.wv .phs{width:100px;flex:none}
 .stats.st1{grid-template-columns:1fr}.stats.st1 .stat{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.stats.st1 .stat b{text-align:right}
+body.acm .seg[aria-label=View],body.acm #codeb,body.acm #codep,body:not(.acm) #acb{display:none!important}
+.acp{width:420px}.ptabs.sm button{min-height:30px;font-size:12.5px}
+.scope{width:100%;height:auto;display:block;border-radius:8px;margin:4px 0 6px}
+.sleg div span{display:flex;align-items:center;gap:6px}.sleg i,.legend i{flex:none}.sleg i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.phsv{width:100%;height:auto;display:block;margin:8px 0 4px}
+.eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px!important;line-height:1.5!important;margin:0 0 6px!important;overflow-wrap:anywhere}
+.pred{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}.pred p{margin:6px 0!important}.pred .chips{flex-wrap:wrap}.pred .chip:disabled{opacity:1;cursor:default}.pred .chip:disabled:not(.on){opacity:.5}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;margin:4px 0}
+.mtx{overflow-x:auto}.mtx .atab td,.mtx .atab th{white-space:nowrap;font-size:11.5px}
+input.rng{width:100%;margin:6px 0 4px}
 .mis{position:absolute;top:12px;right:12px;width:340px;max-height:calc(100% - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.14);z-index:12}
 .mis h2{font-size:18px;margin:6px 0 6px}
 .mis p{font-size:14px;line-height:1.5;margin:0 0 10px;color:var(--ink)}
@@ -201,7 +211,7 @@ body.adv .seg[aria-label=View],body.adv #codeb,body.adv #codep,body:not(.adv) #a
 .srd{font-size:13px;font-weight:600;fill:#248a3d}
 #rub{fill:none;stroke:var(--sel);stroke-width:4;stroke-dasharray:7 6;stroke-linecap:round;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.flow,.sflow{display:none}.spin,.badge i,.buzz,.steam{animation:none}}
-@media(max-width:1800px){.tb .lbl:not(#misb .lbl):not(#advb .lbl){display:none}.tool{padding:0 10px}}
+@media(max-width:1800px){.tb .lbl:not(#misb .lbl):not(#advb .lbl):not(#acb .lbl){display:none}.tool{padding:0 10px}}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 .mob,.rs{display:none}
 .fab{position:absolute;left:12px;bottom:12px;display:none;align-items:center;gap:6px;min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--brand);color:var(--onbrand);font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
@@ -261,7 +271,7 @@ body.adv .seg[aria-label=View],body.adv #codeb,body.adv #codep,body:not(.adv) #a
   <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/></svg></span>
   <h1>moosa.tv Circuit Lab</h1>
   <p id="hdp">Build a circuit on the workbench, then press Start Simulation</p>
-  <div class="seg mode" role="group" aria-label="Mode"><button type="button" id="mbasic" aria-pressed="true">Basic</button><button type="button" id="madv" aria-pressed="false">Advanced (EE)</button></div>
+  <div class="seg mode" role="group" aria-label="Mode"><button type="button" id="mbasic" aria-pressed="true">Basic</button><button type="button" id="mac" aria-pressed="false">AC circuits</button><button type="button" id="madv" aria-pressed="false">Advanced (EE)</button></div>
 </header>
 
 <main class="band">
@@ -282,6 +292,7 @@ body.adv .seg[aria-label=View],body.adv #codeb,body.adv #codep,body:not(.adv) #a
         <span class="badge" id="badge"><i></i>Simulating <b id="timer">00:00</b></span>
         <button class="tool keep" id="misb" type="button" title="Missions: power station to your home" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="lbl">Missions</span></button>
         <button class="tool keep" id="advb" type="button" title="Power system study" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl">Study</span></button>
+        <button class="tool keep" id="acb" type="button" title="Instruments: scope, phasors, power, sweep, maths" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M5 12c2-5 4-5 5 0s3 5 5 0 3-5 4 0"/></svg><span class="lbl">Instruments</span></button>
         <button class="tool keep" id="codeb" type="button" title="Arduino code" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="lbl">Code</span></button>
         <button class="run" id="run" type="button"></button>
         <button class="tool mob" id="more" type="button" aria-label="More actions" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
@@ -302,6 +313,7 @@ body.adv .seg[aria-label=View],body.adv #codeb,body.adv #codep,body:not(.adv) #a
         </div>
         <div class="mis" id="mis" hidden></div>
         <div class="mis advp" id="advp" hidden></div>
+        <div class="mis advp acp" id="acp" hidden></div>
         <div class="menu" id="menu" hidden></div>
         <button class="fab" id="fab" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Parts</button>
         <div class="zoom"><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zf" type="button">Fit</button><button id="zi" type="button" aria-label="Zoom in">+</button></div>
@@ -430,7 +442,7 @@ const fmtV=v=>Math.abs(v)>=1000?(v/1000).toFixed(Math.abs(v)>=1e4?1:2)+' kV':(Ma
 const gV=v=>{const a=Math.abs(v);return a>=1000?(a/1000).toFixed(a>=1e5?0:1)+' kV':Math.round(a)+' V'};
 const fmtI=i=>{const a=Math.abs(i);return a<1e-6?'0 mA':a<1?(i*1000).toFixed(a<.01?2:1)+' mA':i.toFixed(2)+' A'};
 const fmtP=p=>Math.abs(p)>=1e6?(p/1e6).toFixed(2)+' MW':Math.abs(p)>=1000?(p/1000).toFixed(1)+' kW':Math.abs(p)<1?(p*1000).toFixed(1)+' mW':Math.abs(p)>=100?p.toFixed(0)+' W':p.toFixed(2)+' W';
-const valTxt=c=>({battery:c.v+' V',cell:'1.5 V',coin:'3 V',psu:c.v+' V',solar:Math.round(c.p*100)+'% sun',resistor:fmtR(c.v),cap:c.v+' µF',ind:c.v>=1000?c.v/1000+' H':c.v+' mH',ldr:Math.round(c.p*100)+'% light',ntc:c.p+' °C',fuse:c.v+' A',diode:'1N4007',zener:c.v+' V',npn:'2N3904',pnp:'2N3906',mosfet:'IRLZ44N',led:c.v&&LEDC[c.v]?LEDC[c.v][2]+' LED':'',pot:fmtR(c.v),switch:c.v?'on':'off',spdt:c.v?'A':'B',bulb:'6 V lamp',motor:'DC motor',relay:'5 V',uno:'',station:'11 kV',stepup:'11 → 132 kV',substation:'132 → 11 kV',pole:'11 kV → 230 V',line:c.v+' km',home:fmtP(+c.v||0),town:c.v+' homes'})[c.type]||(isX(c.type)?xval(c):'');
+const valTxt=c=>({battery:c.v+' V',cell:'1.5 V',coin:'3 V',psu:c.v+' V',solar:Math.round(c.p*100)+'% sun',resistor:fmtR(c.v),cap:c.v+' µF',ind:c.v>=1000?c.v/1000+' H':c.v+' mH',ldr:Math.round(c.p*100)+'% light',ntc:c.p+' °C',fuse:c.v+' A',diode:'1N4007',zener:c.v+' V',npn:'2N3904',pnp:'2N3906',mosfet:'IRLZ44N',led:c.v&&LEDC[c.v]?LEDC[c.v][2]+' LED':'',pot:fmtR(c.v),switch:c.v?'on':'off',spdt:c.v?'A':'B',bulb:'6 V lamp',motor:'DC motor',relay:'5 V',uno:'',station:'11 kV',stepup:'11 → 132 kV',substation:'132 → 11 kV',pole:'11 kV → 230 V',line:c.v+' km',home:fmtP(+c.v||0),town:c.v+' homes'})[c.type]||(isX(c.type)?xval(c):isA(c.type)?aval(c):'');
 const BLINK=`// Blink: switch the LED on pin 13 on and off every second
 void setup() {
   pinMode(13, OUTPUT);
@@ -446,7 +458,7 @@ void loop() {
 const BLINKB={setup:[],loop:[{t:'write',pin:13,v:1},{t:'wait',s:1},{t:'write',pin:13,v:0},{t:'wait',s:1}]};
 const snapshot=()=>JSON.stringify(S);
 function push(s){hist.push(s||snapshot());if(hist.length>80)hist.shift()}
-function save(){try{localStorage.setItem(ADV?'circuitlab-adv1':'circuitlab-v7',snapshot())}catch(e){}}
+function save(){try{localStorage.setItem(ADV?'circuitlab-adv1':ACM?'circuitlab-ac1':'circuitlab-v7',snapshot())}catch(e){}}
 const byId=id=>S.comps.find(c=>c.id===id);
 const rotP=(x,y,r)=>{const a=r*Math.PI/180,co=Math.round(Math.cos(a)),si=Math.round(Math.sin(a));return[x*co-y*si,x*si+y*co]};
 EX.push({n:'Power grid: station to your home',c:GRIDP,w:[[[0,0],[1,0],0],[[0,1],[1,1],1],[[1,2],[2,0],0],[[1,3],[2,1],1],[[2,2],[3,0],0],[[2,3],[3,1],1],[[3,2],[4,0],0,[[1180,240],[1180,140]]],[[3,3],[4,1],1,[[1240,280],[1240,180]]],[[3,2],[5,0],0,[[1180,240],[1180,500]]],[[3,3],[5,1],1,[[1160,280],[1160,540]]],[[5,2],[6,0],0],[[5,3],[6,1],1]]});
@@ -456,14 +468,14 @@ const tOf=k=>{const[id,i]=k.split(':'),c=byId(id);return c&&terms(c)[+i]};
 const P=c=>view==='sch'&&c.s?c.s:c;
 function add(type,x,y,r=0,o={}){const c={id:'c'+(++S.n),type,x,y,r};if(type!=='breadboard'){if('v'in T[type])c.v=T[type].v;if('p'in T[type])c.p=T[type].p}if(type==='uno'){c.mode='blocks';c.blocks=JSON.parse(JSON.stringify(BLINKB));c.code=genCode(c.blocks)}Object.assign(c,o);if(T[type].q)c.q=Object.assign(JSON.parse(JSON.stringify(T[type].q)),o.q||{});if(type==='uno'&&o.code)c.mode='code';fit(c);S.comps.push(c);return c}
 function fit(c,o=c){if(c.type==='breadboard'){o.x=clamp(snap(o.x),-200,1800);o.y=clamp(snap(o.y),-200,1200)}else{o.x=clamp(snap(o.x),-200,2200);o.y=clamp(snap(o.y),-200,1600)}}
-function loadEx(i){loadSetup((ADV?EXA:EX)[i])}
+function loadEx(i){loadSetup((ADV?EXA:ACM?EXC:EX)[i])}
 function loadSetup(E){push();S={comps:[],wires:[],n:0};burnt.clear();DYN={};ON={};const cs=E.c.map(a=>add(...a)),bb=cs.find(c=>c.type==='breadboard');
  const end=e=>{if(e[0]==='h'){const j=HOLES.findIndex(h=>bb.x+h[0]===e[1]&&bb.y+h[1]===e[2]);if(j<0)throw new Error('no hole '+e);return bb.id+':'+j}return cs[e[0]].id+':'+e[1]};
  E.w.forEach(([a,b,col,pts])=>S.wires.push({id:'w'+(++S.n),a:end(a),b:end(b),col:WCOL[col],pts:pts||[]}));sel=null;pend=null;layoutSch(true);changed();fitView()}
 
 /* ---------- realistic artwork ---------- */
 const gtag=(r,y)=>r&&r.tag?`<g transform="translate(0 ${y})"><rect x="${-r.tag.length*3.4-8}" y="-11" width="${r.tag.length*6.8+16}" height="22" rx="11" fill="#1d1d1f" opacity=".88"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${r.tag}</text></g>`:'';
-function body(c,R){if(isX(c.type))return xbody(c,R);const r=R&&R[c.id],dead=burnt.has(c.id),cr=x=>`transform="rotate(${-(c.r||0)} ${x} 0)"`;
+function body(c,R){if(isX(c.type))return xbody(c,R);if(isA(c.type))return abody(c,R);const r=R&&R[c.id],dead=burnt.has(c.id),cr=x=>`transform="rotate(${-(c.r||0)} ${x} 0)"`;
   switch(c.type){
  case'station':{const on=r&&!dead&&Math.abs(r.i)>1e-3;let h=`<rect x="-110" y="44" width="220" height="34" rx="6" fill="#9aa48c"/><rect x="-110" y="44" width="220" height="6" rx="3" fill="#fff" opacity=".18"/>`;
   h+=`<path d="M48 46C58 14 58 -22 50 -64H98C90 -22 90 14 100 46Z" fill="url(#gWall)" stroke="#8a939b" stroke-width="1.5"/><path d="M52 -50H96" stroke="#8a939b" stroke-width="1.2"/>`;
@@ -629,9 +641,10 @@ function layoutSch(all){const{f,parts}=nets();if(!parts.length)return;
 /* ---------- view box: zoom, pan, fit ---------- */
 function setVB(){const w=sv.clientWidth||1000,h=sv.clientHeight||520;sv.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.w*h/w}`)}
 function fitView(){const B=[];
- S.comps.forEach(c=>{if(view==='sch'){if(c.type!=='breadboard'&&c.s){const m=c.type==='uno'?170:70;B.push([c.s.x-m,c.s.y-m,c.s.x+m,c.s.y+m])}}else if(c.type==='breadboard')B.push([c.x,c.y,c.x+660,c.y+380]);else if(T[c.type].cat==='grid'||isX(c.type)){const b=BOX[c.type],m=Math.max(-b[0],b[0]+b[2],-b[1],b[1]+b[3]);B.push([c.x-m,c.y-m,c.x+m,c.y+m+30])}else{const m=c.type==='uno'?290:90;B.push([c.x-m,c.y-(c.type==='uno'?290:70),c.x+m,c.y+(c.type==='uno'?290:70)])}});
+ S.comps.forEach(c=>{if(view==='sch'){if(c.type!=='breadboard'&&c.s){const m=c.type==='uno'?170:70;B.push([c.s.x-m,c.s.y-m,c.s.x+m,c.s.y+m])}}else if(c.type==='breadboard')B.push([c.x,c.y,c.x+660,c.y+380]);else if(T[c.type].cat==='grid'||isX(c.type)||isA(c.type)){const b=BOX[c.type],m=Math.max(-b[0],b[0]+b[2],-b[1],b[1]+b[3]);B.push([c.x-m,c.y-m,c.x+m,c.y+m+30])}else{const m=c.type==='uno'?290:90;B.push([c.x-m,c.y-(c.type==='uno'?290:70),c.x+m,c.y+(c.type==='uno'?290:70)])}});
+ if(view!=='sch')S.wires.forEach(w=>(w.pts||[]).forEach(p=>B.push([p[0]-10,p[1]-10,p[0]+10,p[1]+10])));
  if(!B.length){VB={x:0,y:80,w:1200};return setVB()}
- const W=sv.clientWidth||1000,H=sv.clientHeight||520,cp=$('codep'),mp=[$('mis'),$('advp')].find(x=>x&&!x.hidden),cw=isMob()?0:Math.max(cp&&!cp.hidden?Math.min(cp.offsetWidth||0,W*.6):0,mp&&!mp.hidden?Math.min((mp.offsetWidth||340)+24,W*.5):0),fv=(W-cw)/W;
+ const W=sv.clientWidth||1000,H=sv.clientHeight||520,cp=$('codep'),mp=[$('mis'),$('advp'),$('acp')].find(x=>x&&!x.hidden),cw=isMob()?0:Math.max(cp&&!cp.hidden?Math.min(cp.offsetWidth||0,W*.6):0,mp&&!mp.hidden?Math.min((mp.offsetWidth||340)+24,W*.5):0),fv=(W-cw)/W;
  const x0=Math.min(...B.map(b=>b[0]))-40,y0=Math.min(...B.map(b=>b[1]))-40,x1=Math.max(...B.map(b=>b[2]))+40,y1=Math.max(...B.map(b=>b[3]))+40,a=H/(W-cw);
  const wv=Math.max(x1-x0,(y1-y0)/a,600*fv),w=wv/fv;VB={x:(x0+x1)/2-wv/2,y:(y0+y1)/2-w*H/W/2,w};setVB()}
 function zoom(fct,cx,cy){const a=(sv.clientHeight||520)/(sv.clientWidth||1000),h=VB.w*a;if(cx===undefined){cx=VB.x+VB.w/2;cy=VB.y+h/2}
@@ -657,7 +670,7 @@ function renderBB(){let b='',cm='',wr='',tm='',hd='';const R=running?res:null;
   cm+=`<g class="comp" data-c="${c.id}" transform="translate(${c.x} ${c.y}) rotate(${c.r})"><title>${T[c.type].n} ${valTxt(c)}</title><rect x="${x[0]-4}" y="${x[1]-4}" width="${x[2]+8}" height="${x[3]+8}" fill="transparent"/>${s?`<rect x="${x[0]-8}" y="${x[1]-8}" width="${x[2]+16}" height="${x[3]+16}" rx="10" fill="none" stroke="var(--sel)" stroke-width="2.5" stroke-dasharray="7 5"/>`:''}<g filter="url(#sh)">${body(c,R)}</g></g>`;
   terms(c).forEach((p,i)=>{const k=c.id+':'+i;tm+=`<g class="tg${pend===k?' pend':''}" data-t="${k}">${c.type==='uno'?`<title>${UNOP[i][0]}</title>`:''}<circle cx="${p.x}" cy="${p.y}" r="10" fill="transparent"/><rect class="term" x="${p.x-5}" y="${p.y-5}" width="10" height="10" rx="2"/></g>`})});
  S.wires.forEach(w=>{const a=tOf(w.a),z=tOf(w.b);if(!a||!z)return;const d=wpath(a,w.pts,z),s=sel&&sel.k==='w'&&sel.id===w.id,live=R&&NODE&&FLOW[NODE(w.a)]>1e-4;
-  if(ADV){const d2=w.pts&&w.pts.length?d:(a.x===z.x||a.y===z.y?`M${a.x} ${a.y}L${z.x} ${z.y}`:`M${a.x} ${a.y}V${(a.y+z.y)/2}H${z.x}V${z.y}`);wr+=`<path d="${d2}" fill="none" stroke="${s?'var(--sel)':live?'#248a3d':'var(--ink)'}" stroke-width="${s?5:3}" stroke-linecap="round" stroke-linejoin="round"/>`+(live?`<path class="flow" d="${d2}"/>`:'')+`<path class="whit" data-w="${w.id}" d="${d2}"/>`}else wr+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="7" stroke-linecap="round" transform="translate(2 4)"/><path d="${d}" fill="none" stroke="${s?'var(--sel)':'rgba(0,0,0,.5)'}" stroke-width="${s?9:7.5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${w.col}" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".35" stroke-linecap="round" transform="translate(-.8 -1.2)"/>`+(live?`<path class="flow" d="${d}"${w.col==='#f2f2f2'||w.col==='#f2c230'?' style="stroke:#1d1d1f"':''}/>`:'')+[a,z].map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3.6" fill="#c3c7ca" stroke="#6f7478" stroke-width="1"/>`).join('')+`<path class="whit" data-w="${w.id}" d="${d}"/>`;
+  if(ADV||ACM){const d2=w.pts&&w.pts.length?d:(a.x===z.x||a.y===z.y?`M${a.x} ${a.y}L${z.x} ${z.y}`:`M${a.x} ${a.y}V${(a.y+z.y)/2}H${z.x}V${z.y}`);wr+=`<path d="${d2}" fill="none" stroke="${s?'var(--sel)':live?'#248a3d':'var(--ink)'}" stroke-width="${s?5:3}" stroke-linecap="round" stroke-linejoin="round"/>`+(live?`<path class="flow" d="${d2}"/>`:'')+`<path class="whit" data-w="${w.id}" d="${d2}"/>`}else wr+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="7" stroke-linecap="round" transform="translate(2 4)"/><path d="${d}" fill="none" stroke="${s?'var(--sel)':'rgba(0,0,0,.5)'}" stroke-width="${s?9:7.5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${w.col}" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".35" stroke-linecap="round" transform="translate(-.8 -1.2)"/>`+(live?`<path class="flow" d="${d}"${w.col==='#f2f2f2'||w.col==='#f2c230'?' style="stroke:#1d1d1f"':''}/>`:'')+[a,z].map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3.6" fill="#c3c7ca" stroke="#6f7478" stroke-width="1"/>`).join('')+`<path class="whit" data-w="${w.id}" d="${d}"/>`;
   if(s){const P=[a,...(w.pts||[]).map(([x,y])=>({x,y})),z];hd+=P.slice(0,-1).map((q,i)=>{const n=P[i+1];return Math.hypot(n.x-q.x,n.y-q.y)<30?'':`<circle class="wm" data-wm="${w.id}:${i}" cx="${(q.x+n.x)/2}" cy="${(q.y+n.y)/2}" r="5"><title>Drag to add a bend</title></circle>`}).join('')+(w.pts||[]).map(([x,y],i)=>`<circle class="wh" data-wp="${w.id}:${i}" cx="${x}" cy="${y}" r="7"><title>Drag to move, double-click to remove</title></circle>`).join('')}});
  let ru='';if(pend)ru=`<path id="rub" d="${rubD(mouse)}"/>`+pendPts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--sel)"/>`).join('');
  sv.innerHTML=GRID('gd')+b+cm+wr+tm+hd+'<g id="hov"></g>'+ru}
@@ -769,7 +782,7 @@ function solveAvg(){const P=[];S.comps.forEach(c=>{if(c.type==='uno'&&running)(I
   for(const k in r){const a=acc[k],b=r[k];if(!a)continue;a.v+=w*b.v;a.i+=w*b.i;a.ib+=w*(b.ib||0);if(b.ch&&a.ch)b.ch.forEach((x,j)=>a.ch[j]+=w*x);if(top){a.x=b.x;a.on=b.on;a.pmax=b.pmax;a.ppin=b.ppin;['tag','loss','lf','P','st','v2','i2','vin'].forEach(q=>a[q]=b[q])}}
   if(top){bw=w;bF=FLOW;bN=NEXT;bV=VV}}
  PWMB=null;FLOW=bF;NEXT=bN;VV=bV;return acc}
-function solve(){if(ADV)return advSolve();msg=null;let warn=null,mx=false;for(let k=0;k<6;k++){res=solveAvg();let nb=false;
+function solve(){if(ADV)return advSolve();if(ACM)return acSolve();msg=null;let warn=null,mx=false;for(let k=0;k<6;k++){res=solveAvg();let nb=false;
  S.comps.forEach(c=>{const r=res[c.id];if(!r||burnt.has(c.id))return;const t=c.type,ai=Math.abs(r.i);let m=null;
   if(t==='led'&&r.i>.04)m=`The LED burned out: ${fmtI(r.i)} flowed through it and the limit is 40 mA. Add a resistor in series.`;
   else if(t==='rgb'&&Math.max(...(r.ch||[0]))>.04)m='The RGB LED burned out: one colour took more than 40 mA. Give each colour leg its own resistor.';
@@ -792,7 +805,7 @@ function syncDyn(){const need=running&&S.comps.some(c=>c.type==='cap'||c.type===
 function buzz(on){if(TOSC)on=false;try{if(on&&!OSC){AC=AC||new(window.AudioContext||window.webkitAudioContext)();const g=AC.createGain();g.gain.value=.04;OSC=AC.createOscillator();OSC.type='triangle';OSC.frequency.value=2300;OSC.connect(g).connect(AC.destination);OSC.start()}else if(!on&&OSC){OSC.stop();OSC=null}}catch(e){}}
 
 /* ---------- status, inspector ---------- */
-function status(){if(ADV)return advStatus();const el=$('status');let cls='',t;const bats=S.comps.filter(c=>isSrc(c)||c.type==='uno');buzz(running&&!!res&&S.comps.some(c=>c.type==='buzzer'&&!burnt.has(c.id)&&res[c.id]&&res[c.id].i>.005));
+function status(){if(ADV)return advStatus();if(ACM)return acStatus();const el=$('status');let cls='',t;const bats=S.comps.filter(c=>isSrc(c)||c.type==='uno');buzz(running&&!!res&&S.comps.some(c=>c.type==='buzzer'&&!burnt.has(c.id)&&res[c.id]&&res[c.id].i>.005));
  if(armed)t=`Tap the workbench where the ${T[armed].n} should go.`;
  else if(pend)t='Drawing a wire: click empty space to add a bend, click a terminal or hole to finish, Esc to cancel.';
  else if(!running)t=S.comps.length?'Simulation is off. Press Start Simulation to power the circuit.':'Add a battery and some parts from the Components panel.';
@@ -813,14 +826,14 @@ function readings(){const el=$('rd');if(!el)return;const c=sel&&sel.k==='c'&&byI
  if(!c||c.type==='breadboard'){el.innerHTML='';return}
  if(!running||!res||!res[c.id]){el.innerHTML='<p class="hint">Start the simulation to see live voltage and current.</p>';return}
  const r=res[c.id],bat=isSrc(c),v=bat?-r.v:Math.abs(r.v),i=Math.abs(r.i),st=r.x||[[bat?'Terminal':'Voltage',fmtV(v)],['Current',fmtI(i)],['Power',fmtP(v*i)]];
- el.innerHTML=`<span class="lab">Live readings</span><div class="stats${ADV?' st1':''}">${st.map(([a,b])=>`<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`+(ADV&&r.wave?waveSVG(r.wave):'')+(ADV&&r.math?`<span class="lab">The maths</span><p class="hint">${r.math}</p>`:'')}
+ el.innerHTML=`<span class="lab">Live readings</span><div class="stats${ADV||ACM?' st1':''}">${st.map(([a,b])=>`<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`+((ADV||ACM)&&r.wave?waveSVG(r.wave):'')+((ADV||ACM)&&r.math?`<span class="lab">The maths</span><p class="hint">${r.math}</p>`:'')}
 function props(){const P=$('prop');if(!sel){P.hidden=true;return}P.hidden=false;
  const chips=(arr,cur,lab,cls='')=>`<div class="chips">${arr.map(v=>`<button class="chip${cls}${String(v)===String(cur)?' on':''}" data-act="set" data-val="${v}">${lab(v)}</button>`).join('')}</div>`;
  let h='<button class="x" data-act="close" aria-label="Close">×</button>';
  if(sel.k==='w'){const w=S.wires.find(x=>x.id===sel.id);if(!w){sel=null;return props()}
   P.innerHTML=h+`<h2>Wire</h2><p class="hint">Joins two points so they sit at the same voltage. Drag the white dots to reroute it, drag a blue dot to add a bend, double-click a white dot to remove it.</p><span class="lab">Colour</span>`+chips(WCOL,w.col,v=>`<span class="sw" style="background:${v}"></span>`,' dot')+`<span class="lab">Shape</span><div class="chips"><button class="chip" data-act="wl">Right-angle</button><button class="chip" data-act="ws">Straight</button></div>`+`<div class="acts"><button class="act del" data-act="del">Delete wire</button></div>`;return}
  const c=byId(sel.id);if(!c){sel=null;return props()}
- h+=`<h2>${T[c.type].n}</h2><p class="hint">${T[c.type].h}</p>`;if(isX(c.type))h+=advProps(c);
+ h+=`<h2>${T[c.type].n}</h2><p class="hint">${T[c.type].h}</p>`;if(isX(c.type)||isA(c.type))h+=advProps(c);
  if(burnt.has(c.id))h+=`<p class="alert">This part has burned out. Fix the circuit, then replace it.</p>`;
  if(c.type==='battery')h+=`<span class="lab">Voltage</span>`+chips([1.5,3,4.5,6,9,12],c.v,v=>v+' V');
  if(c.type==='resistor')h+=`<span class="lab">Resistance</span>`+chips([100,220,330,470,1000,4700,10000],c.v,fmtR)+`<label class="lab" for="rval">Custom (Ω)</label><input class="num" id="rval" type="number" min="1" max="1000000" value="${c.v}">`;
@@ -917,7 +930,7 @@ function endPtr(e){ptrs.delete(e.pointerId);
  if(pan){pan=null;sv.classList.remove('pan');return}if(!drag)return;const d=drag;drag=null;
  if(d.wp){changed();return}
  if(d.press){pressed=null;solve();render();status();readings();return}
- if(!d.moved&&running&&(d.c.type==='switch'||d.c.type==='spdt')){push();d.c.v=!d.c.v}if(!d.moved&&running&&d.c.type==='xcb'){push();d.c.q.closed=+d.c.q.closed?0:1}changed()}
+ if(!d.moved&&running&&(d.c.type==='switch'||d.c.type==='spdt')){push();d.c.v=!d.c.v}if(!d.moved&&running&&d.c.type==='xcb'){push();d.c.q.closed=+d.c.q.closed?0:1}if(!d.moved&&running&&d.c.type==='asw'){push();d.c.q.on=+d.c.q.on?0:1}changed()}
 sv.addEventListener('pointerup',endPtr);sv.addEventListener('pointercancel',endPtr);
 sv.addEventListener('pointerleave',()=>{const g=$('hov');if(g)g.innerHTML=''});
 sv.addEventListener('wheel',e=>{e.preventDefault();const p=wpt(e);zoom(Math.exp(e.deltaY*.0015),p.x,p.y)},{passive:false});
@@ -1231,7 +1244,7 @@ function waveSVG(w){const W=270,H=96,T2=.04,pts=n=>Array.from({length:121},(_,k)
  else if(w.kind==='ul'){const m=Math.max(...w.I3.map(ca),1);s+=line(sig(w.V,1),cA,1)+w.I3.map((x,k)=>line(sig(x,ca(x)/m),[cA,cB,cC][k])).join('')+line(sig(w.In,ca(w.In)/m),cI);
   ph=w.I3.map((x,k)=>arrow(x,R/m,[cA,cB,cC][k],'I'+'abc'[k])).join('')+arrow(w.In,R/m,cI,'In',1);lg=`Neutral current In = Ia + Ib + Ic = ${ca(w.In).toFixed(1)} A.`}
  else{const phi=DEG(cg(w.V)-cg(w.I));const pf=Math.cos(RAD(phi));s+=line(sig(w.V,1),cA)+(ca(w.I)>1e-6?line(sig(w.I,.75),cI):'');ph=arrow(w.V,R/ca(w.V),cA,'V')+(ca(w.I)>1e-6?arrow(w.I,R*.75/ca(w.I),cI,'I'):'');
-  const ph2=((phi+540)%360)-180;lg=ca(w.I)>1e-6?`Phase a: I ${Math.abs(ph2)<.5?'is in phase with':ph2>0?'lags':'leads'} V${Math.abs(ph2)<.5?'':' by '+Math.abs(ph2).toFixed(1)+'°'} · pf = cos φ = ${Math.abs(pf).toFixed(3)}`:'No current.'}
+  const ph2=((phi+540)%360)-180;lg=ca(w.I)>1e-6?`${w.kind==='ac'?'':'Phase a: '}I ${Math.abs(ph2)<.5?'is in phase with':ph2>0?'lags':'leads'} V${Math.abs(ph2)<.5?'':' by '+Math.abs(ph2).toFixed(1)+'°'} · pf = cos φ = ${Math.abs(pf).toFixed(3)}`:'No current.'}
  return`<span class="lab">Waveforms (2 cycles) and phasors</span><div class="wv"><svg viewBox="0 0 ${W} ${H}" class="wave">${s}</svg><svg viewBox="-10 -10 ${2*R+32} ${2*R+32}" class="phs"><circle cx="${R+6}" cy="${R+6}" r="${R}" fill="none" stroke="var(--line)"/><path d="M6 ${R+6}H${2*R+6}M${R+6} 6V${2*R+6}" stroke="var(--line)"/>${ph}</svg></div><p class="hint">${lg}</p>`}
 
 /* ---------- inspector fields ---------- */
@@ -1246,10 +1259,10 @@ const AP={xgrid:[['kv','Voltage',[33,132,220],v=>v+' kV'],['sc','Fault level',[5
  xcap:[['mvar','Rating (MVAr at 1 pu)','n',0,100,.25],['on','Switched',[1,0],v=>v?'In':'Out']],
  xul:[['a','Phase a (kW)','n',0,500,5],['b','Phase b (kW)','n',0,500,5],['c','Phase c (kW)','n',0,500,5],['pf','Power factor','n',.5,1,.01],['conn','Connection',['Y4','D'],v=>v==='Y4'?'Star, 4-wire':'Delta, 3-wire']],
  xcb:[['closed','Breaker',[1,0],v=>v?'Closed':'Open'],['curve','Relay curve (IEC)',Object.keys(CURVE),k=>CURVE[k][2]],['is','Overcurrent pickup Is (A)','n',10,10000,10],['tms','Time multiplier TMS','n',.025,1.5,.025],['inst','Instantaneous I>> (A, 0 = off)','n',0,50000,100],['ie','Earth-fault pickup (A, 0 = off)','n',0,5000,10],['tmse','Earth-fault TMS','n',.025,1.5,.025],['ka','Breaking capacity',[12.5,16,25,31.5,40],v=>v+' kA']]};
-function advProps(c){const q=c.q||(c.q=T[c.type].q?JSON.parse(JSON.stringify(T[c.type].q)):{});if(c.type==='xtr')q.rt=q.hv+'/'+q.lv;return(AP[c.type]||[]).map(([k,lab,o,a,b,st])=>{
+function advProps(c){const q=c.q||(c.q=T[c.type].q?JSON.parse(JSON.stringify(T[c.type].q)):{});if(c.type==='xtr')q.rt=q.hv+'/'+q.lv;return(AP[c.type]||[]).map(([k,lab,o,a,b,st,ch])=>{if(o==='r'){const v=+q[k],pos=Math.round(Math.log(v/a)/Math.log(b/a)*1000);return`<label class="lab">${lab}: <output data-ko="${k}">${fq(v)}</output></label><div class="chips">${ch.map(x=>`<button type="button" class="chip${+x===v?' on':''}" data-ak="${k}" data-av="${x}">${fq(x)}</button>`).join('')}</div><input type="range" class="rng" min="0" max="1000" value="${pos}" data-ak="${k}" data-lo="${a}" data-hi="${b}" aria-label="${lab}">`}
   if(o==='n')return`<label class="lab">${lab}</label><input class="num" type="number" data-ak="${k}" min="${a}" max="${b}" step="${st}" value="${q[k]}">`;
   return`<span class="lab">${lab}</span><div class="chips">${o.map(v=>`<button type="button" class="chip${String(v)===String(q[k])?' on':''}" data-ak="${k}" data-av="${v}">${xe(a(v))}</button>`).join('')}</div>`}).join('')}
-function advSet(c,k,v){const q=c.q;const spec=(AP[c.type]||[]).find(x=>x[0]===k);if(!spec)return;if(spec[2]==='n')v=clamp(+v||0,spec[3],spec[4]);else if(typeof spec[2][0]==='number')v=+v;
+function advSet(c,k,v){const q=c.q;const spec=(AP[c.type]||[]).find(x=>x[0]===k);if(!spec)return;if(spec[2]==='n'||spec[2]==='r')v=clamp(+v||0,spec[3],spec[4]);else if(typeof spec[2][0]==='number')v=+v;
  push();if(k==='rt'){const[hv,lv]=String(v).split('/').map(Number);q.hv=hv;q.lv=lv}else q[k]=v;ADVF=null;ADVD=k==='mw'||k==='p'||k==='auto'||k==='fuel'||k==='mva'||k==='prof'||k==='kind'||k==='km'?null:ADVD;changed()}
 
 /* ---------- advanced parts: single-line-diagram symbols ---------- */
@@ -1376,18 +1389,20 @@ function renderAx(){const el=$('mis');if(!el||el.hidden)return;let h;
 const EXA=[...AXS.map(m=>({n:m.n,c:m.setup.c,w:m.setup.w}))];
 
 /* ---------- mode switch, study panel wiring ---------- */
-function openAdvP(show){const el=$('advp');el.hidden=show===undefined?!el.hidden:!show;$('advb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){$('mis').hidden=true;$('misb').setAttribute('aria-pressed','false');APLAST='';renderAdvP()}fitView()}
-function buildTiles(){$('tiles').innerHTML=CATS.filter(([ck])=>(ck[0]==='x')===ADV).map(([ck,cn])=>`<section class="cat"><h3>${cn}</h3><div class="tiles">`+Object.keys(T).filter(k=>T[k].cat===ck).map(k=>{const x=BOX[k];const vb=k==='breadboard'?'-10 -10 680 400':`${x[0]-4} ${x[1]-4} ${x[2]+8} ${x[3]+8}`;
+function openAdvP(show){const el=$('advp');el.hidden=show===undefined?!el.hidden:!show;$('advb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){$('mis').hidden=true;$('misb').setAttribute('aria-pressed','false');$('acp').hidden=true;$('acb').setAttribute('aria-pressed','false');APLAST='';renderAdvP()}fitView()}
+const curMode=()=>ADV?'adv':ACM?'ac':'basic',catMode=ck=>ck[0]==='x'?'adv':ck.slice(0,2)==='ac'?'ac':'basic';
+function buildTiles(){$('tiles').innerHTML=CATS.filter(([ck])=>catMode(ck)===curMode()).map(([ck,cn])=>`<section class="cat"><h3>${cn}</h3><div class="tiles">`+Object.keys(T).filter(k=>T[k].cat===ck).map(k=>{const x=BOX[k];const vb=k==='breadboard'?'-10 -10 680 400':`${x[0]-4} ${x[1]-4} ${x[2]+8} ${x[3]+8}`;
  return`<button class="tile" type="button" draggable="true" data-p="${k}" data-n="${(T[k].n+' '+cn).toLowerCase()}"><svg viewBox="${vb}" aria-hidden="true">${k==='breadboard'?BBART:body({type:k,v:T[k].v,p:T[k].p,q:T[k].q,r:0,id:'_'+k},null)}</svg>${T[k].n}</button>`}).join('')+'</div></section>').join('');$('q').value=''}
-function buildEx(){$('ex').innerHTML=`<option value="">${ADV?'Networks…':'Examples…'}</option>`+(ADV?EXA:EX).map((x,i)=>`<option value="${i}">${x.n}</option>`).join('')}
-function setMode(adv,init){if(!init&&adv===ADV)return;if(running)$('run').click();if(!init)save();ADV=adv;try{localStorage.setItem('circuitlab-mode',adv?'adv':'basic')}catch(e){}
- document.body.classList.toggle('adv',adv);$('mbasic').setAttribute('aria-pressed',!adv);$('madv').setAttribute('aria-pressed',adv);
- if(view!=='bb')setView('bb');openCode(false);$('mis').hidden=true;$('advp').hidden=true;$('misb').setAttribute('aria-pressed','false');$('advb').setAttribute('aria-pressed','false');
- $('misb').querySelector('.lbl').textContent=adv?'Exercises':'Missions';$('misb').title=adv?'Power system exercises':'Missions: power station to your home';$('hdp').textContent=adv?'Advanced mode: three-phase power systems, per-unit load flow, faults and protection':'Build a circuit on the workbench, then press Start Simulation';
- buildTiles();buildEx();MI=-1;AXI=-1;ADVR=null;ADVF=null;ADVD=null;ADVH=null;ADVFQ=null;sel=null;pend=null;props();
- let s=null;try{s=JSON.parse(localStorage.getItem(adv?'circuitlab-adv1':'circuitlab-v7')||(adv?'null':localStorage.getItem('circuitlab-v6')))}catch(e){}
- if(s&&s.comps&&s.comps.length){S=s;burnt.clear();changed();fitView()}else{if(adv){loadSetup(EXA[0]);if(!init)openMis(true)}else loadEx(0)}hist=[]}
-$('mbasic').addEventListener('click',()=>setMode(false));$('madv').addEventListener('click',()=>setMode(true));
+function buildEx(){$('ex').innerHTML=`<option value="">${ADV?'Networks…':ACM?'Circuits…':'Examples…'}</option>`+(ADV?EXA:ACM?EXC:EX).map((x,i)=>`<option value="${i}">${x.n}</option>`).join('')}
+function setMode(mode,init){if(mode===true)mode='adv';if(mode===false)mode='basic';if(!init&&mode===curMode())return;if(running)$('run').click();if(!init)save();ADV=mode==='adv';ACM=mode==='ac';try{localStorage.setItem('circuitlab-mode',mode)}catch(e){}
+ document.body.classList.toggle('adv',ADV);document.body.classList.toggle('acm',ACM);$('mbasic').setAttribute('aria-pressed',mode==='basic');$('mac').setAttribute('aria-pressed',ACM);$('madv').setAttribute('aria-pressed',ADV);
+ if(view!=='bb')setView('bb');openCode(false);['mis','advp','acp'].forEach(i=>$(i).hidden=true);['misb','advb','acb'].forEach(i=>$(i).setAttribute('aria-pressed','false'));
+ $('misb').querySelector('.lbl').textContent=ADV?'Exercises':ACM?'Labs':'Missions';$('misb').title=ADV?'Power system exercises':ACM?'AC circuit labs':'Missions: power station to your home';
+ $('hdp').textContent=ADV?'Advanced mode: three-phase power systems, per-unit load flow, faults and protection':ACM?'AC circuits: phasors, impedance, resonance and power, with a scope and Bode plotter':'Build a circuit on the workbench, then press Start Simulation';
+ buildTiles();buildEx();MI=-1;AXI=-1;ALI=-1;ADVR=null;ADVF=null;ADVD=null;ADVH=null;ADVFQ=null;ACR=null;sel=null;pend=null;props();
+ const key={basic:'circuitlab-v7',ac:'circuitlab-ac1',adv:'circuitlab-adv1'}[mode];let s=null;try{s=JSON.parse(localStorage.getItem(key)||(mode==='basic'?localStorage.getItem('circuitlab-v6'):'null'))}catch(e){}
+ if(s&&s.comps&&s.comps.length){S=s;burnt.clear();changed();fitView()}else{if(ADV){loadSetup(EXA[0]);if(!init)openMis(true)}else if(ACM){loadSetup(EXC[0]);if(!init)openMis(true)}else loadEx(0)}hist=[]}
+$('mbasic').addEventListener('click',()=>setMode('basic'));$('mac').addEventListener('click',()=>setMode('ac'));$('madv').addEventListener('click',()=>setMode(true));
 $('advb').addEventListener('click',()=>{$('menu').hidden=true;openAdvP()});
 $('mis').addEventListener('click',e=>{if(!ADV)return;const b=e.target.closest('button');if(!b)return;
  if('al' in b.dataset){AXI=-1;return renderAx()}if('ah' in b.dataset){AXH=!AXH;return renderAx()}if('study' in b.dataset)return openAdvP(true);
@@ -1403,7 +1418,286 @@ $('advp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('advp').addEventListener('change',e=>{const t=e.target;if(t.dataset.fs){advSel[t.dataset.fs]=t.dataset.fs==='type'||t.dataset.fs==='gen'?t.value:+t.value;return}if('hr' in t.dataset){APHOLD=false;status()}});
 let APHOLD=false;$('advp').addEventListener('input',e=>{const t=e.target;if('hr' in t.dataset){APHOLD=true;const v=+t.value;ADVH=v<0?null:v;solve();render();const o=t.previousElementSibling&&t.previousElementSibling.querySelector('output');if(o)o.textContent=ADVH===null?'rated values':pad(ADVH)+':00';status()}});
 $('prop').addEventListener('click',e=>{const b=e.target.closest('[data-ak][data-av]');if(!b)return;const c=sel&&byId(sel.id);if(c)advSet(c,b.dataset.ak,b.dataset.av)});
-$('prop').addEventListener('change',e=>{const t=e.target;if(!t.matches('input[data-ak]'))return;const c=sel&&byId(sel.id);if(c)advSet(c,t.dataset.ak,t.value)});
+$('prop').addEventListener('change',e=>{const t=e.target;if(!t.matches('input[data-ak]')||t.matches('input.rng'))return;const c=sel&&byId(sel.id);if(c)advSet(c,t.dataset.ak,t.value)});
+
+
+/* ================= AC CIRCUITS MODE: complex-phasor MNA, instruments, guided labs ================= */
+let ACM=false,ACR=null,ACTB='scope',ACROT=true,ACAL=0,ACT0=0,ACRAF=0,ACPH=null,ACLAST='';
+const ACSEL={cyc:2,pm:'V',h2t:true,sw:'iin',swr:null,pft:.95};
+const isA=t=>!!T[t]&&T[t].cat.slice(0,2)==='ac';
+const si=(v,u='')=>{const a=Math.abs(v);if(!isFinite(v))return'∞'+(u?' '+u:'');let k=1,p='';if(a<1e-15){k=1}else for(const[m,q]of[[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']]){k=m;p=q;if(a>=m*.9995)break}const s=String(+(v/k).toPrecision(3));return p+u?s+' '+p+u:s};
+const fV=v=>si(v,'V'),fA=v=>si(v,'A'),fW=v=>si(v,'W'),fVAr=v=>si(v,'VAr'),fVA=v=>si(v,'VA'),fO=v=>si(v,'Ω'),fHz=v=>si(v,'Hz'),fT=v=>si(v,'s');
+const fq=x=>x>=1000?+(x/1000).toPrecision(3)+'k':String(+(+x).toPrecision(3));
+const fAng=a=>(a<0?'−':'')+Math.abs(a).toFixed(1)+'°',angOf=z=>DEG(cg(z)),wrap=a=>((a+540)%360)-180;
+const zR=(z,u)=>`${si(z[0])} ${z[1]<0?'−':'+'} j${si(Math.abs(z[1]))}${u?' '+u:''}`,zP=(z,u)=>`${si(ca(z),u)} ∠${fAng(angOf(z))}`;
+const lagT=(V,I)=>{const t=wrap(angOf(V)-angOf(I));return Math.abs(t)<.05?'in phase with':t>0?`lags by ${t.toFixed(1)}°,`:`leads by ${(-t).toFixed(1)}°,`};
+const pfT=(P,Q)=>{const S=Math.hypot(P,Q);if(S<1e-12)return'—';const p=Math.abs(P)/S;return p.toFixed(3)+(Math.abs(Q)<1e-9*S?'':Q>0?' lagging':' leading')};
+
+Object.assign(T,{
+ asrc:{cat:'acsrc',n:'AC Source',d:'Vs',q:{v:10,f:50,ph:0},h:'An ideal sine-wave supply, like a function generator or the mains. Voltage is in volts RMS; the peak is √2 times larger. The top terminal is +.'},
+ ares:{cat:'acpas',n:'Resistor',d:'R',q:{r:100},h:'Opposes current equally at every frequency. Voltage and current stay in phase: Z = R.'},
+ aind:{cat:'acpas',n:'Inductor',d:'L',q:{l:100,rl:0},h:'Opposes changes in current. Reactance X_L = 2πfL rises with frequency, and the current lags the voltage by 90° (less if the coil has resistance).'},
+ acap:{cat:'acpas',n:'Capacitor',d:'C',q:{c:10},h:'Stores charge. Reactance X_C = 1/(2πfC) falls as frequency rises, and the current leads the voltage by 90°.'},
+ asw:{cat:'acpas',n:'Switch',d:'S',q:{on:1},h:'Click it while the simulation runs to open or close it.'},
+ aamm:{cat:'acmet',n:'AC Ammeter',d:'A',h:'Reads RMS current. Put it in series; current entering the left terminal reads positive.'},
+ avm:{cat:'acmet',n:'AC Voltmeter',d:'V',h:'Reads the RMS voltage between its terminals. Connect it in parallel; the first terminal is the + probe.'}});
+CATS.push(['acsrc','AC sources'],['acpas','Components'],['acmet','Meters']);
+['ares','aind','acap','asw','aamm','avm'].forEach(k=>{TERM[k]=[[-60,0],[60,0]];BOX[k]=[-64,-24,128,48]});TERM.asrc=[[0,-60],[0,60]];BOX.asrc=[-34,-64,68,128];
+Object.assign(AP,{asrc:[['v','Voltage (V rms)','r',.1,400,1,[1,5,10,12,230]],['f','Frequency (Hz)','r',1,100000,1,[50,60,100,1000,10000]],['ph','Phase (°)','n',-180,180,15]],
+ ares:[['r','Resistance (Ω)','r',1,1e6,1,[10,47,100,470,1000,10000]]],aind:[['l','Inductance (mH)','r',.1,10000,1,[1,10,50,100,1000]],['rl','Coil resistance (Ω)','n',0,1000,1]],
+ acap:[['c','Capacitance (µF)','r',.001,10000,1,[.1,1,10,47,100,1000]]],asw:[['on','Switch',[1,0],v=>v?'Closed':'Open']]});
+const aval=c=>{const q=qOf(c)||{};return({asrc:fV(q.v)+' '+fHz(q.f),ares:fO(q.r),aind:si(q.l/1000,'H'),acap:si(q.c*1e-6,'F'),asw:+q.on?'closed':'open'})[c.type]||''};
+
+function abody(c,R){const r=R&&R[c.id],q=qOf(c)||{},rr=c.r||0,vert=rr%180!==0,cr=`transform="rotate(${-rr})"`,nm=c.id[0]==='_'?'':(partNames()[c.id]||''),
+ k='stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"',bg='fill="var(--panel)"',
+ lbl=(x,y,t,a='middle',w=700)=>`<g ${cr}><text x="${x}" y="${y}" font-size="12" font-weight="${w}" fill="var(--mut)" text-anchor="${a}">${xe(t)}</text></g>`,tg=(x,y,a)=>`<g ${cr}>${xtag(r,x,y,a)}</g>`,
+ two=(t)=>vert?lbl(22,4,t,'start')+tg(22,26,'start'):lbl(0,-18,t)+tg(0,30);
+ switch(c.type){
+  case'asrc':{const s=vert?lbl(0,-40,nm)+lbl(0,-26,`${fV(q.v)} · ${fHz(q.f)}`,'middle',600)+tg(0,46):lbl(36,-4,nm,'start')+lbl(36,11,`${fV(q.v)} · ${fHz(q.f)}`,'start',600)+tg(36,34,'start');
+   return`<path d="M0 -60V-28M0 28V60" ${k}/><circle r="28" ${bg} stroke="var(--ink)" stroke-width="2.5"/><path d="M-16 0c5 -15 11 -15 16 0s11 15 16 0" ${k}/><g ${cr}><text x="${vert?-12:10}" y="${vert?-30:-38}" font-size="14" font-weight="800" fill="var(--ink)">+</text></g>`+s}
+  case'ares':return`<path d="M-60 0H-30l5 -10 10 20 10 -20 10 20 10 -20 10 20 5 -10H60" ${k}/>`+two(`${nm} ${fO(q.r)}`);
+  case'aind':return`<path d="M-60 0H-32a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0H60" ${k}/>`+two(`${nm} ${si(q.l/1000,'H')}`);
+  case'acap':return`<path d="M-60 0H-6M6 0H60" ${k}/><path d="M-6 -16V16M6 -16V16" ${k} stroke-width="3.5"/>`+two(`${nm} ${si(q.c*1e-6,'F')}`);
+  case'asw':{const on=+q.on;return`<path d="M-60 0H-24M24 0H60" ${k}/><circle cx="-24" r="3.5" fill="var(--ink)"/><circle cx="24" r="3.5" fill="var(--ink)"/><path d="M-24 0${on?'L24 0':'L18 -20'}" ${k}/>`+(vert?lbl(22,4,nm,'start'):lbl(0,-26,nm))}
+  case'aamm':case'avm':return`<path d="M-60 0H-20M20 0H60" ${k}/><circle r="20" ${bg} stroke="var(--ink)" stroke-width="2.5"/><g ${cr}><text y="6" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">${c.type==='aamm'?'A':'V'}</text><text x="${vert?-12:-36}" y="${vert?-30:-8}" font-size="12" font-weight="800" fill="var(--mut)">+</text></g>`+(vert?lbl(28,20,nm,'start')+tg(28,-4,'start'):lbl(0,38,nm)+tg(0,-36))}
+ return''}
+
+/* ---------- engine: modified nodal analysis with complex phasors (RMS) ---------- */
+function acNet(){const{f}=nets(),parts=S.comps.filter(c=>isA(c.type)),srcs=parts.filter(c=>c.type==='asrc'),ref=srcs.length?f(srcs[0].id+':1'):null,idx={},names=[];let n=0;
+ parts.forEach(c=>terms(c).forEach((t,i)=>{const r=f(c.id+':'+i);if(r!==ref&&!(r in idx)){idx[r]=n++;names.push('n'+n)}}));return{f,parts,srcs,ref,idx,n,names,nm:partNames()}}
+const nI=(N,c,i)=>{const r=N.f(c.id+':'+i);return r===N.ref?-1:N.idx[r]};
+function acZ(c,w){const q=qOf(c);if(c.type==='ares')return[Math.max(1e-6,+q.r),0];if(c.type==='aind')return[+q.rl||0,Math.max(1e-12,w*q.l/1000)];if(c.type==='acap')return[0,-1/(w*Math.max(1e-15,q.c*1e-6))];return null}
+function acSolveF(N,fr,drive){const w=2*Math.PI*fr,VB=N.parts.filter(c=>c.type==='asrc'||c.type==='aamm'||(c.type==='asw'&&+qOf(c).on)),m=VB.length,sz=N.n+m;
+ const A=Array.from({length:sz},()=>Array.from({length:sz},()=>[0,0])),b=Array.from({length:sz},()=>[0,0]),ad=(i,j,v)=>{if(i>=0&&j>=0)A[i][j]=cx(A[i][j],v)};
+ N.parts.forEach(c=>{const z=acZ(c,w);if(!z)return;const y=cinv(z),a=nI(N,c,0),e=nI(N,c,1);ad(a,a,y);ad(e,e,y);ad(a,e,ck(y,-1));ad(e,a,ck(y,-1))});
+ VB.forEach((c,k)=>{const p=nI(N,c,0),q=nI(N,c,1),r=N.n+k;if(p>=0){ad(p,r,[1,0]);ad(r,p,[1,0])}if(q>=0){ad(q,r,[-1,0]);ad(r,q,[-1,0])}
+  if(c.type==='asrc'){const s=qOf(c);if(drive?c.id===drive:Math.abs(+s.f-fr)<1e-9)b[r]=cpol(+s.v,RAD(+s.ph||0))}});
+ for(let i=0;i<N.n;i++)A[i][i]=cx(A[i][i],[1e-9,0]);
+ const A0=A.map(r=>r.map(v=>v.slice())),x=sz?csolve(A,b):[];let bad=x.some(v=>!isFinite(v[0])||!isFinite(v[1])||ca(v)>1e7);
+ if(!bad){const bn=Math.max(1,...b.map(ca));for(let i=0;i<sz&&!bad;i++){let r=cs([0,0],b[i]);for(let j=0;j<sz;j++)r=cx(r,cm(A0[i][j],x[j]));if(ca(r)>1e-6*bn)bad=true}}
+ const nv=(c,i)=>{const k=nI(N,c,i);return k<0?[0,0]:x[k]},out={};
+ N.parts.forEach(c=>{const V=cs(nv(c,0),nv(c,1)),k=VB.indexOf(c);let I=[0,0];if(k>=0)I=x[N.n+k];else{const z=acZ(c,w);if(z)I=cd(V,z)}if(c.type==='asrc')I=ck(I,-1);out[c.id]={V,I}});
+ return{out,bad,x,A:A0,b,VB,w}}
+function acSolve(){msg=null;const N=acNet(),R={},F={};ACR={N,ok:false,freqs:[]};res=R;FLOW=F;NODE=N.f;if(!N.srcs.length)return;
+ const fs=[...new Set(N.srcs.map(c=>+qOf(c).f))].sort((a,b)=>a-b),sols=fs.map(fr=>Object.assign({f:fr},acSolveF(N,fr)));ACR.freqs=fs;ACR.sols=sols;
+ if(sols.some(s=>s.bad)){msg='Short circuit: a source is connected straight across a wire, a closed switch or an ammeter. Ideal sources would push infinite current. Put a load between its terminals.';return}
+ ACR.ok=true;const one=fs.length===1;
+ N.parts.forEach(c=>{const q=qOf(c)||{},h=sols.map(s=>({f:s.f,V:s.out[c.id].V,I:s.out[c.id].I})),rms=k=>Math.sqrt(h.reduce((a,x)=>a+ca(x[k])**2,0)),V=rms('V'),I=rms('I');
+  const P=h.reduce((a,x)=>a+cm(x.V,cj(x.I))[0],0),Q=h.reduce((a,x)=>a+cm(x.V,cj(x.I))[1],0),h0=h[0],o={h,v:V,i:I,Vr:V,Ir:I,P,Q};R[c.id]=o;
+  if(I>1e-9)terms(c).forEach((t,i)=>F[N.f(c.id+':'+i)]=1);
+  const comp=k=>h.length>1?[['Components',h.map(x=>`${fHz(x.f)}: ${k==='V'?fV(ca(x.V)):fA(ca(x.I))}`).join(', ')]]:[];
+  const VI=[['Voltage',`${fV(V)} rms · ${fV(V*Math.SQRT2)} peak${one?' ∠'+fAng(angOf(h0.V)):''}`],['Current',`${fA(I)} rms · ${fA(I*Math.SQRT2)} peak${one?' ∠'+fAng(angOf(h0.I)):''}`]];
+  if(one)o.wave={kind:'ac',V:h0.V,I:h0.I};const w=2*Math.PI*h0.f,fr=h0.f;
+  switch(c.type){
+   case'asrc':{const Z=I>1e-12?cd(h0.V,h0.I):[Infinity,0];o.tag=`${fA(I)}${one&&I>1e-12?' · pf '+pfT(P,Q):''}`;
+    o.x=[...VI,['Frequency',`${fHz(+q.f)} · period ${fT(1/q.f)} · ω = ${si(2*Math.PI*q.f,'rad/s')}`],['Power delivered',`P ${fW(P)} · Q ${fVAr(Q)} · S ${fVA(V*I)}`],['Power factor',pfT(P,Q)]];
+    if(one&&I>1e-12)o.x.push(['Phase',`Current ${lagT(h0.V,h0.I)} the voltage`.replace(/,$/,'')],['Impedance seen',`${zR(Z,'Ω')} = ${zP(Z,'Ω')}`]);
+    o.math=`v(t) = ${si(q.v*Math.SQRT2)}·sin(2π·${si(+q.f)}·t${+q.ph?` ${q.ph<0?'−':'+'} ${Math.abs(q.ph)}°`:''}) V. Peak = √2 × RMS = 1.414 × ${si(+q.v)} = ${fV(q.v*Math.SQRT2)}. T = 1/f = ${fT(1/q.f)}.`+(h.length>1?' Several frequencies: each source is solved on its own and the results added (superposition).':'');break}
+   case'ares':o.tag=`${fV(V)} · ${fA(I)}`;o.x=[...VI,...comp('V'),['Impedance',`Z = ${fO(+q.r)} ∠0°`],['Power',`P = I²R = ${fW(P)}`]];o.math=`A resistor's impedance has no j part: Z = R = ${fO(+q.r)}. V and I are in phase. V = I·R = ${fA(I)} × ${fO(+q.r)} = ${fV(I*q.r)}. P = I²R = ${fW(P)}, Q = 0.`;break;
+   case'aind':{const X=w*q.l/1000;o.tag=`${fV(V)} · ${fA(I)}`;o.x=[...VI,...comp('V'),['Reactance',`X_L = 2πfL = ${fO(X)} at ${fHz(fr)}`],['Impedance',`Z = ${zR([+q.rl||0,X],'Ω')} = ${zP([+q.rl||0,X],'Ω')}`],['Power',`P ${fW(P)} · Q ${fVAr(Q)}`]];
+    o.math=`X_L = 2π × ${si(fr)} Hz × ${si(q.l/1000)} H = ${fO(X)}. Double the frequency and X_L doubles. ${+q.rl?'With coil resistance the current lags by less than 90°.':'An ideal coil takes no real power: the current lags V by exactly 90°, Q = I²X_L = '+fVAr(I*I*X)+'.'}`;break}
+   case'acap':{const X=1/(w*q.c*1e-6);o.tag=`${fV(V)} · ${fA(I)}`;o.x=[...VI,...comp('V'),['Reactance',`X_C = 1/(2πfC) = ${fO(X)} at ${fHz(fr)}`],['Impedance',`Z = −j${si(X)} Ω = ${fO(X)} ∠−90°`],['Power',`P ${fW(P)} · Q ${fVAr(Q)}`]];
+    o.math=`X_C = 1 / (2π × ${si(fr)} Hz × ${si(q.c*1e-6,'F')}) = ${fO(X)}. Double the frequency and X_C halves. The current leads V by 90°; the capacitor supplies reactive power Q = −I²X_C = ${fVAr(-I*I*X)}.`;break}
+   case'aamm':o.tag=fA(I);o.x=[['Reading',`${fA(I)} rms (${fA(I*Math.SQRT2)} peak)`],...(one?[['Phase',fAng(angOf(h0.I))+' (relative to the reference)']]:[]),...comp('I')];o.math='A meter reads RMS: the steady (DC) current that would heat a resistor equally. For a sine wave I_rms = I_peak / √2.';break;
+   case'avm':o.tag=fV(V);o.x=[['Reading',`${fV(V)} rms (${fV(V*Math.SQRT2)} peak)`],...(one?[['Phase',fAng(angOf(h0.V))]]:[]),...comp('V')];o.math='Voltmeters read RMS. In AC circuits the voltmeter readings around a loop do not add up arithmetically: the phasors add (KVL holds for phasors).';break;
+   case'asw':o.tag=+q.on?'':'open';o.x=[['State',+q.on?'Closed':'Open'],['Current',fA(I)]];break}});}
+function acStatus(){let t,cls='';if(armed)t=`Tap the workbench where the ${T[armed].n} should go.`;else if(pend)t='Drawing a wire: click empty space to add a bend, click a terminal to finish, Esc to cancel.';
+ else if(!running)t=S.comps.length?'The circuit is switched off. Press Start Simulation to switch on the AC supply.':'Add an AC Source and some parts from the panel.';
+ else if(!ACR||!ACR.N.srcs.length){t='Add an AC Source: nothing drives this circuit.';cls='warn'}
+ else if(!ACR.ok){t=msg;cls='err'}
+ else{const s=ACR.N.srcs[0],r=res[s.id],h=r.h[0];t=`AC steady state at ${ACR.freqs.map(fHz).join(' + ')} · Supply ${fV(r.Vr)}, ${fA(r.Ir)}`+(ACR.freqs.length===1&&r.Ir>1e-12?` · current ${lagT(h.V,h.I).replace(/,$/,'')} the voltage`:'')+` · P ${fW(r.P)} · Q ${fVAr(r.Q)} · pf ${pfT(r.P,r.Q)}`;cls='ok'}
+ const el=$('status');el.className='status '+cls;el.querySelector('span').textContent=t;renderMis();renderAcP()}
+
+/* ---------- topology helpers: pure series loop or pure parallel bank ---------- */
+function acTopo(N){const s=N.srcs[0];if(!s||N.srcs.length>1)return{};const r=(c,i)=>N.f(c.id+':'+i),el=N.parts.filter(c=>c!==s&&c.type!=='avm'&&!(c.type==='asw'&&!+qOf(c).on));
+ const used=new Set();let cur=r(s,0),end=r(s,1),chain=[],ok=true;
+ for(let g=0;g<=el.length;g++){if(cur===end&&chain.length)break;const cand=el.filter(c=>!used.has(c)&&(r(c,0)===cur||r(c,1)===cur));if(cand.length!==1){ok=false;break}const c=cand[0];used.add(c);const fw=r(c,0)===cur;chain.push({c,dir:fw?1:-1});cur=fw?r(c,1):r(c,0)}
+ const series=ok&&cur===end&&used.size===el.length&&chain.some(x=>acZ(x.c,1))?chain:null;
+ const pas=el.filter(c=>['ares','aind','acap'].includes(c.type));let parallel=null;
+ if(!series&&pas.length>=2){const a=r(pas[0],0),b=r(pas[0],1);if(a!==b&&pas.every(c=>{const x=r(c,0),y=r(c,1);return(x===a&&y===b)||(x===b&&y===a)}))parallel={a,b,br:pas.map(c=>({c,dir:r(c,0)===a?1:-1}))}}
+ return{series,parallel}}
+
+/* ---------- instruments panel ---------- */
+const SCOL=['#f2c230','#4cc9f0','#ff6b9a','#7bd88f','#c792ea','#ff9f43','#ffffff'],PCOL=['#e0a800','#d23c3c','#2f7bff','#22a06b','#a855f7','#f08c2b','#0ea5b7'];
+const selPart=()=>{const c=sel&&sel.k==='c'&&byId(sel.id);return c&&isA(c.type)?c:null};
+function asig(h,k,t){let v=0;for(const x of h)v+=Math.SQRT2*ca(x[k])*Math.sin(2*Math.PI*x.f*t+cg(x[k]));return v}
+function renderAcP(){const el=$('acp');if(!el||el.hidden)return;const tabs=[['scope','Scope'],['ph','Phasors'],['pw','Power'],['sw','Sweep'],['mx','Maths']];
+ let h=`<div class="mhd"><span class="grow">Instruments</span><button class="x" type="button" data-ax aria-label="Close instruments">×</button></div><div class="seg ptabs">${tabs.map(([k,n])=>`<button type="button" data-at="${k}" aria-pressed="${ACTB===k}">${n}</button>`).join('')}</div>`;
+ ACPH=null;
+ if(!running||!ACR)h+=`<p class="mnote">Press <b>Start Simulation</b> to switch on the supply.</p>`;
+ else if(!ACR.N.srcs.length)h+=`<p class="mnote">Add an AC Source to the circuit.</p>`;
+ else if(!ACR.ok)h+=`<p class="alert">${xe(msg||'No solution.')}</p>`;
+ else try{h+=({scope:acScope,ph:acPhasors,pw:acPower,sw:acSweep,mx:acMaths})[ACTB]()}catch(e){h+=`<p class="alert">${xe(e.message)}</p>`}
+ if(h!==ACLAST){el.innerHTML=h;ACLAST=h}if(ACTB==='ph'&&ACPH){const s=$('phsvg');if(s)s.innerHTML=phFrame();if(!ACRAF&&ACROT)ACRAF=requestAnimationFrame(acAnim)}}
+function acScope(){const N=ACR.N,nm=N.nm,ch=[],add=(lab,h,k,u,dash)=>{if(ch.length<7)ch.push({lab,h,k,u,dash,col:SCOL[ch.length]})};
+ N.srcs.forEach(s=>add(nm[s.id]+' voltage',res[s.id].h,'V','V'));add(nm[N.srcs[0].id]+' current',res[N.srcs[0].id].h,'I','A');
+ N.parts.filter(c=>c.type==='avm').forEach(c=>add(nm[c.id],res[c.id].h,'V','V'));N.parts.filter(c=>c.type==='aamm').forEach(c=>add(nm[c.id],res[c.id].h,'I','A'));
+ const sp=selPart();if(sp&&['ares','aind','acap'].includes(sp.type)){add(nm[sp.id]+' voltage',res[sp.id].h,'V','V',1);add(nm[sp.id]+' current',res[sp.id].h,'I','A',1)}
+ const fmin=ACR.freqs[0],Tw=ACSEL.cyc/fmin,W=380,H=230,M=400;let s=`<rect width="${W}" height="${H}" rx="8" fill="#0b1410"/>`;
+ for(let i=1;i<10;i++)s+=`<path d="M${i*W/10} 0V${H}" stroke="rgba(120,220,150,${i===5?.35:.14})"/>`;for(let j=1;j<8;j++)s+=`<path d="M0 ${j*H/8}H${W}" stroke="rgba(120,220,150,${j===4?.35:.14})"/>`;
+ const leg=[];ch.forEach(c=>{const ys=Array.from({length:M+1},(_,i)=>asig(c.h,c.k,i*Tw/M)),pk=Math.max(1e-15,...ys.map(Math.abs)),sc=(H/2)*.75/pk;
+  s+=`<path d="M${ys.map((y,i)=>(i*W/M).toFixed(1)+' '+(H/2-y*sc).toFixed(1)).join('L')}" fill="none" stroke="${c.col}" stroke-width="2"${c.dash?' stroke-dasharray="5 4"':''}/>`;
+  const rms=Math.sqrt(c.h.reduce((a,x)=>a+ca(x[c.k])**2,0));leg.push(`<div><span><i style="background:${c.col}"></i>${xe(c.lab)}</span><b>${si(rms,c.u)} rms · ${si(pk,c.u)} pk · ${si(pk/3,c.u)}/div</b></div>`)});
+ let meas='';if(ACR.freqs.length===1&&ch.length>1){const a=ch[0].h[0][ch[0].k],b=ch[1].h[0][ch[1].k];if(ca(b)>1e-12){const d=wrap(angOf(a)-angOf(b));meas=`<p class="hint">${xe(ch[1].lab)} ${Math.abs(d)<.05?'is in phase with':d>0?'lags':'leads'} ${xe(ch[0].lab)}${Math.abs(d)<.05?'':` by ${Math.abs(d).toFixed(1)}° (Δt = ${fT(Math.abs(d)/360/fmin)})`}.</p>`}}
+ return`<div class="seg ptabs sm">${[1,2,5,10].map(n=>`<button type="button" data-cyc="${n}" aria-pressed="${ACSEL.cyc===n}">${n} cycle${n>1?'s':''}</button>`).join('')}</div><svg class="scope" viewBox="0 0 ${W} ${H}" role="img" aria-label="Oscilloscope">${s}</svg><p class="hint">Time/div ${fT(Tw/10)} · each trace is scaled to fit (its volts or amps per division are listed).${selPart()?'':' Select a part to add its voltage and current (dashed).'}</p><div class="mlive sleg">${leg.join('')}</div>${meas}`}
+function acPhasors(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],k=ACSEL.pm==='V'?'V':'I';if(ACR.freqs.length>1)return`<p class="mnote">Phasors need a single frequency. This circuit has ${ACR.freqs.map(fHz).join(' and ')}: use the Scope.</p>`;
+ const items=[{lab:nm[s0.id]+(k==='V'?' (supply V)':' (supply I)'),X:res[s0.id].h[0][k],col:PCOL[0]}];const pas=N.parts.filter(c=>['ares','aind','acap'].includes(c.type));
+ pas.forEach((c,i)=>items.push({lab:nm[c.id],X:res[c.id].h[0][k],col:PCOL[1+i%6]}));
+ const tp=acTopo(N);let chain=null,note='';
+ if(k==='V'&&tp.series){chain=tp.series.filter(x=>acZ(x.c,1)).map(x=>({X:ck(res[x.c.id].h[0].V,x.dir),col:items.find(it=>it.lab===nm[x.c.id]).col}));note='Head-to-tail, the part voltages add up to the supply voltage: that is KVL for phasors.'}
+ if(k==='I'&&tp.parallel){let ch=tp.parallel.br.map(x=>({X:ck(res[x.c.id].h[0].I,x.dir),col:items.find(it=>it.lab===nm[x.c.id]).col}));const sum=ch.reduce((a,x)=>cx(a,x.X),[0,0]),Is=res[s0.id].h[0].I;if(sum[0]*Is[0]+sum[1]*Is[1]<0)ch=ch.map(x=>({X:ck(x.X,-1),col:x.col}));chain=ch;note='Head-to-tail, the branch currents add up to the supply current: that is KCL for phasors.'}
+ ACPH={items,chain:ACSEL.h2t?chain:null};
+ return`<div class="macts"><div class="seg ptabs sm" style="flex:1;margin:0">${[['V','Voltages'],['I','Currents']].map(([m,n])=>`<button type="button" data-pm="${m}" aria-pressed="${ACSEL.pm===m}">${n}</button>`).join('')}</div><button type="button" data-rot>${ACROT?'❚❚ Pause':'▶ Rotate'}</button></div>
+ <svg class="phsv" id="phsvg" viewBox="0 0 400 200" role="img" aria-label="Rotating phasor diagram"></svg>
+ <div class="legend">${items.map(it=>`<span><i style="background:${it.col}"></i>${xe(it.lab)}: ${k==='V'?fV(ca(it.X)):fA(ca(it.X))} ∠${fAng(angOf(it.X))}</span>`).join('')}</div>
+ ${chain?`<label class="ck"><input type="checkbox" data-h2t ${ACSEL.h2t?'checked':''}> Show head-to-tail sum</label><p class="hint">${note}</p>`:''}<p class="hint">Each arrow spins anticlockwise at ω. Its height (projection) traces the sine wave on the right. The angle between two arrows is their phase difference, and it never changes.</p>`}
+function acAnim(){ACRAF=0;const s=$('phsvg');if(!s||!ACM||!running||$('acp').hidden||ACTB!=='ph'||!ACPH||!ACROT)return;ACAL=(performance.now()-ACT0)/1000*Math.PI/2;s.innerHTML=phFrame();ACRAF=requestAnimationFrame(acAnim)}
+function phFrame(){if(!ACPH)return'';const a=ACAL,cx0=100,cy0=100,R=80,its=ACPH.items;let mx=Math.max(1e-15,...its.map(it=>ca(it.X)));if(ACPH.chain){let p=[0,0];ACPH.chain.forEach(x=>{p=cx(p,x.X);mx=Math.max(mx,ca(p))})}
+ const sc=R/mx,rot=z=>cm(z,cpol(1,a)),P=z=>[cx0+z[0]*sc,cy0-z[1]*sc];
+ const arr=(z0,z1,col,w=2.4,dash)=>{const[x0,y0]=P(z0),[x1,y1]=P(z1),an=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<.5)return'';const hx=x1-8*Math.cos(an),hy=y1-8*Math.sin(an);
+  return`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${hx.toFixed(1)} ${hy.toFixed(1)}" stroke="${col}" stroke-width="${w}"${dash?' stroke-dasharray="4 3"':''}/><path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${(hx-4*Math.sin(an)).toFixed(1)} ${(hy+4*Math.cos(an)).toFixed(1)}L${(hx+4*Math.sin(an)).toFixed(1)} ${(hy-4*Math.cos(an)).toFixed(1)}Z" fill="${col}"/>`};
+ let s=`<circle cx="${cx0}" cy="${cy0}" r="${R}" fill="none" stroke="var(--line)"/><path d="M${cx0-R-8} ${cy0}H${cx0+R+8}M${cx0} ${cy0-R-8}V${cy0+R+8}M200 ${cy0}H396" stroke="var(--line)"/><path d="M200 12V188" stroke="var(--line)"/>`;
+ its.forEach(it=>{const m=ca(it.X)*sc,ph=cg(it.X);s+=`<path d="M${Array.from({length:61},(_,i)=>{const u=i/60;return(200+u*196).toFixed(1)+' '+(cy0-m*Math.sin(ph+a-4*Math.PI*u)).toFixed(1)}).join('L')}" fill="none" stroke="${it.col}" stroke-width="1.6" opacity=".9"/>`;
+  const[x1,y1]=P(rot(it.X));s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}H200" stroke="${it.col}" stroke-dasharray="2 3" opacity=".6"/>`});
+ if(ACPH.chain){let p=[0,0];ACPH.chain.forEach(x=>{const q=cx(p,x.X);s+=arr(rot(p),rot(q),x.col,2,1);p=q});s+=arr([0,0],rot(its[0].X),its[0].col,3)}
+ else its.forEach((it,i)=>s+=arr([0,0],rot(it.X),it.col,i?2.4:3));
+ return s}
+function acPower(){const N=ACR.N,nm=N.nm,sp=selPart(),c=sp&&!['avm','aamm','asw'].includes(sp.type)?sp:N.srcs[0],r=res[c.id],isS=c.type==='asrc',P=r.P,Q=r.Q,S=r.Vr*r.Ir,one=ACR.freqs.length===1;
+ let h=`<p class="hint">${isS?`Whole circuit, as seen by ${nm[c.id]}. Select a part to see its own power.`:`Power taken by ${nm[c.id]}. Select the source to see the whole circuit.`}</p><div class="mlive"><div><span>Real power P</span><b>${fW(P)}</b></div><div><span>Reactive power Q</span><b>${fVAr(Q)}${Q>1e-12?' (inductive)':Q<-1e-12?' (capacitive)':''}</b></div><div><span>Apparent power S = V·I</span><b>${fVA(S)}</b></div><div><span>Power factor cos φ</span><b>${pfT(P,Q)}</b></div></div>`;
+ const W=380,sc=Math.min(240/Math.max(Math.abs(P),1e-15),130/Math.max(Math.abs(Q),1e-15)),H=Math.max(60,Math.abs(Q)*sc+44),x0=50,y0=Q>=0?H-22:22,x1=x0+Math.abs(P)*sc,y1=y0-Q*sc;
+ h+=`<span class="lab">Power triangle</span><svg class="achart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Power triangle"><path d="M${x0} ${y0}H${x1}" stroke="#22a06b" stroke-width="3"/><path d="M${x1} ${y0}V${y1}" stroke="#d23c3c" stroke-width="3"/><path d="M${x0} ${y0}L${x1} ${y1}" stroke="var(--ink)" stroke-width="3"/>
+ <text x="${(x0+x1)/2}" y="${y0+(Q>=0?16:-8)}" text-anchor="middle" font-size="12" font-weight="700" fill="#22a06b">P ${xe(fW(P))}</text><text x="${x1+6}" y="${(y0+y1)/2+4}" font-size="12" font-weight="700" fill="#d23c3c">Q ${xe(fVAr(Q))}</text><text x="${(x0+x1)/2-10}" y="${(y0+y1)/2+(Q>=0?-6:14)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">S ${xe(fVA(S))}</text><text x="${x0+26}" y="${y0+(Q>=0?-5:13)}" font-size="12" fill="var(--mut)">φ ${S>1e-15?(DEG(Math.atan2(Q,P))).toFixed(1)+'°':''}</text></svg>`;
+ const Tw=2/ACR.freqs[0],M=300,v=Array.from({length:M+1},(_,i)=>asig(r.h,'V',i*Tw/M)),i_=Array.from({length:M+1},(_,i)=>asig(r.h,'I',i*Tw/M)),p=v.map((x,i)=>x*i_[i]*(isS?1:1)),vm=Math.max(1e-15,...v.map(Math.abs)),im=Math.max(1e-15,...i_.map(Math.abs)),pm=Math.max(1e-15,...p.map(Math.abs)),Hp=140,X=i=>(i*W/M).toFixed(1),Y=(y,m)=>(Hp/2-y/m*(Hp/2-10)).toFixed(1);
+ h+=`<span class="lab">Instantaneous power p(t) = v(t) × i(t)</span><svg class="achart" viewBox="0 0 ${W} ${Hp}" role="img" aria-label="Instantaneous power"><path d="M0 ${Hp/2}H${W}" stroke="var(--line)"/><path d="M0 ${Hp/2}L${p.map((y,i)=>X(i)+' '+Y(y,pm)).join('L')}L${W} ${Hp/2}Z" fill="#2f7bff" opacity=".18"/><path d="M${p.map((y,i)=>X(i)+' '+Y(y,pm)).join('L')}" fill="none" stroke="#2f7bff" stroke-width="2"/><path d="M${v.map((y,i)=>X(i)+' '+Y(y,vm)).join('L')}" fill="none" stroke="#e0a800" stroke-width="1.4"/><path d="M${i_.map((y,i)=>X(i)+' '+Y(y,im)).join('L')}" fill="none" stroke="#d23c3c" stroke-width="1.4"/><path d="M0 ${Y(P,pm)}H${W}" stroke="#22a06b" stroke-width="1.6" stroke-dasharray="5 4"/></svg><div class="legend"><span><i style="background:#e0a800"></i>v(t)</span><span><i style="background:#d23c3c"></i>i(t)</span><span><i style="background:#2f7bff"></i>p(t)</span><span><i style="background:#22a06b"></i>average = P</span></div><p class="hint">p(t) pulses at twice the supply frequency. Where it dips below zero, energy flows back to the source: that returning energy is what reactive power Q measures.</p>`;
+ if(isS&&one&&Q>1e-9*S&&P>0){const w=2*Math.PI*ACR.freqs[0],V=r.Vr,t=ACSEL.pft,need=Q-P*Math.tan(Math.acos(t)),C=need/(w*V*V);
+  h+=`<span class="lab">Power factor correction</span><label class="lab" for="pft" style="font-weight:600">Target power factor</label><input class="num" id="pft" type="number" min="0.5" max="1" step="0.01" value="${t}" data-pft><p class="eq">Q_C = Q − P·tan(cos⁻¹ ${t}) = ${si(Q)} − ${si(P)} × ${n2(Math.tan(Math.acos(t)),3)} = ${fVAr(need)}</p><p class="eq">C = Q_C / (ωV²) = ${si(need)} / (${si(w)} × ${si(V)}²) = <b>${si(C,'F')}</b></p><p class="hint">Connect this capacitor in parallel with the load. The real power stays the same, but the supply current falls from ${fA(r.Ir)} to about ${fA(P/t/V)}.</p>`}
+ return h}
+function acSweep(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],q0=qOf(s0),f0=+q0.f,L=N.parts.filter(c=>c.type==='aind'),C=N.parts.filter(c=>c.type==='acap'),vms=N.parts.filter(c=>c.type==='avm');
+ const opts=[['iin','Supply current |I|'],['zin','Input impedance |Z|'],...vms.map(v=>['g:'+v.id,`Gain ${nm[v.id]} / ${nm[s0.id]} (Bode, dB)`]),...(L.length||C.length?[['x','Reactance X_L and X_C']]:[])];if(!opts.some(o=>o[0]===ACSEL.sw))ACSEL.sw='iin';
+ const lo=ACSEL.swr?ACSEL.swr[0]:Math.max(.1,f0/100),hi=ACSEL.swr?ACSEL.swr[1]:Math.min(1e7,f0*100),K=240,fs=Array.from({length:K+1},(_,i)=>lo*(hi/lo)**(i/K)),qn=ACSEL.sw,W=380,pl=46,pr=8,Hm=170,Hp=100,X=f=>pl+(Math.log(f/lo)/Math.log(hi/lo))*(W-pl-pr);
+ let h=`<label class="lab">Plot</label><select class="num" data-sws>${opts.map(([k,n])=>`<option value="${k}"${k===qn?' selected':''}>${xe(n)}</option>`).join('')}</select><div class="seg ptabs sm">${[[null,'Auto'],[[1,1e3],'1–1k'],[[10,1e4],'10–10k'],[[100,1e5],'100–100k'],[[1e3,1e6],'1k–1M']].map(([r,n],i)=>`<button type="button" data-swr="${i}" aria-pressed="${JSON.stringify(ACSEL.swr)===JSON.stringify(r)}">${n}</button>`).join('')}</div>`;
+ const ticks=()=>{let t='';for(let e=Math.ceil(Math.log10(lo));e<=Math.floor(Math.log10(hi));e++){const x=X(10**e);t+=`<path d="M${x.toFixed(1)} 4V${Hm-18}" stroke="var(--line)"/><text x="${x.toFixed(1)}" y="${Hm-4}" text-anchor="middle" font-size="10" fill="var(--mut)">${fHz(10**e)}</text>`}return t};
+ const vline=(f,col,lab)=>f>=lo&&f<=hi?`<path d="M${X(f).toFixed(1)} 4V${Hm-18}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 3"/>`+(lab?`<text x="${(X(f)+3).toFixed(1)}" y="14" font-size="10" font-weight="700" fill="${col}">${xe(lab)}</text>`:''):'';
+ if(qn==='x'){const cur=[...L.map((c,i)=>({lab:'X_L '+nm[c.id],col:PCOL[1+i],v:f=>2*Math.PI*f*qOf(c).l/1000})),...C.map((c,i)=>({lab:'X_C '+nm[c.id],col:PCOL[3+i],v:f=>1/(2*Math.PI*f*qOf(c).c*1e-6)}))];
+  const all=cur.flatMap(c=>fs.map(c.v)),ymin=Math.max(1e-3,Math.min(...all)),ymax=Math.max(...all),Y=v=>4+(1-Math.log(v/ymin)/Math.log(ymax/ymin||10))*(Hm-26);
+  let s=ticks()+cur.map(c=>`<path d="M${fs.map(f=>X(f).toFixed(1)+' '+Y(Math.min(ymax,Math.max(ymin,c.v(f)))).toFixed(1)).join('L')}" fill="none" stroke="${c.col}" stroke-width="2"/>`).join('')+vline(f0,'var(--mut)','now');
+  let cross='';if(L.length&&C.length){const fr=1/(2*Math.PI*Math.sqrt(qOf(L[0]).l/1000*qOf(C[0]).c*1e-6));s+=vline(fr,'#d23c3c','X_L = X_C');cross=`<p class="eq">X_L = X_C when f₀ = 1/(2π√(LC)) = 1/(2π√(${si(qOf(L[0]).l/1000,'H')} × ${si(qOf(C[0]).c*1e-6,'F')})) = <b>${fHz(fr)}</b></p>`}
+  s+=`<text x="4" y="12" font-size="10" fill="var(--mut)">${xe(fO(ymax))}</text><text x="4" y="${Hm-22}" font-size="10" fill="var(--mut)">${xe(fO(ymin))}</text>`;
+  return h+`<svg class="achart" viewBox="0 0 ${W} ${Hm}" data-swc data-lo="${lo}" data-hi="${hi}" data-pl="${pl}" data-pr="${pr}">${s}</svg><div class="legend">${cur.map(c=>`<span><i style="background:${c.col}"></i>${xe(c.lab)}</span>`).join('')}</div>${cross}<p class="hint">Log–log axes: X_L climbs and X_C falls in straight lines. Click the chart to set the supply frequency.</p>`}
+ const pts=[];fs.forEach(f=>{const r=acSolveF(N,f,s0.id);if(r.bad)return;const Vs=r.out[s0.id].V,I=r.out[s0.id].I,Z=cd(Vs,I);let m,ph;
+  if(qn==='iin'){m=ca(I);ph=wrap(angOf(I)-angOf(Vs))}else if(qn==='zin'){m=ca(Z);ph=angOf(Z)}else{const G=cd(r.out[qn.slice(2)].V,Vs);m=20*Math.log10(Math.max(1e-12,ca(G)));ph=angOf(G)}pts.push({f,m,ph,zp:angOf(Z)})});
+ if(!pts.length)return h+'<p class="alert">No solution in this range.</p>';
+ const lin=qn==='iin',dB=qn.startsWith('g:'),ms=pts.map(p=>p.m);let ymin=lin?0:dB?Math.min(...ms):Math.min(...ms),ymax=Math.max(...ms);if(dB){ymin=Math.max(ymin,ymax-80);ymax+=3}if(ymax-ymin<1e-12)ymax=ymin+1;
+ const Ym=v=>qn==='zin'?4+(1-Math.log(v/ymin)/Math.log(ymax/ymin||10))*(Hm-26):4+(1-(Math.max(ymin,v)-ymin)/(ymax-ymin))*(Hm-26);
+ let s=ticks()+`<path d="M${pts.map(p=>X(p.f).toFixed(1)+' '+Ym(p.m).toFixed(1)).join('L')}" fill="none" stroke="var(--sel)" stroke-width="2.2"/>`+vline(f0,'var(--mut)','now');
+ const res0=[];for(let i=1;i<pts.length;i++){const a=pts[i-1].zp,b=pts[i].zp;if(Math.sign(a)!==Math.sign(b)&&Math.abs(a-b)<170){const t=a/(a-b);res0.push(pts[i-1].f*(pts[i].f/pts[i-1].f)**t)}}
+ res0.forEach(f=>s+=vline(f,'#d23c3c','f₀'));let info=res0.length?`<div><span>Resonance (Z purely resistive)</span><b>${res0.map(fHz).join(', ')}</b></div>`:'';
+ if(lin||dB){const ip=ms.indexOf(Math.max(...ms)),lvl=lin?ms[ip]/Math.SQRT2:ms[ip]-3.0103,cross=(i0,dir)=>{for(let i=i0;i>0&&i<pts.length;i+=dir){const a=ms[i],b=ms[i-dir];if((a-lvl)*(b-lvl)<=0&&a!==b){const t=(lvl-b)/(a-b),fa=pts[i-dir].f,fb=pts[i].f;return fa*(fb/fa)**t}}return null};
+  const f1=cross(ip-1,-1)??(ip>0?null:null),f2=cross(ip+1,1);const fl=ip>0?cross(ip,-1):null;
+  const a1=ip>0?fl:null,a2=ip<pts.length-1?f2:null;if(a1)s+=vline(a1,'#2f7bff','f₁');if(a2)s+=vline(a2,'#2f7bff','f₂');
+  s+=`<path d="M${pl} ${Ym(lvl).toFixed(1)}H${W-pr}" stroke="#2f7bff" stroke-dasharray="2 3" opacity=".6"/>`;
+  if(a1&&a2){const bw=a2-a1,fp=pts[ip].f;info+=`<div><span>Peak</span><b>${fHz(fp)} (${lin?fA(ms[ip]):n2(ms[ip],1)+' dB'})</b></div><div><span>Half-power points f₁, f₂</span><b>${fHz(a1)}, ${fHz(a2)}</b></div><div><span>Bandwidth BW = f₂ − f₁</span><b>${fHz(bw)}</b></div><div><span>Quality factor Q = f₀ / BW</span><b>${n2(fp/bw,2)}</b></div>`}
+  else if(a1||a2)info+=`<div><span>−3 dB cut-off f_c</span><b>${fHz(a1||a2)}</b></div><div><span>Type</span><b>${a2?'Low-pass: passes frequencies below f_c':'High-pass: passes frequencies above f_c'}</b></div>`}
+ s+=`<text x="4" y="12" font-size="10" fill="var(--mut)">${xe(lin?fA(ymax):qn==='zin'?fO(ymax):n2(ymax,0)+' dB')}</text><text x="4" y="${Hm-22}" font-size="10" fill="var(--mut)">${xe(lin?'0':qn==='zin'?fO(ymin):n2(ymin,0)+' dB')}</text>`;
+ const Yp=v=>4+(1-(v+180)/360)*(Hp-8);let sp=`<path d="M${pl} ${Yp(0)}H${W-pr}" stroke="var(--line)"/><path d="M${pts.map(p=>X(p.f).toFixed(1)+' '+Yp(p.ph).toFixed(1)).join('L')}" fill="none" stroke="#a855f7" stroke-width="2"/>`+[180,90,0,-90,-180].map(v=>`<text x="4" y="${(Yp(v)+3).toFixed(1)}" font-size="10" fill="var(--mut)">${v}°</text>`).join('');
+ return h+`<span class="lab">Magnitude${dB?' (Bode)':''}</span><svg class="achart" viewBox="0 0 ${W} ${Hm}" data-swc data-lo="${lo}" data-hi="${hi}" data-pl="${pl}" data-pr="${pr}" role="img" aria-label="Frequency response">${s}</svg><span class="lab">Phase</span><svg class="achart" viewBox="0 0 ${W} ${Hp}" data-swc data-lo="${lo}" data-hi="${hi}" data-pl="${pl}" data-pr="${pr}" role="img" aria-label="Phase response">${sp}</svg>${info?`<div class="mlive">${info}</div>`:''}<p class="hint">Click a chart to set ${xe(nm[s0.id])} to that frequency.</p>`}
+function acMaths(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],r0=res[s0.id];if(ACR.freqs.length>1)return`<p class="hint">Two or more frequencies: the circuit is solved once per frequency, with the other sources replaced by short circuits, and the results are added in time (superposition). Rms values combine as √(V₁² + V₂² + …).</p>`;
+ const fr=ACR.freqs[0],w=2*Math.PI*fr,h0=r0.h[0],Vs=h0.V,Is=h0.I,tp=acTopo(N),E=t=>`<p class="eq">${t}</p>`;let h=`<p class="hint">ω = 2πf = 2π × ${si(fr)} = ${si(w)} rad/s. Phasors are RMS values; ∠ angles are measured from the reference.</p>`;
+ const Zk=c=>acZ(c,w),zline=c=>{const q=qOf(c),z=Zk(c);return c.type==='ares'?`${nm[c.id]}: Z = R = ${fO(+q.r)}`:c.type==='aind'?`${nm[c.id]}: X_L = ωL = ${si(w)} × ${si(q.l/1000,'H')} = ${fO(z[1])} → Z = ${zR(z,'Ω')}`:`${nm[c.id]}: X_C = 1/(ωC) = 1/(${si(w)} × ${si(q.c*1e-6,'F')}) = ${fO(-z[1])} → Z = ${zR(z,'Ω')}`};
+ if(tp.series){const pz=tp.series.filter(x=>Zk(x.c));h+=`<span class="lab">Series circuit: impedances add</span>`+pz.map(x=>E(zline(x.c))).join('');const Z=pz.reduce((a,x)=>cx(a,Zk(x.c)),[0,0]);
+  h+=E(`Z = ΣR + j(ΣX_L − ΣX_C) = ${zR(Z,'Ω')}`)+E(`|Z| = √(${si(Z[0])}² + ${si(Math.abs(Z[1]))}²) = ${fO(ca(Z))}, θ = tan⁻¹(${si(Z[1])} / ${si(Z[0])}) = ${fAng(angOf(Z))} (${Math.abs(Z[1])<1e-9*ca(Z)?'resistive':Z[1]>0?'inductive':'capacitive'})`)+E(`I = V / Z = ${zP(Vs,'V')} / ${zP(Z,'Ω')} = <b>${zP(Is,'A')}</b>`);
+  h+=`<span class="lab">Voltage across each part: V = I·Z</span>`+pz.map(x=>E(`V_${nm[x.c.id]} = ${zP(Is,'A')} × ${zP(Zk(x.c),'Ω')} = ${zP(ck(res[x.c.id].h[0].V,x.dir),'V')}`)).join('')+`<p class="hint">Add the magnitudes and you get ${fV(pz.reduce((a,x)=>a+res[x.c.id].Vr,0))}, not ${fV(r0.Vr)}: only the phasor sum equals the supply (KVL).</p>`}
+ else if(tp.parallel){const br=tp.parallel.br;h+=`<span class="lab">Parallel circuit: admittances add (Y = 1/Z = G + jB)</span>`+br.map(x=>{const y=cinv(Zk(x.c));return E(`${zline(x.c)} → Y = ${zR(y,'S')}`)}).join('');const Y=br.reduce((a,x)=>cx(a,cinv(Zk(x.c))),[0,0]);
+  h+=E(`Y = ΣG + jΣB = ${zR(Y,'S')} = ${zP(Y,'S')}`)+E(`Z = 1/Y = ${zP(cinv(Y),'Ω')}`)+`<span class="lab">Branch currents: I = V·Y</span>`+br.map(x=>E(`I_${nm[x.c.id]} = ${fA(res[x.c.id].Ir)} ∠${fAng(angOf(ck(res[x.c.id].h[0].I,x.dir)))}`)).join('')+E(`Supply current = phasor sum = <b>${zP(Is,'A')}</b>`)+`<p class="hint">Branch currents can be larger than the supply current: the L and C currents partly cancel (KCL for phasors).</p>`}
+ else{const sol=ACR.sols[0],sz=sol.A.length,lab=[...N.names.map(x=>'V_'+x),...sol.VB.map(c=>'I_'+nm[c.id])];h+=`<span class="lab">Nodal analysis (MNA): [Y]·x = b</span><p class="hint">Not a simple series or parallel circuit, so it is solved with node voltages. The node at ${xe(nm[s0.id])}'s − terminal is the reference (0 V). Each row is KCL at a node, or a source equation.</p>`;
+  if(sz<=6)h+=`<div class="mtx"><table class="atab"><tr><th></th>${lab.map(l=>`<th>${xe(l)}</th>`).join('')}<th>b</th></tr>${sol.A.map((row,i)=>`<tr><th>${i<N.n?'KCL '+N.names[i]:'eq '+nm[sol.VB[i-N.n].id]}</th>${row.map(v=>`<td>${ca(v)<1e-8?'0':xe(zR(v))}</td>`).join('')}<td>${ca(sol.b[i])<1e-12?'0':xe(zR(sol.b[i]))}</td></tr>`).join('')}</table></div>`;else h+=`<p class="hint">${sz} unknowns: too many to print here.</p>`;
+  h+=`<span class="lab">Solution</span>`+lab.map((l,i)=>E(`${l} = ${zP(sol.x[i],i<N.n?'V':'A')}`)).join('')}
+ if(r0.Ir>1e-12){const Z=cd(Vs,Is);h+=`<span class="lab">Seen from the supply</span>`+E(`Z_in = V/I = ${zR(Z,'Ω')} = ${zP(Z,'Ω')}`)}
+ return h}
+
+/* ---------- guided labs: predict, then see ---------- */
+const AW=(a,b,pts)=>[a,b,0,pts];
+const aP=t=>S.comps.filter(c=>c.type===t),aR=c=>c&&res&&res[c.id],aS=()=>aR(aP('asrc')[0]),aTh=r=>r&&r.h&&r.h[0]&&r.Ir>1e-12?wrap(angOf(r.h[0].V)-angOf(r.h[0].I)):null,aq=c=>c?qOf(c):{};
+const near=(v,t,p)=>v!==undefined&&v!==null&&isFinite(v)&&Math.abs(v-t)<=Math.abs(t)*p;
+const LOOP1=(mid)=>({c:[['asrc',200,300,0,{q:{v:10,f:50}}],['aamm',320,180],mid,['avm',640,300,90]],w:[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0],[[500,180]]),AW([2,1],[0,1]),AW([2,0],[3,0]),AW([2,1],[3,1])]});
+const ASER=(r,src)=>({c:[['asrc',200,300,0,{q:src||{v:10,f:50}}],['aamm',320,180],['ares',480,180,0,{q:{r}}],['aind',640,180,0,{q:{l:100}}],['acap',800,180,0,{q:{c:47}}]],w:[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0]),AW([2,1],[3,0]),AW([3,1],[4,0]),AW([4,1],[0,1],[[920,180],[920,420],[200,420]])]});
+const rlc=()=>{const R=aP('ares')[0],L=aP('aind')[0],C=aP('acap')[0];return R&&L&&C?{R:+aq(R).r,L:aq(L).l/1000,C:aq(C).c*1e-6}:null};
+const ACL=[
+ {n:'Meet the sine wave',k:'Frequency, period, peak and RMS.',s:'A 10 V rms, 50 Hz supply drives a 100 Ω resistor. Start it, then open Instruments → Scope to see the voltage and current.',
+  predict:{q:'The supply is 10 V rms. What is its peak voltage?',o:['7.07 V','10 V','14.1 V','20 V'],ok:2,why:'V_peak = √2 × V_rms = 1.414 × 10 = 14.1 V. RMS is the value that heats a resistor as much as the same DC voltage.'},
+  setup:LOOP1(['ares',500,300,90,{q:{r:100}}]),
+  goals:[['Set the frequency so one cycle lasts 10 ms',()=>near(+aq(aP('asrc')[0]).f,100,.01)],['Make the current exactly 50 mA rms by changing only the resistor',()=>near(aR(aP('aamm')[0])&&aR(aP('aamm')[0]).Ir,.05,.02)&&near(+aq(aP('asrc')[0]).v,10,.001)]],
+  live:()=>{const s=aS(),q=aq(aP('asrc')[0]);return[['Frequency / period',`${fHz(+q.f)} / ${fT(1/q.f)}`],['Supply',s?`${fV(s.Vr)} rms · ${fV(s.Vr*Math.SQRT2)} peak`:'—'],['Current',s?fA(s.Ir):'—']]},
+  hint:'T = 1/f, so a 10 ms period needs f = 1/0.01 s = 100 Hz. For 50 mA: R = V/I = 10 V / 0.05 A = 200 Ω.',
+  done:'For a resistor, V and I rise and fall together (in phase), and Ohm\'s law works with RMS values just as with DC. Changing the frequency does not change the current, because R does not depend on frequency.'},
+ {n:'R, L and C on their own',k:'Reactance and the 90° phase shift.',s:'Now the load is a 100 mH inductor. Watch the scope and the phasors: does the current peak before or after the voltage?',
+  predict:{q:'In a pure inductor, the current…',o:['is in phase with the voltage','lags the voltage by 90°','leads the voltage by 90°'],ok:1,why:'v = L·di/dt: the voltage is largest where the current changes fastest, a quarter cycle before the current peaks. Remember "ELI the ICE man": in L, E (voltage) comes before I; in C, I comes before E.'},
+  setup:LOOP1(['aind',500,300,90,{q:{l:100}}]),
+  goals:[['Double the frequency to 100 Hz: X_L doubles and the current halves',()=>aP('aind').length&&near(+aq(aP('asrc')[0]).f,100,.01)],['Replace the inductor with a capacitor: the current now leads by 90°',()=>!aP('aind').length&&aP('acap').length&&aTh(aS())!==null&&aTh(aS())<-85]],
+  live:()=>{const s=aS(),th=aTh(s);return[['Current',s?fA(s.Ir):'—'],['Phase',th===null?'—':Math.abs(th)<.05?'in phase':th>0?`I lags V by ${th.toFixed(1)}°`:`I leads V by ${(-th).toFixed(1)}°`]]},
+  hint:'Change the source frequency in its inspector. Then delete the inductor, add a Capacitor from the panel, and wire it where the inductor was.',
+  done:'X_L = 2πfL grows with frequency, so the coil passes less current at higher f. X_C = 1/(2πfC) shrinks with frequency. In both, the current is 90° out of phase, so on average they take no real power.'},
+ {n:'Series RLC and impedance',k:'Z = R + j(X_L − X_C).',s:'R = 20 Ω, L = 100 mH and C = 47 µF in series, at 50 Hz. Work out X_L and X_C before you start.',
+  predict:{q:'At 50 Hz, this circuit behaves as…',o:['Inductive (current lags)','Capacitive (current leads)','Purely resistive'],ok:1,why:'X_L = 2π·50·0.1 = 31.4 Ω and X_C = 1/(2π·50·47 µF) = 67.7 Ω. X_C is larger, so the net reactance is −36.3 Ω: capacitive, and the current leads.'},
+  setup:ASER(20),
+  goals:[['Bring the current into phase with the voltage by changing only the frequency',()=>{const t=aTh(aS()),v=rlc();return t!==null&&Math.abs(t)<1&&v&&near(v.R,20,.001)&&near(v.L,.1,.001)&&near(v.C,47e-6,.001)}],['At that point, the voltage across L is more than the supply voltage',()=>{const t=aTh(aS()),L=aR(aP('aind')[0]),s=aS();return t!==null&&Math.abs(t)<1&&L&&s&&L.Vr>s.Vr}]],
+  live:()=>{const s=aS(),th=aTh(s),L=aR(aP('aind')[0]),C=aR(aP('acap')[0]);return[['Phase',th===null?'—':`${th>0?'lags':'leads'} ${Math.abs(th).toFixed(1)}°`],['Current',s?fA(s.Ir):'—'],['V_L / V_C',L&&C?`${fV(L.Vr)} / ${fV(C.Vr)}`:'—']]},
+  hint:'In phase means X_L = X_C. That happens at f₀ = 1/(2π√(LC)) = 1/(2π√(0.1 × 47×10⁻⁶)) ≈ 73.4 Hz. Instruments → Maths shows each step.',
+  done:'At resonance X_L = X_C, so they cancel: Z = R and the current is at its maximum, V/R = 0.5 A. The L and C voltages are each Q times the supply, but they are 180° apart, so they cancel each other.'},
+ {n:'Resonance, Q and bandwidth',k:'Read a frequency-response curve.',s:'Same series RLC with R = 10 Ω. Open Instruments → Sweep (supply current). Read the resonant frequency and the bandwidth, and check them against the formulas.',
+  setup:ASER(10),ans:[['Resonant frequency f₀ (Hz)',v=>{const x=rlc();return x&&near(v,1/(2*Math.PI*Math.sqrt(x.L*x.C)),.02)}],['Bandwidth (Hz)',v=>{const x=rlc();return x&&near(v,x.R/(2*Math.PI*x.L),.05)}]],
+  goals:[['Your f₀ is within 2%',a=>a[0]!==undefined&&ACL[3].ans[0][1](a[0])],['Your bandwidth is within 5%',a=>a[1]!==undefined&&ACL[3].ans[1][1](a[1])],['Make the circuit sharper: Q above 10, by changing only R',()=>{const x=rlc();return x&&near(x.L,.1,.001)&&near(x.C,47e-6,.001)&&Math.sqrt(x.L/x.C)/x.R>10}]],
+  live:()=>{const x=rlc();return x?[['Q = (1/R)·√(L/C)',n2(Math.sqrt(x.L/x.C)/x.R,2)],['R',fO(x.R)]]:[]},
+  hint:'f₀ = 1/(2π√(LC)). For a series RLC, BW = R/(2πL), and Q = f₀/BW = (1/R)·√(L/C). With L = 0.1 H and C = 47 µF, √(L/C) = 46.1 Ω, so R must be below 4.6 Ω.',
+  done:'Q measures how sharp the resonance is. Smaller R means less loss, a taller and narrower peak, and better selectivity: this is how a radio picks one station out of many.'},
+ {n:'Parallel resonance',k:'Admittance, and current that circulates.',s:'R = 100 Ω, L = 100 mH and C = 47 µF are each connected across the supply. The ammeter reads the supply current.',
+  predict:{q:'At the resonant frequency, the supply current is…',o:['at its maximum','at its minimum','zero, whatever R is'],ok:1,why:'At resonance the L and C currents are equal and opposite, so they cancel in the supply. Only R takes current: I = V/R. Parallel resonance is a current minimum (an impedance maximum), the opposite of series resonance.'},
+  setup:{c:[['asrc',200,300,0,{q:{v:10,f:50}}],['aamm',320,180],['ares',500,300,90,{q:{r:100}}],['aind',640,300,90,{q:{l:100}}],['acap',780,300,90,{q:{c:47}}]],w:[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0],[[500,180]]),AW([2,0],[3,0]),AW([3,0],[4,0]),AW([2,1],[0,1]),AW([3,1],[2,1]),AW([4,1],[3,1])]},
+  goals:[['Tune the supply to resonance: current in phase with voltage',()=>{const t=aTh(aS());return t!==null&&Math.abs(t)<1}],['Notice: the capacitor current is now bigger than the supply current',()=>{const t=aTh(aS()),C=aR(aP('acap')[0]),s=aS();return t!==null&&Math.abs(t)<1&&C&&s&&C.Ir>s.Ir}]],
+  live:()=>{const s=aS(),C=aR(aP('acap')[0]),th=aTh(s);return[['Supply current',s?fA(s.Ir):'—'],['Capacitor current',C?fA(C.Ir):'—'],['Phase',th===null?'—':fAng(th)]]},
+  hint:'Ideal parallel LC resonates at the same f₀ = 1/(2π√(LC)) ≈ 73.4 Hz. Use the Sweep tab: the supply current dips there.',
+  done:'Current circulates between L and C at resonance, larger than the supply current (current magnification, Q times I). Parallel tuned circuits are used in oscillators and in filters that reject one frequency.'},
+ {n:'Power factor correction',k:'Real, reactive and apparent power.',s:'A motor, modelled as 10 Ω in series with 50 mH, runs from 230 V, 50 Hz. Its power factor is poor, so it draws a large current. Wire the spare capacitor across the motor (top to the ammeter\'s right terminal, bottom to the supply − terminal) and size it.',
+  setup:{c:[['asrc',200,300,0,{q:{v:230,f:50}}],['aamm',320,180],['ares',480,180,0,{q:{r:10}}],['aind',640,180,0,{q:{l:50}}],['acap',880,300,90,{q:{c:10}}]],w:[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0]),AW([2,1],[3,0]),AW([3,1],[0,1],[[740,180],[740,420],[200,420]])]},
+  ans:[['Capacitance for unity power factor (µF)',v=>{const R=aP('ares')[0],L=aP('aind')[0];if(!R||!L)return false;const w=2*Math.PI*50,X=w*aq(L).l/1000,r=+aq(R).r;return near(v,X/(w*(r*r+X*X))*1e6,.05)}]],
+  goals:[['Your capacitor value for unity pf is within 5%',a=>a[0]!==undefined&&ACL[5].ans[0][1](a[0])],['Power factor is 0.95 or better, and still lagging',()=>{const s=aS();if(!s)return false;const S=Math.hypot(s.P,s.Q);return S>0&&s.P/S>=.95&&s.Q>=0}],['Supply current is below 7.5 A',()=>{const s=aS();return s&&s.Ir<7.5}]],
+  live:()=>{const s=aS();return s?[['Power factor',pfT(s.P,s.Q)],['Supply current',fA(s.Ir)],['P / Q',`${fW(s.P)} / ${fVAr(s.Q)}`]]:[]},
+  hint:'Motor: Z = 10 + j15.7 Ω. For unity pf the capacitor must cancel all of Q: C = Q/(ωV²) = X_L / (ω·|Z|²). Instruments → Power (with the source selected) has a calculator for any target pf.',
+  done:'The capacitor supplies the motor\'s reactive power locally. P is unchanged, but S and the supply current fall, so cables, transformers and the utility\'s generators carry less current and lose less energy as heat.'}];
+const EXC=[...ACL.map(m=>({n:m.n,c:m.setup.c,w:m.setup.w})),{n:'RC low-pass filter (Bode plot)',c:[['asrc',200,300,0,{q:{v:1,f:1000}}],['ares',340,180,0,{q:{r:1000}}],['acap',500,300,90,{q:{c:.159}}],['avm',640,300,90]],w:[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0],[[500,180]]),AW([2,1],[0,1]),AW([2,0],[3,0]),AW([2,1],[3,1])]}];
+let ALI=-1,ALH=false,ALLAST='',ALDONE=[],ALP={},ALA={},ALK={};try{ALDONE=JSON.parse(localStorage.getItem('circuitlab-acdone')||'[]')}catch(e){}
+function renderLab(){const el=$('mis');if(!el||el.hidden)return;let h;
+ if(ALI<0)h=`<div class="mhd"><span class="grow">Labs · AC circuits</span><button class="x" type="button" data-mx aria-label="Close labs">×</button></div><h2>AC circuits</h2><p>Guided experiments. Make your prediction first, then run the circuit and see if you were right.</p>`+ACL.map((m,i)=>`<button type="button" class="mrow" data-ls="${i}"><span class="mn${ALDONE[i]?' ok':''}">${ALDONE[i]?'✓':i+1}</span><span><b>${m.n}</b><small>${m.k}</small></span></button>`).join('');
+ else{const m=ACL[ALI],run=running&&ACR&&ACR.ok,ans=ALA[ALI]||[],pr=ALP[ALI];const gl=(m.predict?[['Make a prediction',()=>pr!==undefined]]:[]).concat(m.goals);
+  const lk=ALK[ALI]=ALK[ALI]||{},ok=gl.map(([,f],i)=>{if(lk[i])return true;let v=false;try{v=!!(i===0&&m.predict?pr!==undefined:run&&f(ans))}catch(e){}if(v)lk[i]=1;return v});const all=ok.every(Boolean);
+  if(all&&!ALDONE[ALI]){ALDONE[ALI]=true;try{localStorage.setItem('circuitlab-acdone',JSON.stringify(ALDONE))}catch(e){}}
+  let rows=[];try{rows=run?m.live():[]}catch(e){}
+  h=`<div class="mhd"><button class="lk" type="button" data-ll>‹ All labs</button><span class="grow"></span><span>${ALI+1} of ${ACL.length}</span><button class="x" type="button" data-mx aria-label="Close labs">×</button></div><h2>${m.n}</h2><p>${m.s}</p>`;
+  if(m.predict){const P=m.predict;h+=`<div class="pred"><b>Predict first</b><p>${P.q}</p><div class="chips">${P.o.map((o,i)=>`<button type="button" class="chip${pr===i?' on':''}" data-lp="${i}"${pr!==undefined?' disabled':''}>${o}</button>`).join('')}</div>${pr===undefined?'':run?`<p class="${pr===P.ok?'mok':'alert'}">${pr===P.ok?'You were right.':'Not quite: the circuit shows otherwise.'} ${P.why}</p>`:'<p class="mnote">Locked in. Press Start Simulation to check.</p>'}</div>`}
+  h+=`<ul class="goals">${gl.map(([t],i)=>`<li class="${ok[i]?'ok':''}">${t}</li>`).join('')}</ul>`;
+  (m.ans||[]).forEach(([l],k)=>h+=`<label class="lab" for="alans${k}">${l}</label><input class="num" id="alans${k}" data-la="${k}" type="number" step="any" value="${ans[k]??''}">`);
+  h+=(run?(rows.length?`<div class="mlive">${rows.map(([a,b])=>`<div><span>${a}</span><b>${xe(b)}</b></div>`).join('')}</div>`:''):`<p class="mnote">Press <b>Start Simulation</b> to switch on the supply.</p>`)+(all?`<div class="mwin"><b>Lab complete!</b><p>${m.done}</p></div>`:'')+(ALH&&!all?`<p class="mhint">${m.hint}</p>`:'')+
+   `<div class="macts">${all||ALDONE[ALI]?(ALI+1<ACL.length?`<button type="button" class="pri" data-ls="${ALI+1}">Next lab →</button>`:`<button type="button" class="pri" data-ll>All labs</button>`):`<button type="button" data-lh>${ALH?'Hide hint':'Show a hint'}</button>`}<button type="button" data-ib>Instruments</button><button type="button" data-ls="${ALI}">Start again</button></div>`}
+ if(h!==ALLAST){el.innerHTML=h;ALLAST=h}}
+
+/* ---------- wiring ---------- */
+function openAcP(show){const el=$('acp');el.hidden=show===undefined?!el.hidden:!show;$('acb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){$('mis').hidden=true;$('misb').setAttribute('aria-pressed','false');ACLAST='';ACT0=performance.now()-ACAL/(Math.PI/2)*1000;renderAcP()}fitView()}
+$('acb').addEventListener('click',()=>{$('menu').hidden=true;openAcP()});
+$('mis').addEventListener('click',e=>{if(!ACM)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('ll' in d){ALI=-1;return renderLab()}if('lh' in d){ALH=!ALH;return renderLab()}if('ib' in d)return openAcP(true);
+ if(d.lp!==undefined){if(ALP[ALI]===undefined)ALP[ALI]=+d.lp;ALLAST='';return renderLab()}
+ if(d.ls!==undefined){const i=+d.ls;if(running)$('run').click();ALI=i;ALH=false;delete ALP[i];ALA[i]=[];ALK[i]={};sel=null;loadSetup(ACL[i].setup);ALLAST='';renderLab()}});
+$('mis').addEventListener('change',e=>{if(!ACM||e.target.dataset.la===undefined)return;const a=ALA[ALI]=ALA[ALI]||[];a[+e.target.dataset.la]=e.target.value===''?undefined:+e.target.value;ALLAST='';renderLab()});
+$('acp').addEventListener('click',e=>{const sv2=e.target.closest('[data-swc]');if(sv2&&!e.target.closest('button')){const r=sv2.getBoundingClientRect(),vb=sv2.viewBox.baseVal,x=(e.clientX-r.left)/r.width*vb.width,pl=+sv2.dataset.pl,pr=+sv2.dataset.pr,lo=+sv2.dataset.lo,hi=+sv2.dataset.hi,fr=clamp(lo*(hi/lo)**((x-pl)/(vb.width-pl-pr)),lo,hi),s=ACR&&ACR.N.srcs[0];if(s){push();s.q.f=+fr.toPrecision(3);changed()}return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('ax' in d)return openAcP(false);if(d.at){ACTB=d.at;if(ACTB==='ph')ACT0=performance.now()-ACAL/(Math.PI/2)*1000;return renderAcP()}
+ if(d.cyc){ACSEL.cyc=+d.cyc;return renderAcP()}if(d.pm){ACSEL.pm=d.pm;return renderAcP()}
+ if('rot' in d){ACROT=!ACROT;if(ACROT)ACT0=performance.now()-ACAL/(Math.PI/2)*1000;ACLAST='';return renderAcP()}
+ if(d.swr!==undefined){ACSEL.swr=[null,[1,1e3],[10,1e4],[100,1e5],[1e3,1e6]][+d.swr];return renderAcP()}});
+$('acp').addEventListener('change',e=>{const t=e.target;if('sws' in t.dataset){ACSEL.sw=t.value;return renderAcP()}if('h2t' in t.dataset){ACSEL.h2t=t.checked;return renderAcP()}if('pft' in t.dataset){ACSEL.pft=clamp(+t.value||.95,.5,1);return renderAcP()}});
+$('prop').addEventListener('pointerdown',e=>{if(e.target.matches('input.rng'))push()});
+$('prop').addEventListener('input',e=>{const t=e.target;if(!t.matches('input.rng'))return;const c=sel&&byId(sel.id);if(!c)return;const lo=+t.dataset.lo,hi=+t.dataset.hi,v=+(lo*(hi/lo)**(t.value/1000)).toPrecision(3);c.q[t.dataset.ak]=v;const o=$('prop').querySelector(`output[data-ko="${t.dataset.ak}"]`);if(o)o.textContent=fq(v);if(running)solve();render();status();readings()});
+$('prop').addEventListener('change',e=>{if(e.target.matches('input.rng')){save();props()}});
 
 /* ---------- toolbar, tiles, view switch, start ---------- */
 $('tiles').innerHTML=CATS.map(([ck,cn])=>`<section class="cat"><h3>${cn}</h3><div class="tiles">`+Object.keys(T).filter(k=>T[k].cat===ck).map(k=>{const x=BOX[k];const vb=k==='breadboard'?'-10 -10 680 400':`${x[0]-4} ${x[1]-4} ${x[2]+8} ${x[3]+8}`;
@@ -1423,7 +1717,7 @@ $('vbb').addEventListener('click',()=>setView('bb'));$('vsch').addEventListener(
 $('zi').addEventListener('click',()=>zoom(1/1.25));$('zo').addEventListener('click',()=>zoom(1.25));$('zf').addEventListener('click',fitView);
 $('fab').addEventListener('click',()=>{$('menu').hidden=true;$('side').classList.toggle('open')});
 $('trayx').addEventListener('click',()=>$('side').classList.remove('open'));
-function buildMenu(){$('menu').innerHTML=[['misb',ADV?'Exercises':'Missions: power grid']].concat(ADV?[['advb','Power system study'],['mbasic','Switch to Basic mode']]:[['madv','Advanced mode (EE)']]).concat([['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']]).concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">'+(ADV?'Networks':'Examples')+'</div>'+(ADV?EXA:EX).map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
+function buildMenu(){$('menu').innerHTML=[['misb',ADV?'Exercises':ACM?'AC labs':'Missions: power grid']].concat(ADV?[['advb','Power system study']]:ACM?[['acb','Instruments']]:[]).concat([['mbasic','Basic mode'],['mac','AC circuits mode'],['madv','Advanced mode (EE)']].filter(([id])=>id!==({basic:'mbasic',ac:'mac',adv:'madv'})[curMode()])).concat([['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']]).concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">'+(ADV?'Networks':ACM?'Circuits':'Examples')+'</div>'+(ADV?EXA:ACM?EXC:EX).map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
 $('more').addEventListener('click',()=>{const m=$('menu');if(m.hidden)buildMenu();m.hidden=!m.hidden;$('more').setAttribute('aria-expanded',!m.hidden);$('side').classList.remove('open')});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('menu').hidden=true;$('more').setAttribute('aria-expanded','false');if(b.dataset.m)$(b.dataset.m).click();else loadEx(+b.dataset.x)});
 
@@ -1457,7 +1751,7 @@ const MIS=[
   setup:{c:GRIDP,w:[]},goals:[['The town gets 10.5–11.5 kV',okTown],['Your home gets 220–240 V',okHome],['Less than 2% of the power is lost on the way',g=>g.sent>1&&g.lost/g.sent<.02]],
   done:'You built a real power grid: power station → step-up transformer → transmission line → grid substation → pole transformer → your home. This is how electricity reaches your house every day.'}];
 let MI=-1,MHINT=false,MLAST='',MDONE=[];try{MDONE=JSON.parse(localStorage.getItem('circuitlab-missions')||'[]')}catch(e){}
-function renderMis(){if(ADV)return renderAx();const el=$('mis');if(!el||el.hidden)return;let h;
+function renderMis(){if(ADV)return renderAx();if(ACM)return renderLab();const el=$('mis');if(!el||el.hidden)return;let h;
  if(MI<0)h=`<div class="mhd"><span class="grow">Missions · Power grid</span><button class="x" type="button" data-mx aria-label="Close missions">×</button></div><h2>From the power station to your home</h2><p>Bring electricity to your home, step by step. Each mission sets up its own board.</p>`+MIS.map((m,i)=>`<button type="button" class="mrow" data-ms="${i}"><span class="mn${MDONE[i]?' ok':''}">${MDONE[i]?'✓':i+1}</span><span><b>${m.n}</b><small>${m.k}</small></span></button>`).join('');
  else{const m=MIS[MI],g=gridStats(),ok=m.goals.map(([,f])=>!!(g.run&&f(g))),all=ok.every(Boolean);if(all&&!MDONE[MI]){MDONE[MI]=true;try{localStorage.setItem('circuitlab-missions',JSON.stringify(MDONE))}catch(e){}}
   const rows=[g.home&&['Your home',gV(g.home.v)+' · '+g.home.st],g.town&&['Town',gV(g.town.v)+' · '+g.town.st],g.sent>1&&['Lost on the way',fmtP(g.lost)+' ('+pct(g.lost/g.sent)+')']].filter(Boolean);
@@ -1466,7 +1760,7 @@ function renderMis(){if(ADV)return renderAx();const el=$('mis');if(!el||el.hidde
    (g.run&&msg?`<p class="alert">${esc(msg)}</p>`:'')+(all?`<div class="mwin"><b>Mission complete!</b><p>${m.done}</p></div>`:'')+(MHINT&&!all?`<p class="mhint">${m.hint}</p>`:'')+
    `<div class="macts">${all||MDONE[MI]?(MI+1<MIS.length?`<button type="button" class="pri" data-ms="${MI+1}">Next mission →</button>`:`<button type="button" class="pri" data-ml>All missions</button>`):`<button type="button" data-mh>${MHINT?'Hide hint':'Show a hint'}</button>`}<button type="button" data-ms="${MI}">Start again</button></div>`}
  if(h!==MLAST){el.innerHTML=h;MLAST=h}}
-function openMis(show){const el=$('mis');el.hidden=show===undefined?!el.hidden:!show;$('misb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){if(isMob())openCode(false);$('advp').hidden=true;$('advb').setAttribute('aria-pressed','false');MLAST='';AXLAST='';renderMis()}fitView()}
+function openMis(show){const el=$('mis');el.hidden=show===undefined?!el.hidden:!show;$('misb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){if(isMob())openCode(false);$('advp').hidden=true;$('advb').setAttribute('aria-pressed','false');$('acp').hidden=true;$('acb').setAttribute('aria-pressed','false');MLAST='';AXLAST='';ALLAST='';renderMis()}fitView()}
 $('misb').addEventListener('click',()=>{$('menu').hidden=true;openMis()});
 $('mis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if('mx' in b.dataset)return openMis(false);if('ml' in b.dataset){MI=-1;return renderMis()}if('mh' in b.dataset){MHINT=!MHINT;return renderMis()}
@@ -1701,7 +1995,7 @@ $('run').addEventListener('click',()=>{running=!running;burnt.clear();pressed=nu
 const ro=new ResizeObserver(()=>setVB());ro.observe(sv);
 
 let MODE0=null;try{MODE0=localStorage.getItem('circuitlab-mode')}catch(e){}
-setMode(MODE0==='adv',true);
+setMode(MODE0==='adv'||MODE0==='ac'?MODE0:'basic',true);
 }
 </script>
 </body></html>

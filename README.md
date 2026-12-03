@@ -33,9 +33,24 @@ A circuit simulator for moosa.tv students that runs in the browser. Build circui
 
 Voltages are AC RMS values, solved as a steady state. Transformers are ideal, with a 1% winding loss, and each wire of a power line has 0.1 Ω per km. Parts burn out if they get far more voltage than they are made for, and a transformer burns if it is wired backwards.
 
+## AC circuits mode
+
+Pick **AC circuits** at the top right. It has its own board, parts and labs, at college / first-year university level.
+
+- **Parts:** AC Source (V rms, frequency, phase), Resistor, Inductor (with coil resistance), Capacitor, Switch, AC Ammeter and AC Voltmeter. Values can be set with preset chips or a log slider.
+- **Engine:** modified nodal analysis with complex phasors (RMS). Sources at different frequencies are solved one at a time and added (superposition). Short circuits across a source are detected and explained.
+- **Instruments panel:**
+  - *Scope:* up to seven traces (source V and I, meters, and the selected part's V and I), 1–10 cycles, with the phase shift and time delay measured.
+  - *Phasors:* a rotating phasor diagram drawn beside its sine waves. A series circuit shows KVL head-to-tail; a parallel circuit shows KCL.
+  - *Power:* P, Q, S and power factor, a power triangle, the instantaneous power p(t), and a power factor correction calculator.
+  - *Sweep:* supply current, input impedance, Bode gain (for any voltmeter) or X_L/X_C against frequency on log axes. It marks resonance, the half-power points, bandwidth, Q and the −3 dB cut-off. Click the chart to set the source frequency.
+  - *Maths:* step-by-step working (impedances or admittances, I = V/Z, voltage across each part), or the MNA matrix for other circuits.
+- **Labs (6), predict then observe:** meet the sine wave; R, L and C on their own; series RLC and impedance; resonance, Q and bandwidth (with an answer box); parallel resonance; power factor correction. There is also an RC low-pass filter example for Bode plots.
+- **Checked against hand calculations:** for example, series RLC (20 Ω, 100 mH, 47 µF, 10 V, 50 Hz) gives 241 mA ∠61.2° leading and resonance at 73.4 Hz; the 10 Ω + 50 mH motor at 230 V needs 144 µF for unity power factor.
+
 ## Advanced mode (EE / power systems)
 
-Switch **Basic | Advanced (EE)** at the top right. Advanced mode has its own board and works with single-line diagrams of three-phase networks, at university or diploma level.
+Switch **Basic | AC circuits | Advanced (EE)** at the top right. Advanced mode has its own board and works with single-line diagrams of three-phase networks, at university or diploma level.
 
 - **Parts:** External Grid, Generator (coal, gas, hydro, nuclear, diesel), Solar Farm, Wind Farm, Busbar, Transformer (Z%, X/R, vector group YNd1 / Dyn11 / YNyn0 / Yd1, HV tap), Line / Cable (132, 33 and 11 kV overhead, 11 kV cable, 400 V), Circuit Breaker with an IEC overcurrent and earth-fault relay, Load (P, pf, daily profile), Induction Motor, Capacitor Bank, Unbalanced 400 V load.
 - **Load flow:** per-unit on a 100 MVA base, Newton–Raphson, with generator reactive limits. Busbars show kV, pu and angle (including transformer phase shift). Lines and transformers show MW, MVAr and % loading.
