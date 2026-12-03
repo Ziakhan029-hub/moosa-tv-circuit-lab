@@ -2173,7 +2173,7 @@ $('run').addEventListener('click',()=>{running=!running;burnt.clear();pressed=nu
  if(running){t0=Date.now();$('timer').textContent='00:00';tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=pad(Math.floor(s/60))+':'+pad(s%60)},500)}changed()});
 const ro=new ResizeObserver(()=>setVB());ro.observe(sv);
 
-let MODE0=null;try{MODE0=localStorage.getItem('circuitlab-mode')}catch(e){}
+let MODE0=null;try{MODE0=localStorage.getItem('circuitlab-mode')}catch(e){}try{const u=new URLSearchParams(location.search).get('mode');if(['basic','ac','adv'].includes(u))MODE0=u}catch(e){}
 setMode(MODE0==='adv'||MODE0==='ac'?MODE0:'basic',true);
 }
 </script>
