@@ -37,16 +37,18 @@ Voltages are AC RMS values, solved as a steady state. Transformers are ideal, wi
 
 Pick **AC circuits** at the top right. It has its own board, parts and labs, at college / first-year university level.
 
-- **Parts:** AC Source (V rms, frequency, phase), Resistor, Inductor (with coil resistance), Capacitor, Switch, AC Ammeter and AC Voltmeter. Values can be set with preset chips or a log slider.
-- **Engine:** modified nodal analysis with complex phasors (RMS). Sources at different frequencies are solved one at a time and added (superposition). Short circuits across a source are detected and explained.
+- **Parts:** AC Source (sine, square or DC; voltage, frequency, phase), Resistor, Inductor (with coil resistance), Capacitor, Switch, AC Ammeter and AC Voltmeter. Values can be set with preset chips or a log slider.
+- **Engine:** modified nodal analysis with complex phasors (RMS). Sources at different frequencies are solved one at a time and added (superposition); a square wave is expanded into its Fourier series (odd harmonics up to the 63rd). DC steady state treats capacitors as open and inductors as short circuits. Short circuits across a source are detected and explained.
 - **Instruments panel:**
   - *Scope:* up to seven traces (source V and I, meters, and the selected part's V and I), 1–10 cycles, with the phase shift and time delay measured.
   - *Phasors:* a rotating phasor diagram drawn beside its sine waves. A series circuit shows KVL head-to-tail; a parallel circuit shows KCL.
   - *Power:* P, Q, S and power factor, a power triangle, the instantaneous power p(t), and a power factor correction calculator.
   - *Sweep:* supply current, input impedance, Bode gain (for any voltmeter) or X_L/X_C against frequency on log axes. It marks resonance, the half-power points, bandwidth, Q and the −3 dB cut-off. Click the chart to set the source frequency.
+  - *Transient:* time-domain simulation of a switch opening or closing, or of power-on, using MNA with trapezoidal companion models (or backward Euler, to compare). It plots voltages and currents on two scales and reads values where you click. It finds the natural frequencies from the circuit's state matrix and reports τ = RC or L/R, or α, ω₀, ζ, the ringing frequency and the overshoot. Opening a switch in series with an inductor shows the voltage spike.
+  - *Thévenin:* pick any R, L or C as the load to get V_th, Z_th, the Norton current, a check against the simulation, conjugate matching for maximum power (with the capacitor or inductor value needed), a power-vs-resistance curve, and a superposition table when there are several sources.
   - *Maths:* step-by-step working (impedances or admittances, I = V/Z, voltage across each part), or the MNA matrix for other circuits.
-- **Labs (6), predict then observe:** meet the sine wave; R, L and C on their own; series RLC and impedance; resonance, Q and bandwidth (with an answer box); parallel resonance; power factor correction. There is also an RC low-pass filter example for Bode plots.
-- **Checked against hand calculations:** for example, series RLC (20 Ω, 100 mH, 47 µF, 10 V, 50 Hz) gives 241 mA ∠61.2° leading and resonance at 73.4 Hz; the 10 Ω + 50 mH motor at 230 V needs 144 µF for unity power factor.
+- **Labs (11), predict then observe:** meet the sine wave; R, L and C on their own; series RLC and impedance; resonance, Q and bandwidth (with an answer box); parallel resonance; power factor correction; charging a capacitor; switching an inductor (and its spark); RLC step response and damping; Thévenin and maximum power; superposition. There is also an RC low-pass filter example for Bode plots.
+- **Checked against hand calculations:** for example, series RLC (20 Ω, 100 mH, 47 µF, 10 V, 50 Hz) gives 241 mA ∠61.2° leading and resonance at 73.4 Hz; the 10 Ω + 50 mH motor at 230 V needs 144 µF for unity power factor. Transients match the exact solutions: RC gives 63.2% at τ, and the 10 Ω / 100 mH / 47 µF step response matches v_C(t) = V[1 − e^(−αt)(cos ω_d t + (α/ω_d) sin ω_d t)] to within 0.2%.
 
 ## Advanced mode (EE / power systems)
 

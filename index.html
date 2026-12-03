@@ -116,9 +116,9 @@ body.adv .seg[aria-label=View],body.adv #codeb,body.adv #codep,body:not(.adv) #a
 .lk2{border:0;background:none;color:var(--sel);font:inherit;font-weight:700;cursor:pointer;padding:0}
 .mis input[type=range]{width:100%}
 .wv{display:flex;gap:8px;align-items:center;margin:4px 0}.wv .wave{flex:1;min-width:0;height:auto}.wv .phs{width:100px;flex:none}
-.stats.st1{grid-template-columns:1fr}.stats.st1 .stat{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.stats.st1 .stat b{text-align:right}
+.stats.st1{grid-template-columns:1fr}.stats.st1 .stat{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.stats.st1 .stat b{text-align:right}.stats.st1 .stat{flex-wrap:wrap;row-gap:2px}.stats.st1 .stat b{font-size:13px;min-width:0;overflow-wrap:anywhere;margin-left:auto}
 body.acm .seg[aria-label=View],body.acm #codeb,body.acm #codep,body:not(.acm) #acb{display:none!important}
-.acp{width:420px}.ptabs.sm button{min-height:30px;font-size:12.5px}
+@media (min-width:701px){.mis.acp{width:440px}}.acp .ptabs{flex-wrap:wrap;row-gap:2px}.acp .ptabs button{flex:1 0 auto}.ptabs.sm button{min-height:30px;font-size:12.5px}
 .scope{width:100%;height:auto;display:block;border-radius:8px;margin:4px 0 6px}
 .sleg div span{display:flex;align-items:center;gap:6px}.sleg i,.legend i{flex:none}.sleg i{display:inline-block;width:10px;height:10px;border-radius:2px}
 .phsv{width:100%;height:auto;display:block;margin:8px 0 4px}
@@ -1259,7 +1259,7 @@ const AP={xgrid:[['kv','Voltage',[33,132,220],v=>v+' kV'],['sc','Fault level',[5
  xcap:[['mvar','Rating (MVAr at 1 pu)','n',0,100,.25],['on','Switched',[1,0],v=>v?'In':'Out']],
  xul:[['a','Phase a (kW)','n',0,500,5],['b','Phase b (kW)','n',0,500,5],['c','Phase c (kW)','n',0,500,5],['pf','Power factor','n',.5,1,.01],['conn','Connection',['Y4','D'],v=>v==='Y4'?'Star, 4-wire':'Delta, 3-wire']],
  xcb:[['closed','Breaker',[1,0],v=>v?'Closed':'Open'],['curve','Relay curve (IEC)',Object.keys(CURVE),k=>CURVE[k][2]],['is','Overcurrent pickup Is (A)','n',10,10000,10],['tms','Time multiplier TMS','n',.025,1.5,.025],['inst','Instantaneous I>> (A, 0 = off)','n',0,50000,100],['ie','Earth-fault pickup (A, 0 = off)','n',0,5000,10],['tmse','Earth-fault TMS','n',.025,1.5,.025],['ka','Breaking capacity',[12.5,16,25,31.5,40],v=>v+' kA']]};
-function advProps(c){const q=c.q||(c.q=T[c.type].q?JSON.parse(JSON.stringify(T[c.type].q)):{});if(c.type==='xtr')q.rt=q.hv+'/'+q.lv;return(AP[c.type]||[]).map(([k,lab,o,a,b,st,ch])=>{if(o==='r'){const v=+q[k],pos=Math.round(Math.log(v/a)/Math.log(b/a)*1000);return`<label class="lab">${lab}: <output data-ko="${k}">${fq(v)}</output></label><div class="chips">${ch.map(x=>`<button type="button" class="chip${+x===v?' on':''}" data-ak="${k}" data-av="${x}">${fq(x)}</button>`).join('')}</div><input type="range" class="rng" min="0" max="1000" value="${pos}" data-ak="${k}" data-lo="${a}" data-hi="${b}" aria-label="${lab}">`}
+function advProps(c){const q=c.q||(c.q=T[c.type].q?JSON.parse(JSON.stringify(T[c.type].q)):{});if(c.type==='xtr')q.rt=q.hv+'/'+q.lv;return(AP[c.type]||[]).filter(x=>!(x.hide&&x.hide(c))).map(([k,lab,o,a,b,st,ch])=>{if(o==='r'){const v=+q[k],pos=Math.round(Math.log(v/a)/Math.log(b/a)*1000);return`<label class="lab">${lab}: <output data-ko="${k}">${fq(v)}</output></label><div class="chips">${ch.map(x=>`<button type="button" class="chip${+x===v?' on':''}" data-ak="${k}" data-av="${x}">${fq(x)}</button>`).join('')}</div><input type="range" class="rng" min="0" max="1000" value="${pos}" data-ak="${k}" data-lo="${a}" data-hi="${b}" aria-label="${lab}">`}
   if(o==='n')return`<label class="lab">${lab}</label><input class="num" type="number" data-ak="${k}" min="${a}" max="${b}" step="${st}" value="${q[k]}">`;
   return`<span class="lab">${lab}</span><div class="chips">${o.map(v=>`<button type="button" class="chip${String(v)===String(q[k])?' on':''}" data-ak="${k}" data-av="${v}">${xe(a(v))}</button>`).join('')}</div>`}).join('')}
 function advSet(c,k,v){const q=c.q;const spec=(AP[c.type]||[]).find(x=>x[0]===k);if(!spec)return;if(spec[2]==='n'||spec[2]==='r')v=clamp(+v||0,spec[3],spec[4]);else if(typeof spec[2][0]==='number')v=+v;
@@ -1428,13 +1428,13 @@ const isA=t=>!!T[t]&&T[t].cat.slice(0,2)==='ac';
 const si=(v,u='')=>{const a=Math.abs(v);if(!isFinite(v))return'∞'+(u?' '+u:'');let k=1,p='';if(a<1e-15){k=1}else for(const[m,q]of[[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']]){k=m;p=q;if(a>=m*.9995)break}const s=String(+(v/k).toPrecision(3));return p+u?s+' '+p+u:s};
 const fV=v=>si(v,'V'),fA=v=>si(v,'A'),fW=v=>si(v,'W'),fVAr=v=>si(v,'VAr'),fVA=v=>si(v,'VA'),fO=v=>si(v,'Ω'),fHz=v=>si(v,'Hz'),fT=v=>si(v,'s');
 const fq=x=>x>=1000?+(x/1000).toPrecision(3)+'k':String(+(+x).toPrecision(3));
-const fAng=a=>(a<0?'−':'')+Math.abs(a).toFixed(1)+'°',angOf=z=>DEG(cg(z)),wrap=a=>((a+540)%360)-180;
+const fAng=a=>{const r=+(+a).toFixed(1);return(r<0?'−':'')+Math.abs(r).toFixed(1)+'°'},angOf=z=>DEG(cg(z)),wrap=a=>((a+540)%360)-180;
 const zR=(z,u)=>`${si(z[0])} ${z[1]<0?'−':'+'} j${si(Math.abs(z[1]))}${u?' '+u:''}`,zP=(z,u)=>`${si(ca(z),u)} ∠${fAng(angOf(z))}`;
 const lagT=(V,I)=>{const t=wrap(angOf(V)-angOf(I));return Math.abs(t)<.05?'in phase with':t>0?`lags by ${t.toFixed(1)}°,`:`leads by ${(-t).toFixed(1)}°,`};
 const pfT=(P,Q)=>{const S=Math.hypot(P,Q);if(S<1e-12)return'—';const p=Math.abs(P)/S;return p.toFixed(3)+(Math.abs(Q)<1e-9*S?'':Q>0?' lagging':' leading')};
 
 Object.assign(T,{
- asrc:{cat:'acsrc',n:'AC Source',d:'Vs',q:{v:10,f:50,ph:0},h:'An ideal sine-wave supply, like a function generator or the mains. Voltage is in volts RMS; the peak is √2 times larger. The top terminal is +.'},
+ asrc:{cat:'acsrc',n:'AC Source',d:'Vs',q:{wf:'sin',v:10,f:50,ph:0},h:'An ideal supply, like a function generator or the mains. Sine: the voltage is in volts RMS and the peak is √2 times larger. Square: switches between +V and −V. DC: a steady V, for switching experiments. The top terminal is +.'},
  ares:{cat:'acpas',n:'Resistor',d:'R',q:{r:100},h:'Opposes current equally at every frequency. Voltage and current stay in phase: Z = R.'},
  aind:{cat:'acpas',n:'Inductor',d:'L',q:{l:100,rl:0},h:'Opposes changes in current. Reactance X_L = 2πfL rises with frequency, and the current lags the voltage by 90° (less if the coil has resistance).'},
  acap:{cat:'acpas',n:'Capacitor',d:'C',q:{c:10},h:'Stores charge. Reactance X_C = 1/(2πfC) falls as frequency rises, and the current leads the voltage by 90°.'},
@@ -1443,18 +1443,18 @@ Object.assign(T,{
  avm:{cat:'acmet',n:'AC Voltmeter',d:'V',h:'Reads the RMS voltage between its terminals. Connect it in parallel; the first terminal is the + probe.'}});
 CATS.push(['acsrc','AC sources'],['acpas','Components'],['acmet','Meters']);
 ['ares','aind','acap','asw','aamm','avm'].forEach(k=>{TERM[k]=[[-60,0],[60,0]];BOX[k]=[-64,-24,128,48]});TERM.asrc=[[0,-60],[0,60]];BOX.asrc=[-34,-64,68,128];
-Object.assign(AP,{asrc:[['v','Voltage (V rms)','r',.1,400,1,[1,5,10,12,230]],['f','Frequency (Hz)','r',1,100000,1,[50,60,100,1000,10000]],['ph','Phase (°)','n',-180,180,15]],
+Object.assign(AP,{asrc:[['wf','Waveform',['sin','sq','dc'],v=>({sin:'Sine',sq:'Square',dc:'DC'})[v]],['v','Voltage (V)','r',.1,400,1,[1,5,10,12,230]],Object.assign(['f','Frequency (Hz)','r',1,100000,1,[50,60,100,1000,10000]],{hide:c=>qOf(c).wf==='dc'}),Object.assign(['ph','Phase (°)','n',-180,180,15],{hide:c=>qOf(c).wf==='dc'})],
  ares:[['r','Resistance (Ω)','r',1,1e6,1,[10,47,100,470,1000,10000]]],aind:[['l','Inductance (mH)','r',.1,10000,1,[1,10,50,100,1000]],['rl','Coil resistance (Ω)','n',0,1000,1]],
  acap:[['c','Capacitance (µF)','r',.001,10000,1,[.1,1,10,47,100,1000]]],asw:[['on','Switch',[1,0],v=>v?'Closed':'Open']]});
-const aval=c=>{const q=qOf(c)||{};return({asrc:fV(q.v)+' '+fHz(q.f),ares:fO(q.r),aind:si(q.l/1000,'H'),acap:si(q.c*1e-6,'F'),asw:+q.on?'closed':'open'})[c.type]||''};
+const aval=c=>{const q=qOf(c)||{};return({asrc:srcLab(q),ares:fO(q.r),aind:si(q.l/1000,'H'),acap:si(q.c*1e-6,'F'),asw:+q.on?'closed':'open'})[c.type]||''};
 
 function abody(c,R){const r=R&&R[c.id],q=qOf(c)||{},rr=c.r||0,vert=rr%180!==0,cr=`transform="rotate(${-rr})"`,nm=c.id[0]==='_'?'':(partNames()[c.id]||''),
  k='stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"',bg='fill="var(--panel)"',
  lbl=(x,y,t,a='middle',w=700)=>`<g ${cr}><text x="${x}" y="${y}" font-size="12" font-weight="${w}" fill="var(--mut)" text-anchor="${a}">${xe(t)}</text></g>`,tg=(x,y,a)=>`<g ${cr}>${xtag(r,x,y,a)}</g>`,
  two=(t)=>vert?lbl(22,4,t,'start')+tg(22,26,'start'):lbl(0,-18,t)+tg(0,30);
  switch(c.type){
-  case'asrc':{const s=vert?lbl(0,-40,nm)+lbl(0,-26,`${fV(q.v)} · ${fHz(q.f)}`,'middle',600)+tg(0,46):lbl(36,-4,nm,'start')+lbl(36,11,`${fV(q.v)} · ${fHz(q.f)}`,'start',600)+tg(36,34,'start');
-   return`<path d="M0 -60V-28M0 28V60" ${k}/><circle r="28" ${bg} stroke="var(--ink)" stroke-width="2.5"/><path d="M-16 0c5 -15 11 -15 16 0s11 15 16 0" ${k}/><g ${cr}><text x="${vert?-12:10}" y="${vert?-30:-38}" font-size="14" font-weight="800" fill="var(--ink)">+</text></g>`+s}
+  case'asrc':{const s=vert?lbl(0,-40,nm)+lbl(0,-26,srcLab(q),'middle',600)+tg(0,46):lbl(36,-4,nm,'start')+lbl(36,11,srcLab(q),'start',600)+tg(36,34,'start');
+   return`<path d="M0 -60V-28M0 28V60" ${k}/><circle r="28" ${bg} stroke="var(--ink)" stroke-width="2.5"/>${(q.wf||'sin')==='dc'?`<path d="M-14 -5H14M-14 6H-8M-3 6H3M8 6H14" ${k}/>`:q.wf==='sq'?`<path d="M-16 8V-8H0V8H16V-8" ${k}/>`:`<path d="M-16 0c5 -15 11 -15 16 0s11 15 16 0" ${k}/>`}<g ${cr}><text x="${vert?-12:10}" y="${vert?-30:-38}" font-size="14" font-weight="800" fill="var(--ink)">+</text></g>`+s}
   case'ares':return`<path d="M-60 0H-30l5 -10 10 20 10 -20 10 20 10 -20 10 20 5 -10H60" ${k}/>`+two(`${nm} ${fO(q.r)}`);
   case'aind':return`<path d="M-60 0H-32a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0H60" ${k}/>`+two(`${nm} ${si(q.l/1000,'H')}`);
   case'acap':return`<path d="M-60 0H-6M6 0H60" ${k}/><path d="M-6 -16V16M6 -16V16" ${k} stroke-width="3.5"/>`+two(`${nm} ${si(q.c*1e-6,'F')}`);
@@ -1466,30 +1466,31 @@ function abody(c,R){const r=R&&R[c.id],q=qOf(c)||{},rr=c.r||0,vert=rr%180!==0,cr
 function acNet(){const{f}=nets(),parts=S.comps.filter(c=>isA(c.type)),srcs=parts.filter(c=>c.type==='asrc'),ref=srcs.length?f(srcs[0].id+':1'):null,idx={},names=[];let n=0;
  parts.forEach(c=>terms(c).forEach((t,i)=>{const r=f(c.id+':'+i);if(r!==ref&&!(r in idx)){idx[r]=n++;names.push('n'+n)}}));return{f,parts,srcs,ref,idx,n,names,nm:partNames()}}
 const nI=(N,c,i)=>{const r=N.f(c.id+':'+i);return r===N.ref?-1:N.idx[r]};
-function acZ(c,w){const q=qOf(c);if(c.type==='ares')return[Math.max(1e-6,+q.r),0];if(c.type==='aind')return[+q.rl||0,Math.max(1e-12,w*q.l/1000)];if(c.type==='acap')return[0,-1/(w*Math.max(1e-15,q.c*1e-6))];return null}
-function acSolveF(N,fr,drive){const w=2*Math.PI*fr,VB=N.parts.filter(c=>c.type==='asrc'||c.type==='aamm'||(c.type==='asw'&&+qOf(c).on)),m=VB.length,sz=N.n+m;
+function acZ(c,w){const q=qOf(c);if(c.type==='acap'&&!w)return null;if(c.type==='ares')return[Math.max(1e-6,+q.r),0];if(c.type==='aind')return[+q.rl||0,Math.max(1e-12,w*q.l/1000)];if(c.type==='acap')return[0,-1/(w*Math.max(1e-15,q.c*1e-6))];return null}
+function acSolveF(N,fr,opt={}){const w=2*Math.PI*fr,dc=fr===0,VB=N.parts.filter(c=>c.type==='asrc'||c.type==='aamm'||(c.type==='asw'&&(opt.swo&&c.id in opt.swo?opt.swo[c.id]:+qOf(c).on))||(dc&&c.type==='aind'&&!(+qOf(c).rl>0))),m=VB.length,sz=N.n+m;
  const A=Array.from({length:sz},()=>Array.from({length:sz},()=>[0,0])),b=Array.from({length:sz},()=>[0,0]),ad=(i,j,v)=>{if(i>=0&&j>=0)A[i][j]=cx(A[i][j],v)};
- N.parts.forEach(c=>{const z=acZ(c,w);if(!z)return;const y=cinv(z),a=nI(N,c,0),e=nI(N,c,1);ad(a,a,y);ad(e,e,y);ad(a,e,ck(y,-1));ad(e,a,ck(y,-1))});
+ N.parts.forEach(c=>{if(VB.includes(c))return;const z=acZ(c,w);if(!z)return;const y=cinv(z),a=nI(N,c,0),e=nI(N,c,1);ad(a,a,y);ad(e,e,y);ad(a,e,ck(y,-1));ad(e,a,ck(y,-1))});
  VB.forEach((c,k)=>{const p=nI(N,c,0),q=nI(N,c,1),r=N.n+k;if(p>=0){ad(p,r,[1,0]);ad(r,p,[1,0])}if(q>=0){ad(q,r,[-1,0]);ad(r,q,[-1,0])}
-  if(c.type==='asrc'){const s=qOf(c);if(drive?c.id===drive:Math.abs(+s.f-fr)<1e-9)b[r]=cpol(+s.v,RAD(+s.ph||0))}});
+  if(c.type==='asrc'){let P=[0,0];if(opt.ovr&&opt.ovr.id===c.id)P=opt.ovr.P;else if(!opt.zero&&(!opt.only||opt.only===c.id))srcComps(c).forEach(k=>{if(Math.abs(k.f-fr)<=1e-9*Math.max(1,fr))P=cx(P,k.P)});b[r]=P}});
+ if(opt.inj){const{a,b:e}=opt.inj;if(a>=0)b[a]=cx(b[a],[1,0]);if(e>=0)b[e]=cs(b[e],[1,0])}
  for(let i=0;i<N.n;i++)A[i][i]=cx(A[i][i],[1e-9,0]);
- const A0=A.map(r=>r.map(v=>v.slice())),x=sz?csolve(A,b):[];let bad=x.some(v=>!isFinite(v[0])||!isFinite(v[1])||ca(v)>1e7);
+ const A0=A.map(r=>r.map(v=>v.slice())),x=sz?csolve(A,b):[];let bad=x.some(v=>!isFinite(v[0])||!isFinite(v[1])||ca(v)>1e9);
  if(!bad){const bn=Math.max(1,...b.map(ca));for(let i=0;i<sz&&!bad;i++){let r=cs([0,0],b[i]);for(let j=0;j<sz;j++)r=cx(r,cm(A0[i][j],x[j]));if(ca(r)>1e-6*bn)bad=true}}
  const nv=(c,i)=>{const k=nI(N,c,i);return k<0?[0,0]:x[k]},out={};
  N.parts.forEach(c=>{const V=cs(nv(c,0),nv(c,1)),k=VB.indexOf(c);let I=[0,0];if(k>=0)I=x[N.n+k];else{const z=acZ(c,w);if(z)I=cd(V,z)}if(c.type==='asrc')I=ck(I,-1);out[c.id]={V,I}});
  return{out,bad,x,A:A0,b,VB,w}}
 function acSolve(){msg=null;const N=acNet(),R={},F={};ACR={N,ok:false,freqs:[]};res=R;FLOW=F;NODE=N.f;if(!N.srcs.length)return;
- const fs=[...new Set(N.srcs.map(c=>+qOf(c).f))].sort((a,b)=>a-b),sols=fs.map(fr=>Object.assign({f:fr},acSolveF(N,fr)));ACR.freqs=fs;ACR.sols=sols;
+ const fs=[...new Set(N.srcs.flatMap(c=>srcComps(c).map(k=>k.f)))].sort((a,b)=>a-b),sols=fs.map(fr=>Object.assign({f:fr},acSolveF(N,fr)));ACR.freqs=fs;ACR.sols=sols;
  if(sols.some(s=>s.bad)){msg='Short circuit: a source is connected straight across a wire, a closed switch or an ammeter. Ideal sources would push infinite current. Put a load between its terminals.';return}
- ACR.ok=true;const one=fs.length===1;
- N.parts.forEach(c=>{const q=qOf(c)||{},h=sols.map(s=>({f:s.f,V:s.out[c.id].V,I:s.out[c.id].I})),rms=k=>Math.sqrt(h.reduce((a,x)=>a+ca(x[k])**2,0)),V=rms('V'),I=rms('I');
+ ACR.ok=true;const one=fs.length===1,dc=one&&fs[0]===0,vs=N.srcs.reduce((t,c)=>t+Math.abs(+qOf(c).v),0)||1,clV=z=>ca(z)<1e-8*vs?[0,0]:z,clI=z=>ca(z)<2e-8*vs?[0,0]:z;
+ N.parts.forEach(c=>{const q=qOf(c)||{},h=sols.map(s=>({f:s.f,V:clV(s.out[c.id].V),I:clI(s.out[c.id].I)})),rms=k=>Math.sqrt(h.reduce((a,x)=>a+ca(x[k])**2,0)),V=rms('V'),I=rms('I');
   const P=h.reduce((a,x)=>a+cm(x.V,cj(x.I))[0],0),Q=h.reduce((a,x)=>a+cm(x.V,cj(x.I))[1],0),h0=h[0],o={h,v:V,i:I,Vr:V,Ir:I,P,Q};R[c.id]=o;
   if(I>1e-9)terms(c).forEach((t,i)=>F[N.f(c.id+':'+i)]=1);
-  const comp=k=>h.length>1?[['Components',h.map(x=>`${fHz(x.f)}: ${k==='V'?fV(ca(x.V)):fA(ca(x.I))}`).join(', ')]]:[];
-  const VI=[['Voltage',`${fV(V)} rms · ${fV(V*Math.SQRT2)} peak${one?' ∠'+fAng(angOf(h0.V)):''}`],['Current',`${fA(I)} rms · ${fA(I*Math.SQRT2)} peak${one?' ∠'+fAng(angOf(h0.I)):''}`]];
-  if(one)o.wave={kind:'ac',V:h0.V,I:h0.I};const w=2*Math.PI*h0.f,fr=h0.f;
+  const comp=k=>h.length>1&&h.length<=4?[['Components',h.map(x=>`${fHz(x.f)}: ${k==='V'?fV(ca(x.V)):fA(ca(x.I))}`).join(', ')]]:[];
+  const VI=dc?[['Voltage',fV(V)+' DC'],['Current',fA(I)+' DC']]:[['Voltage',`${fV(V)} rms · ${fV(V*Math.SQRT2)} peak${one?' ∠'+fAng(angOf(h0.V)):''}`],['Current',`${fA(I)} rms · ${fA(I*Math.SQRT2)} peak${one?' ∠'+fAng(angOf(h0.I)):''}`]];
+  if(one&&!dc)o.wave={kind:'ac',V:h0.V,I:h0.I};const w=2*Math.PI*h0.f,fr=h0.f;
   switch(c.type){
-   case'asrc':{const Z=I>1e-12?cd(h0.V,h0.I):[Infinity,0];o.tag=`${fA(I)}${one&&I>1e-12?' · pf '+pfT(P,Q):''}`;
+   case'asrc':{if((q.wf||'sin')!=='sin'){o.tag=fA(I);o.x=[...VI,['Waveform',srcLab(q)],['Power delivered',fW(P)]];o.math=q.wf==='dc'?'A DC source keeps a constant voltage. Once everything settles, capacitors act as open circuits and inductors as short circuits. Use Instruments → Transient to see how it gets there.':`A square wave switches between +${si(+q.v)} V and −${si(+q.v)} V. Its Fourier series is (4V/π)·(sin ωt + sin 3ωt/3 + sin 5ωt/5 + …): each odd harmonic is solved as a phasor and the results are added.`;break}const Z=I>1e-12?cd(h0.V,h0.I):[Infinity,0];o.tag=`${fA(I)}${one&&I>1e-12?' · pf '+pfT(P,Q):''}`;
     o.x=[...VI,['Frequency',`${fHz(+q.f)} · period ${fT(1/q.f)} · ω = ${si(2*Math.PI*q.f,'rad/s')}`],['Power delivered',`P ${fW(P)} · Q ${fVAr(Q)} · S ${fVA(V*I)}`],['Power factor',pfT(P,Q)]];
     if(one&&I>1e-12)o.x.push(['Phase',`Current ${lagT(h0.V,h0.I)} the voltage`.replace(/,$/,'')],['Impedance seen',`${zR(Z,'Ω')} = ${zP(Z,'Ω')}`]);
     o.math=`v(t) = ${si(q.v*Math.SQRT2)}·sin(2π·${si(+q.f)}·t${+q.ph?` ${q.ph<0?'−':'+'} ${Math.abs(q.ph)}°`:''}) V. Peak = √2 × RMS = 1.414 × ${si(+q.v)} = ${fV(q.v*Math.SQRT2)}. T = 1/f = ${fT(1/q.f)}.`+(h.length>1?' Several frequencies: each source is solved on its own and the results added (superposition).':'');break}
@@ -1505,7 +1506,7 @@ function acStatus(){let t,cls='';if(armed)t=`Tap the workbench where the ${T[arm
  else if(!running)t=S.comps.length?'The circuit is switched off. Press Start Simulation to switch on the AC supply.':'Add an AC Source and some parts from the panel.';
  else if(!ACR||!ACR.N.srcs.length){t='Add an AC Source: nothing drives this circuit.';cls='warn'}
  else if(!ACR.ok){t=msg;cls='err'}
- else{const s=ACR.N.srcs[0],r=res[s.id],h=r.h[0];t=`AC steady state at ${ACR.freqs.map(fHz).join(' + ')} · Supply ${fV(r.Vr)}, ${fA(r.Ir)}`+(ACR.freqs.length===1&&r.Ir>1e-12?` · current ${lagT(h.V,h.I).replace(/,$/,'')} the voltage`:'')+` · P ${fW(r.P)} · Q ${fVAr(r.Q)} · pf ${pfT(r.P,r.Q)}`;cls='ok'}
+ else{const s=ACR.N.srcs[0],r=res[s.id],h=r.h[0];t=`${ACR.freqs.length===1&&!ACR.freqs[0]?'DC':'AC'} steady state${ACR.freqs.length===1&&!ACR.freqs[0]?'':' at '+freqLab(ACR.freqs)} · Supply ${fV(r.Vr)}, ${fA(r.Ir)}`+(ACR.freqs.length===1&&ACR.freqs[0]&&r.Ir>1e-12?` · current ${lagT(h.V,h.I).replace(/,$/,'')} the voltage`:'')+` · P ${fW(r.P)} · Q ${fVAr(r.Q)} · pf ${pfT(r.P,r.Q)}`;cls='ok'}
  const el=$('status');el.className='status '+cls;el.querySelector('span').textContent=t;renderMis();renderAcP()}
 
 /* ---------- topology helpers: pure series loop or pure parallel bank ---------- */
@@ -1520,27 +1521,27 @@ function acTopo(N){const s=N.srcs[0];if(!s||N.srcs.length>1)return{};const r=(c,
 /* ---------- instruments panel ---------- */
 const SCOL=['#f2c230','#4cc9f0','#ff6b9a','#7bd88f','#c792ea','#ff9f43','#ffffff'],PCOL=['#e0a800','#d23c3c','#2f7bff','#22a06b','#a855f7','#f08c2b','#0ea5b7'];
 const selPart=()=>{const c=sel&&sel.k==='c'&&byId(sel.id);return c&&isA(c.type)?c:null};
-function asig(h,k,t){let v=0;for(const x of h)v+=Math.SQRT2*ca(x[k])*Math.sin(2*Math.PI*x.f*t+cg(x[k]));return v}
-function renderAcP(){const el=$('acp');if(!el||el.hidden)return;const tabs=[['scope','Scope'],['ph','Phasors'],['pw','Power'],['sw','Sweep'],['mx','Maths']];
+function asig(h,k,t){let v=0;for(const x of h)v+=x.f===0?x[k][0]:Math.SQRT2*ca(x[k])*Math.sin(2*Math.PI*x.f*t+cg(x[k]));return v}
+function renderAcP(){const el=$('acp');if(!el||el.hidden)return;const tabs=[['scope','Scope'],['ph','Phasors'],['pw','Power'],['sw','Sweep'],['tr','Transient'],['th','Thévenin'],['mx','Maths']];
  let h=`<div class="mhd"><span class="grow">Instruments</span><button class="x" type="button" data-ax aria-label="Close instruments">×</button></div><div class="seg ptabs">${tabs.map(([k,n])=>`<button type="button" data-at="${k}" aria-pressed="${ACTB===k}">${n}</button>`).join('')}</div>`;
  ACPH=null;
  if(!running||!ACR)h+=`<p class="mnote">Press <b>Start Simulation</b> to switch on the supply.</p>`;
  else if(!ACR.N.srcs.length)h+=`<p class="mnote">Add an AC Source to the circuit.</p>`;
  else if(!ACR.ok)h+=`<p class="alert">${xe(msg||'No solution.')}</p>`;
- else try{h+=({scope:acScope,ph:acPhasors,pw:acPower,sw:acSweep,mx:acMaths})[ACTB]()}catch(e){h+=`<p class="alert">${xe(e.message)}</p>`}
- if(h!==ACLAST){el.innerHTML=h;ACLAST=h}if(ACTB==='ph'&&ACPH){const s=$('phsvg');if(s)s.innerHTML=phFrame();if(!ACRAF&&ACROT)ACRAF=requestAnimationFrame(acAnim)}}
+ else try{h+=({scope:acScope,ph:acPhasors,pw:acPower,sw:acSweep,tr:acTrTab,th:acTheo,mx:acMaths})[ACTB]()}catch(e){h+=`<p class="alert">${xe(e.message)}</p>`}
+ if(h!==ACLAST){el.innerHTML=h;ACLAST=h}if(ACTB==='ph'&&ACPH){const s=$('phsvg');if(s)s.innerHTML=phFrame();if(!ACRAF&&ACROT)ACRAF=requestAnimationFrame(acAnim)}if(ALI>=0)renderLab()}
 function acScope(){const N=ACR.N,nm=N.nm,ch=[],add=(lab,h,k,u,dash)=>{if(ch.length<7)ch.push({lab,h,k,u,dash,col:SCOL[ch.length]})};
  N.srcs.forEach(s=>add(nm[s.id]+' voltage',res[s.id].h,'V','V'));add(nm[N.srcs[0].id]+' current',res[N.srcs[0].id].h,'I','A');
  N.parts.filter(c=>c.type==='avm').forEach(c=>add(nm[c.id],res[c.id].h,'V','V'));N.parts.filter(c=>c.type==='aamm').forEach(c=>add(nm[c.id],res[c.id].h,'I','A'));
  const sp=selPart();if(sp&&['ares','aind','acap'].includes(sp.type)){add(nm[sp.id]+' voltage',res[sp.id].h,'V','V',1);add(nm[sp.id]+' current',res[sp.id].h,'I','A',1)}
- const fmin=ACR.freqs[0],Tw=ACSEL.cyc/fmin,W=380,H=230,M=400;let s=`<rect width="${W}" height="${H}" rx="8" fill="#0b1410"/>`;
+ const fmin=ACR.freqs.find(f=>f>0)||0,Tw=fmin?ACSEL.cyc/fmin:1,W=380,H=230,M=400;let s=`<rect width="${W}" height="${H}" rx="8" fill="#0b1410"/>`;
  for(let i=1;i<10;i++)s+=`<path d="M${i*W/10} 0V${H}" stroke="rgba(120,220,150,${i===5?.35:.14})"/>`;for(let j=1;j<8;j++)s+=`<path d="M0 ${j*H/8}H${W}" stroke="rgba(120,220,150,${j===4?.35:.14})"/>`;
  const leg=[];ch.forEach(c=>{const ys=Array.from({length:M+1},(_,i)=>asig(c.h,c.k,i*Tw/M)),pk=Math.max(1e-15,...ys.map(Math.abs)),sc=(H/2)*.75/pk;
   s+=`<path d="M${ys.map((y,i)=>(i*W/M).toFixed(1)+' '+(H/2-y*sc).toFixed(1)).join('L')}" fill="none" stroke="${c.col}" stroke-width="2"${c.dash?' stroke-dasharray="5 4"':''}/>`;
   const rms=Math.sqrt(c.h.reduce((a,x)=>a+ca(x[c.k])**2,0));leg.push(`<div><span><i style="background:${c.col}"></i>${xe(c.lab)}</span><b>${si(rms,c.u)} rms · ${si(pk,c.u)} pk · ${si(pk/3,c.u)}/div</b></div>`)});
- let meas='';if(ACR.freqs.length===1&&ch.length>1){const a=ch[0].h[0][ch[0].k],b=ch[1].h[0][ch[1].k];if(ca(b)>1e-12){const d=wrap(angOf(a)-angOf(b));meas=`<p class="hint">${xe(ch[1].lab)} ${Math.abs(d)<.05?'is in phase with':d>0?'lags':'leads'} ${xe(ch[0].lab)}${Math.abs(d)<.05?'':` by ${Math.abs(d).toFixed(1)}° (Δt = ${fT(Math.abs(d)/360/fmin)})`}.</p>`}}
- return`<div class="seg ptabs sm">${[1,2,5,10].map(n=>`<button type="button" data-cyc="${n}" aria-pressed="${ACSEL.cyc===n}">${n} cycle${n>1?'s':''}</button>`).join('')}</div><svg class="scope" viewBox="0 0 ${W} ${H}" role="img" aria-label="Oscilloscope">${s}</svg><p class="hint">Time/div ${fT(Tw/10)} · each trace is scaled to fit (its volts or amps per division are listed).${selPart()?'':' Select a part to add its voltage and current (dashed).'}</p><div class="mlive sleg">${leg.join('')}</div>${meas}`}
-function acPhasors(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],k=ACSEL.pm==='V'?'V':'I';if(ACR.freqs.length>1)return`<p class="mnote">Phasors need a single frequency. This circuit has ${ACR.freqs.map(fHz).join(' and ')}: use the Scope.</p>`;
+ let meas='';if(ACR.freqs.length===1&&fmin&&ch.length>1){const a=ch[0].h[0][ch[0].k],b=ch[1].h[0][ch[1].k];if(ca(b)>1e-12){const d=wrap(angOf(a)-angOf(b));meas=`<p class="hint">${xe(ch[1].lab)} ${Math.abs(d)<.05?'is in phase with':d>0?'lags':'leads'} ${xe(ch[0].lab)}${Math.abs(d)<.05?'':` by ${Math.abs(d).toFixed(1)}° (Δt = ${fT(Math.abs(d)/360/fmin)})`}.</p>`}}
+ return`<div class="seg ptabs sm">${[1,2,5,10].map(n=>`<button type="button" data-cyc="${n}" aria-pressed="${ACSEL.cyc===n}">${n} cycle${n>1?'s':''}</button>`).join('')}</div><svg class="scope" viewBox="0 0 ${W} ${H}" role="img" aria-label="Oscilloscope">${s}</svg><p class="hint">${fmin?'':'DC only: flat lines. Use the Transient tab to see switching. '}${ACR.freqs.length>4?'The square wave is drawn from its Fourier series; the small ripples at the edges are the Gibbs effect. ':''}Time/div ${fT(Tw/10)} · each trace is scaled to fit (its volts or amps per division are listed).${selPart()?'':' Select a part to add its voltage and current (dashed).'}</p><div class="mlive sleg">${leg.join('')}</div>${meas}`}
+function acPhasors(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],k=ACSEL.pm==='V'?'V':'I';if(ACR.freqs.length>1)return`<p class="mnote">Phasors need a single sine frequency. This circuit has ${xe(freqLab(ACR.freqs))}: use the Scope.</p>`;if(!ACR.freqs[0])return`<p class="mnote">DC circuit: nothing rotates, so there are no phasors. Use the Transient tab.</p>`;
  const items=[{lab:nm[s0.id]+(k==='V'?' (supply V)':' (supply I)'),X:res[s0.id].h[0][k],col:PCOL[0]}];const pas=N.parts.filter(c=>['ares','aind','acap'].includes(c.type));
  pas.forEach((c,i)=>items.push({lab:nm[c.id],X:res[c.id].h[0][k],col:PCOL[1+i%6]}));
  const tp=acTopo(N);let chain=null,note='';
@@ -1567,12 +1568,12 @@ function acPower(){const N=ACR.N,nm=N.nm,sp=selPart(),c=sp&&!['avm','aamm','asw'
  const W=380,sc=Math.min(240/Math.max(Math.abs(P),1e-15),130/Math.max(Math.abs(Q),1e-15)),H=Math.max(60,Math.abs(Q)*sc+44),x0=50,y0=Q>=0?H-22:22,x1=x0+Math.abs(P)*sc,y1=y0-Q*sc;
  h+=`<span class="lab">Power triangle</span><svg class="achart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Power triangle"><path d="M${x0} ${y0}H${x1}" stroke="#22a06b" stroke-width="3"/><path d="M${x1} ${y0}V${y1}" stroke="#d23c3c" stroke-width="3"/><path d="M${x0} ${y0}L${x1} ${y1}" stroke="var(--ink)" stroke-width="3"/>
  <text x="${(x0+x1)/2}" y="${y0+(Q>=0?16:-8)}" text-anchor="middle" font-size="12" font-weight="700" fill="#22a06b">P ${xe(fW(P))}</text><text x="${x1+6}" y="${(y0+y1)/2+4}" font-size="12" font-weight="700" fill="#d23c3c">Q ${xe(fVAr(Q))}</text><text x="${(x0+x1)/2-10}" y="${(y0+y1)/2+(Q>=0?-6:14)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">S ${xe(fVA(S))}</text><text x="${x0+26}" y="${y0+(Q>=0?-5:13)}" font-size="12" fill="var(--mut)">φ ${S>1e-15?(DEG(Math.atan2(Q,P))).toFixed(1)+'°':''}</text></svg>`;
- const Tw=2/ACR.freqs[0],M=300,v=Array.from({length:M+1},(_,i)=>asig(r.h,'V',i*Tw/M)),i_=Array.from({length:M+1},(_,i)=>asig(r.h,'I',i*Tw/M)),p=v.map((x,i)=>x*i_[i]*(isS?1:1)),vm=Math.max(1e-15,...v.map(Math.abs)),im=Math.max(1e-15,...i_.map(Math.abs)),pm=Math.max(1e-15,...p.map(Math.abs)),Hp=140,X=i=>(i*W/M).toFixed(1),Y=(y,m)=>(Hp/2-y/m*(Hp/2-10)).toFixed(1);
+ if(!ACR.freqs.find(f=>f>0))return h;const Tw=2/ACR.freqs.find(f=>f>0),M=300,v=Array.from({length:M+1},(_,i)=>asig(r.h,'V',i*Tw/M)),i_=Array.from({length:M+1},(_,i)=>asig(r.h,'I',i*Tw/M)),p=v.map((x,i)=>x*i_[i]*(isS?1:1)),vm=Math.max(1e-15,...v.map(Math.abs)),im=Math.max(1e-15,...i_.map(Math.abs)),pm=Math.max(1e-15,...p.map(Math.abs)),Hp=140,X=i=>(i*W/M).toFixed(1),Y=(y,m)=>(Hp/2-y/m*(Hp/2-10)).toFixed(1);
  h+=`<span class="lab">Instantaneous power p(t) = v(t) × i(t)</span><svg class="achart" viewBox="0 0 ${W} ${Hp}" role="img" aria-label="Instantaneous power"><path d="M0 ${Hp/2}H${W}" stroke="var(--line)"/><path d="M0 ${Hp/2}L${p.map((y,i)=>X(i)+' '+Y(y,pm)).join('L')}L${W} ${Hp/2}Z" fill="#2f7bff" opacity=".18"/><path d="M${p.map((y,i)=>X(i)+' '+Y(y,pm)).join('L')}" fill="none" stroke="#2f7bff" stroke-width="2"/><path d="M${v.map((y,i)=>X(i)+' '+Y(y,vm)).join('L')}" fill="none" stroke="#e0a800" stroke-width="1.4"/><path d="M${i_.map((y,i)=>X(i)+' '+Y(y,im)).join('L')}" fill="none" stroke="#d23c3c" stroke-width="1.4"/><path d="M0 ${Y(P,pm)}H${W}" stroke="#22a06b" stroke-width="1.6" stroke-dasharray="5 4"/></svg><div class="legend"><span><i style="background:#e0a800"></i>v(t)</span><span><i style="background:#d23c3c"></i>i(t)</span><span><i style="background:#2f7bff"></i>p(t)</span><span><i style="background:#22a06b"></i>average = P</span></div><p class="hint">p(t) pulses at twice the supply frequency. Where it dips below zero, energy flows back to the source: that returning energy is what reactive power Q measures.</p>`;
  if(isS&&one&&Q>1e-9*S&&P>0){const w=2*Math.PI*ACR.freqs[0],V=r.Vr,t=ACSEL.pft,need=Q-P*Math.tan(Math.acos(t)),C=need/(w*V*V);
   h+=`<span class="lab">Power factor correction</span><label class="lab" for="pft" style="font-weight:600">Target power factor</label><input class="num" id="pft" type="number" min="0.5" max="1" step="0.01" value="${t}" data-pft><p class="eq">Q_C = Q − P·tan(cos⁻¹ ${t}) = ${si(Q)} − ${si(P)} × ${n2(Math.tan(Math.acos(t)),3)} = ${fVAr(need)}</p><p class="eq">C = Q_C / (ωV²) = ${si(need)} / (${si(w)} × ${si(V)}²) = <b>${si(C,'F')}</b></p><p class="hint">Connect this capacitor in parallel with the load. The real power stays the same, but the supply current falls from ${fA(r.Ir)} to about ${fA(P/t/V)}.</p>`}
  return h}
-function acSweep(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],q0=qOf(s0),f0=+q0.f,L=N.parts.filter(c=>c.type==='aind'),C=N.parts.filter(c=>c.type==='acap'),vms=N.parts.filter(c=>c.type==='avm');
+function acSweep(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],q0=qOf(s0),f0=+q0.f||50,L=N.parts.filter(c=>c.type==='aind'),C=N.parts.filter(c=>c.type==='acap'),vms=N.parts.filter(c=>c.type==='avm');
  const opts=[['iin','Supply current |I|'],['zin','Input impedance |Z|'],...vms.map(v=>['g:'+v.id,`Gain ${nm[v.id]} / ${nm[s0.id]} (Bode, dB)`]),...(L.length||C.length?[['x','Reactance X_L and X_C']]:[])];if(!opts.some(o=>o[0]===ACSEL.sw))ACSEL.sw='iin';
  const lo=ACSEL.swr?ACSEL.swr[0]:Math.max(.1,f0/100),hi=ACSEL.swr?ACSEL.swr[1]:Math.min(1e7,f0*100),K=240,fs=Array.from({length:K+1},(_,i)=>lo*(hi/lo)**(i/K)),qn=ACSEL.sw,W=380,pl=46,pr=8,Hm=170,Hp=100,X=f=>pl+(Math.log(f/lo)/Math.log(hi/lo))*(W-pl-pr);
  let h=`<label class="lab">Plot</label><select class="num" data-sws>${opts.map(([k,n])=>`<option value="${k}"${k===qn?' selected':''}>${xe(n)}</option>`).join('')}</select><div class="seg ptabs sm">${[[null,'Auto'],[[1,1e3],'1–1k'],[[10,1e4],'10–10k'],[[100,1e5],'100–100k'],[[1e3,1e6],'1k–1M']].map(([r,n],i)=>`<button type="button" data-swr="${i}" aria-pressed="${JSON.stringify(ACSEL.swr)===JSON.stringify(r)}">${n}</button>`).join('')}</div>`;
@@ -1584,7 +1585,7 @@ function acSweep(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],q0=qOf(s0),f0=+q0.f,L=N.pa
   let cross='';if(L.length&&C.length){const fr=1/(2*Math.PI*Math.sqrt(qOf(L[0]).l/1000*qOf(C[0]).c*1e-6));s+=vline(fr,'#d23c3c','X_L = X_C');cross=`<p class="eq">X_L = X_C when f₀ = 1/(2π√(LC)) = 1/(2π√(${si(qOf(L[0]).l/1000,'H')} × ${si(qOf(C[0]).c*1e-6,'F')})) = <b>${fHz(fr)}</b></p>`}
   s+=`<text x="4" y="12" font-size="10" fill="var(--mut)">${xe(fO(ymax))}</text><text x="4" y="${Hm-22}" font-size="10" fill="var(--mut)">${xe(fO(ymin))}</text>`;
   return h+`<svg class="achart" viewBox="0 0 ${W} ${Hm}" data-swc data-lo="${lo}" data-hi="${hi}" data-pl="${pl}" data-pr="${pr}">${s}</svg><div class="legend">${cur.map(c=>`<span><i style="background:${c.col}"></i>${xe(c.lab)}</span>`).join('')}</div>${cross}<p class="hint">Log–log axes: X_L climbs and X_C falls in straight lines. Click the chart to set the supply frequency.</p>`}
- const pts=[];fs.forEach(f=>{const r=acSolveF(N,f,s0.id);if(r.bad)return;const Vs=r.out[s0.id].V,I=r.out[s0.id].I,Z=cd(Vs,I);let m,ph;
+ const pts=[];fs.forEach(f=>{const r=acSolveF(N,f,{zero:1,ovr:{id:s0.id,P:cpol(+q0.v,RAD(+q0.ph||0))}});if(r.bad)return;const Vs=r.out[s0.id].V,I=r.out[s0.id].I,Z=cd(Vs,I);let m,ph;
   if(qn==='iin'){m=ca(I);ph=wrap(angOf(I)-angOf(Vs))}else if(qn==='zin'){m=ca(Z);ph=angOf(Z)}else{const G=cd(r.out[qn.slice(2)].V,Vs);m=20*Math.log10(Math.max(1e-12,ca(G)));ph=angOf(G)}pts.push({f,m,ph,zp:angOf(Z)})});
  if(!pts.length)return h+'<p class="alert">No solution in this range.</p>';
  const lin=qn==='iin',dB=qn.startsWith('g:'),ms=pts.map(p=>p.m);let ymin=lin?0:dB?Math.min(...ms):Math.min(...ms),ymax=Math.max(...ms);if(dB){ymin=Math.max(ymin,ymax-80);ymax+=3}if(ymax-ymin<1e-12)ymax=ymin+1;
@@ -1601,13 +1602,14 @@ function acSweep(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],q0=qOf(s0),f0=+q0.f,L=N.pa
  s+=`<text x="4" y="12" font-size="10" fill="var(--mut)">${xe(lin?fA(ymax):qn==='zin'?fO(ymax):n2(ymax,0)+' dB')}</text><text x="4" y="${Hm-22}" font-size="10" fill="var(--mut)">${xe(lin?'0':qn==='zin'?fO(ymin):n2(ymin,0)+' dB')}</text>`;
  const Yp=v=>4+(1-(v+180)/360)*(Hp-8);let sp=`<path d="M${pl} ${Yp(0)}H${W-pr}" stroke="var(--line)"/><path d="M${pts.map(p=>X(p.f).toFixed(1)+' '+Yp(p.ph).toFixed(1)).join('L')}" fill="none" stroke="#a855f7" stroke-width="2"/>`+[180,90,0,-90,-180].map(v=>`<text x="4" y="${(Yp(v)+3).toFixed(1)}" font-size="10" fill="var(--mut)">${v}°</text>`).join('');
  return h+`<span class="lab">Magnitude${dB?' (Bode)':''}</span><svg class="achart" viewBox="0 0 ${W} ${Hm}" data-swc data-lo="${lo}" data-hi="${hi}" data-pl="${pl}" data-pr="${pr}" role="img" aria-label="Frequency response">${s}</svg><span class="lab">Phase</span><svg class="achart" viewBox="0 0 ${W} ${Hp}" data-swc data-lo="${lo}" data-hi="${hi}" data-pl="${pl}" data-pr="${pr}" role="img" aria-label="Phase response">${sp}</svg>${info?`<div class="mlive">${info}</div>`:''}<p class="hint">Click a chart to set ${xe(nm[s0.id])} to that frequency.</p>`}
-function acMaths(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],r0=res[s0.id];if(ACR.freqs.length>1)return`<p class="hint">Two or more frequencies: the circuit is solved once per frequency, with the other sources replaced by short circuits, and the results are added in time (superposition). Rms values combine as √(V₁² + V₂² + …).</p>`;
+function acMaths(){const N=ACR.N,nm=N.nm,s0=N.srcs[0],r0=res[s0.id];if(ACR.freqs.length>1)return`<p class="hint">${xe(freqLab(ACR.freqs))}. Several frequencies: the circuit is solved once per frequency, with the other sources replaced by short circuits, and the results are added in time (superposition). Rms values combine as √(V₁² + V₂² + …).</p>`;
  const fr=ACR.freqs[0],w=2*Math.PI*fr,h0=r0.h[0],Vs=h0.V,Is=h0.I,tp=acTopo(N),E=t=>`<p class="eq">${t}</p>`;let h=`<p class="hint">ω = 2πf = 2π × ${si(fr)} = ${si(w)} rad/s. Phasors are RMS values; ∠ angles are measured from the reference.</p>`;
  const Zk=c=>acZ(c,w),zline=c=>{const q=qOf(c),z=Zk(c);return c.type==='ares'?`${nm[c.id]}: Z = R = ${fO(+q.r)}`:c.type==='aind'?`${nm[c.id]}: X_L = ωL = ${si(w)} × ${si(q.l/1000,'H')} = ${fO(z[1])} → Z = ${zR(z,'Ω')}`:`${nm[c.id]}: X_C = 1/(ωC) = 1/(${si(w)} × ${si(q.c*1e-6,'F')}) = ${fO(-z[1])} → Z = ${zR(z,'Ω')}`};
- if(tp.series){const pz=tp.series.filter(x=>Zk(x.c));h+=`<span class="lab">Series circuit: impedances add</span>`+pz.map(x=>E(zline(x.c))).join('');const Z=pz.reduce((a,x)=>cx(a,Zk(x.c)),[0,0]);
+ if(!fr)h=`<p class="hint">DC steady state: capacitors are open circuits and inductors are short circuits (only their coil resistance remains).</p>`;
+ if(fr&&tp.series){const pz=tp.series.filter(x=>Zk(x.c));h+=`<span class="lab">Series circuit: impedances add</span>`+pz.map(x=>E(zline(x.c))).join('');const Z=pz.reduce((a,x)=>cx(a,Zk(x.c)),[0,0]);
   h+=E(`Z = ΣR + j(ΣX_L − ΣX_C) = ${zR(Z,'Ω')}`)+E(`|Z| = √(${si(Z[0])}² + ${si(Math.abs(Z[1]))}²) = ${fO(ca(Z))}, θ = tan⁻¹(${si(Z[1])} / ${si(Z[0])}) = ${fAng(angOf(Z))} (${Math.abs(Z[1])<1e-9*ca(Z)?'resistive':Z[1]>0?'inductive':'capacitive'})`)+E(`I = V / Z = ${zP(Vs,'V')} / ${zP(Z,'Ω')} = <b>${zP(Is,'A')}</b>`);
   h+=`<span class="lab">Voltage across each part: V = I·Z</span>`+pz.map(x=>E(`V_${nm[x.c.id]} = ${zP(Is,'A')} × ${zP(Zk(x.c),'Ω')} = ${zP(ck(res[x.c.id].h[0].V,x.dir),'V')}`)).join('')+`<p class="hint">Add the magnitudes and you get ${fV(pz.reduce((a,x)=>a+res[x.c.id].Vr,0))}, not ${fV(r0.Vr)}: only the phasor sum equals the supply (KVL).</p>`}
- else if(tp.parallel){const br=tp.parallel.br;h+=`<span class="lab">Parallel circuit: admittances add (Y = 1/Z = G + jB)</span>`+br.map(x=>{const y=cinv(Zk(x.c));return E(`${zline(x.c)} → Y = ${zR(y,'S')}`)}).join('');const Y=br.reduce((a,x)=>cx(a,cinv(Zk(x.c))),[0,0]);
+ else if(fr&&tp.parallel){const br=tp.parallel.br;h+=`<span class="lab">Parallel circuit: admittances add (Y = 1/Z = G + jB)</span>`+br.map(x=>{const y=cinv(Zk(x.c));return E(`${zline(x.c)} → Y = ${zR(y,'S')}`)}).join('');const Y=br.reduce((a,x)=>cx(a,cinv(Zk(x.c))),[0,0]);
   h+=E(`Y = ΣG + jΣB = ${zR(Y,'S')} = ${zP(Y,'S')}`)+E(`Z = 1/Y = ${zP(cinv(Y),'Ω')}`)+`<span class="lab">Branch currents: I = V·Y</span>`+br.map(x=>E(`I_${nm[x.c.id]} = ${fA(res[x.c.id].Ir)} ∠${fAng(angOf(ck(res[x.c.id].h[0].I,x.dir)))}`)).join('')+E(`Supply current = phasor sum = <b>${zP(Is,'A')}</b>`)+`<p class="hint">Branch currents can be larger than the supply current: the L and C currents partly cancel (KCL for phasors).</p>`}
  else{const sol=ACR.sols[0],sz=sol.A.length,lab=[...N.names.map(x=>'V_'+x),...sol.VB.map(c=>'I_'+nm[c.id])];h+=`<span class="lab">Nodal analysis (MNA): [Y]·x = b</span><p class="hint">Not a simple series or parallel circuit, so it is solved with node voltages. The node at ${xe(nm[s0.id])}'s − terminal is the reference (0 V). Each row is KCL at a node, or a source equation.</p>`;
   if(sz<=6)h+=`<div class="mtx"><table class="atab"><tr><th></th>${lab.map(l=>`<th>${xe(l)}</th>`).join('')}<th>b</th></tr>${sol.A.map((row,i)=>`<tr><th>${i<N.n?'KCL '+N.names[i]:'eq '+nm[sol.VB[i-N.n].id]}</th>${row.map(v=>`<td>${ca(v)<1e-8?'0':xe(zR(v))}</td>`).join('')}<td>${ca(sol.b[i])<1e-12?'0':xe(zR(sol.b[i]))}</td></tr>`).join('')}</table></div>`;else h+=`<p class="hint">${sz} unknowns: too many to print here.</p>`;
@@ -1664,9 +1666,184 @@ const ACL=[
   live:()=>{const s=aS();return s?[['Power factor',pfT(s.P,s.Q)],['Supply current',fA(s.Ir)],['P / Q',`${fW(s.P)} / ${fVAr(s.Q)}`]]:[]},
   hint:'Motor: Z = 10 + j15.7 Ω. For unity pf the capacitor must cancel all of Q: C = Q/(ωV²) = X_L / (ω·|Z|²). Instruments → Power (with the source selected) has a calculator for any target pf.',
   done:'The capacitor supplies the motor\'s reactive power locally. P is unchanged, but S and the supply current fall, so cables, transformers and the utility\'s generators carry less current and lose less energy as heat.'}];
+
+/* ---------- source waveforms: sine, square (Fourier series) and DC ---------- */
+function srcComps(c){const q=qOf(c),wf=q.wf||'sin',v=+q.v,ph=+q.ph||0,f=+q.f;if(wf==='dc')return[{f:0,P:[v,0]}];
+ if(wf==='sq'){const o=[];for(let n=1;n<=63;n+=2)o.push({f:n*f,P:cpol(4*v/(n*Math.PI)/Math.SQRT2,RAD(n*ph))});return o}return[{f,P:cpol(v,RAD(ph))}]}
+function srcV(c,t){const q=qOf(c),wf=q.wf||'sin',v=+q.v;if(wf==='dc')return v;const a=2*Math.PI*q.f*t+RAD(+q.ph||0);return wf==='sq'?(Math.sin(a)>=0?v:-v):Math.SQRT2*v*Math.sin(a)}
+const srcLab=q=>{const wf=q.wf||'sin';return wf==='dc'?`${fV(+q.v)} DC`:wf==='sq'?`±${fV(+q.v)} square · ${fHz(+q.f)}`:`${fV(+q.v)} · ${fHz(+q.f)}`};
+const freqLab=fs=>fs.length===1&&fs[0]===0?'DC':fs.length>4?`${fHz(fs[0])} square wave (Fourier series, ${fs.length} harmonics)`:fs.map(f=>f?fHz(f):'DC').join(' + ');
+
+/* ---------- small real LU solver ---------- */
+function luF(A){const n=A.length,M=A.map(r=>Float64Array.from(r)),p=Array.from({length:n},(_,i)=>i);let sc=0;M.forEach(r=>r.forEach(v=>sc=Math.max(sc,Math.abs(v))));
+ for(let k=0;k<n;k++){let m=k,mv=Math.abs(M[k][k]);for(let i=k+1;i<n;i++){const v=Math.abs(M[i][k]);if(v>mv){mv=v;m=i}}if(mv<=1e-13*sc)return null;
+  if(m!==k){[M[k],M[m]]=[M[m],M[k]];[p[k],p[m]]=[p[m],p[k]]}for(let i=k+1;i<n;i++){const f=M[i][k]/M[k][k];M[i][k]=f;if(f)for(let j=k+1;j<n;j++)M[i][j]-=f*M[k][j]}}return{M,p,n}}
+function luS(F,b){const{M,p,n}=F,y=new Float64Array(n);for(let i=0;i<n;i++){let s=b[p[i]];for(let j=0;j<i;j++)s-=M[i][j]*y[j];y[i]=s}for(let i=n-1;i>=0;i--){let s=y[i];for(let j=i+1;j<n;j++)s-=M[i][j]*y[j];y[i]=s/M[i][i]}return y}
+
+/* ---------- natural response: state matrix and its eigenvalues ---------- */
+function eigv(A0){const n=A0.length;if(!n)return[];let s=0;A0.forEach(r=>r.forEach(v=>s=Math.max(s,Math.abs(v))));if(!s)return A0.map(()=>[0,0]);const A=A0.map(r=>Array.from(r,v=>v/s));
+ let out;if(n===1)out=[[A[0][0],0]];else if(n===2){const tr=A[0][0]+A[1][1],det=A[0][0]*A[1][1]-A[0][1]*A[1][0],d=tr*tr/4-det;out=d>=0?[[tr/2-Math.sqrt(d),0],[tr/2+Math.sqrt(d),0]]:[[tr/2,Math.sqrt(-d)],[tr/2,-Math.sqrt(-d)]]}
+ else{const c=[1];let Mk=A.map(r=>r.map(()=>0));for(let k=1;k<=n;k++){const Mn=A.map((r,i)=>r.map((_,j)=>{let t=0;for(let l=0;l<n;l++)t+=A[i][l]*Mk[l][j];return t+(i===j?c[k-1]:0)}));let tr=0;for(let i=0;i<n;i++)for(let l=0;l<n;l++)tr+=A[i][l]*Mn[l][i];c.push(-tr/k);Mk=Mn}
+  const P=z=>{let r=[1,0];for(let k=1;k<=n;k++)r=cx(cm(r,z),[c[k],0]);return r},R=1+Math.max(...c.slice(1).map(Math.abs));let z=Array.from({length:n},(_,k)=>cpol(R,2*Math.PI*k/n+.4));
+  for(let it=0;it<800;it++){let mx=0;for(let i=0;i<n;i++){let d=[1,0];for(let j=0;j<n;j++)if(j!==i)d=cm(d,cs(z[i],z[j]));const dz=cd(P(z[i]),d);if(isFinite(dz[0])){z[i]=cs(z[i],dz);mx=Math.max(mx,ca(dz))}}if(mx<1e-13)break}out=z.map(v=>[v[0],Math.abs(v[1])<1e-9*ca(v)?0:v[1]])}
+ return out.map(v=>[v[0]*s,v[1]*s]).sort((a,b)=>b[0]-a[0]||b[1]-a[1])}
+function acModes(N,sw,kid){const st=N.parts.filter(c=>c.type==='acap'||c.type==='aind'),m=st.length;if(!m)return{m,st,lam:[]};
+ const VB=N.parts.filter(c=>c.type==='asrc'||c.type==='aamm'||(c.type==='asw'&&sw[c.id])||c.type==='acap'),n=N.n,sz=n+VB.length,A=Array.from({length:sz},()=>new Float64Array(sz)),ad=(i,j,v)=>{if(i>=0&&j>=0)A[i][j]+=v};
+ N.parts.forEach(c=>{const g=c.type==='ares'?1/Math.max(1e-6,+qOf(c).r):c.type==='asw'&&!sw[c.id]?(c.id===kid?1e-6:1e-12):0;if(!g)return;const a=nI(N,c,0),b=nI(N,c,1);ad(a,a,g);ad(b,b,g);ad(a,b,-g);ad(b,a,-g)});
+ VB.forEach((c,k)=>{const p=nI(N,c,0),q=nI(N,c,1),r=n+k;if(p>=0){A[p][r]+=1;A[r][p]+=1}if(q>=0){A[q][r]-=1;A[r][q]-=1}});for(let i=0;i<n;i++)A[i][i]+=1e-9;
+ const F=luF(A);if(!F)return{m,st,fail:true,lam:[]};const S=st.map(()=>new Float64Array(m));
+ st.forEach((sk,k)=>{const b=new Float64Array(sz);if(sk.type==='acap')b[n+VB.indexOf(sk)]=1;else{const a=nI(N,sk,0),e=nI(N,sk,1);if(a>=0)b[a]-=1;if(e>=0)b[e]+=1}const x=luS(F,b);
+  st.forEach((c,i)=>{const q=qOf(c);if(c.type==='acap')S[i][k]=x[n+VB.indexOf(c)]/(q.c*1e-6);else{const a=nI(N,c,0),e=nI(N,c,1),v=(a>=0?x[a]:0)-(e>=0?x[e]:0);S[i][k]=(v-(i===k?(+q.rl||0):0))/(q.l/1000)}})});
+ return{m,st,S,lam:eigv(S)}}
+
+/* ---------- transient engine: MNA with trapezoidal / backward-Euler companion models ---------- */
+function trBuild(N,sw,h,be,kid){const n=N.n,VB=N.parts.filter(c=>c.type==='asrc'||c.type==='aamm'||(c.type==='asw'&&sw[c.id])),sz=n+VB.length,A=Array.from({length:sz},()=>new Float64Array(sz)),ad=(i,j,v)=>{if(i>=0&&j>=0)A[i][j]+=v},el=[];
+ N.parts.forEach(c=>{const a=nI(N,c,0),b=nI(N,c,1),q=qOf(c);let g=0;if(c.type==='ares')g=1/Math.max(1e-6,+q.r);else if(c.type==='asw'&&!sw[c.id])g=c.id===kid?1e-6:1e-12;
+  else if(c.type==='acap')g=(be?1:2)*q.c*1e-6/h;else if(c.type==='aind'){const L=q.l/1000,rl=+q.rl||0;g=be?1/(L/h+rl):1/(2*L/h+rl)}
+  if(g){ad(a,a,g);ad(b,b,g);ad(a,b,-g);ad(b,a,-g)}el.push({c,a,b,g})});
+ VB.forEach((c,k)=>{const p=nI(N,c,0),q=nI(N,c,1),r=n+k;if(p>=0){A[p][r]+=1;A[r][p]+=1}if(q>=0){A[q][r]-=1;A[r][q]-=1}});for(let i=0;i<n;i++)A[i][i]+=1e-9;
+ return{F:luF(A),VB,vi:new Map(VB.map((c,k)=>[c,k])),sz,el}}
+function acTran(o){const N=ACR.N,nm=N.nm,on=o.ev==='on',sw0={};N.parts.filter(c=>c.type==='asw').forEach(c=>sw0[c.id]=!!+qOf(c).on);const sw1=on?sw0:{...sw0,[o.ev]:!sw0[o.ev]};
+ const kid=!on&&sw0[o.ev]?o.ev:null,md=acModes(N,sw1,kid),wv=N.srcs.filter(c=>(qOf(c).wf||'sin')!=='dc').map(c=>+qOf(c).f),fmin=wv.length?Math.min(...wv):0,fmax=wv.length?Math.max(...wv):0,sq=N.srcs.some(c=>qOf(c).wf==='sq');
+ const dec=md.lam.filter(l=>l[0]<-1e-4),slow=dec.length?Math.min(...dec.map(l=>-l[0])):0,fast=Math.max(0,...md.lam.map(ca)),wd=Math.max(0,...dec.map(l=>Math.abs(l[1])));
+ let Tend=slow?5/slow:0;if(wd)Tend=Math.max(Tend,3*2*Math.PI/wd);if(fmin)Tend=Math.max(Tend,3/fmin);if(!Tend)Tend=.01;Tend*=o.mult;
+ let hn=Tend/1500;if(fmax)hn=Math.min(hn,1/(fmax*(sq?400:100)));if(fast)hn=Math.min(hn,.1/fast);const h=Math.max(Tend/40000,hn),K=Math.round(.15*Tend/h),t0=-K*h,steps=K+Math.ceil(Tend/h);
+ const TD=[],addT=(c,k,lab)=>{if(c&&TD.filter(d=>!d.hid).length<8&&!TD.some(d=>d.c===c&&d.k===k))TD.push({c,k,lab:lab||`${nm[c.id]} ${k==='V'?'voltage':'current'}`,u:k==='V'?'V':'A'})};
+ const sp=selPart();if(sp&&['ares','aind','acap','asw'].includes(sp.type)){addT(sp,'V');addT(sp,'I')}
+ N.parts.filter(c=>c.type==='acap').forEach(c=>addT(c,'V'));N.parts.filter(c=>c.type==='aind').forEach(c=>addT(c,'I'));N.parts.filter(c=>c.type==='avm').forEach(c=>addT(c,'V',nm[c.id]));N.parts.filter(c=>c.type==='aamm').forEach(c=>addT(c,'I',nm[c.id]));
+ addT(N.srcs[0],'I',nm[N.srcs[0].id]+' current');N.srcs.forEach(c=>addT(c,'V',nm[c.id]+' voltage'));const evc=!on&&byId(o.ev);if(evc)TD.push({c:evc,k:'V',hid:1});
+ const T=new Float64Array(steps+1),ys=TD.map(()=>new Float32Array(steps+1)),st={};
+ N.parts.forEach(c=>{if(c.type==='acap'||c.type==='aind'){const r=res[c.id];st[c.id]=on?{v:0,i:0}:{v:asig(r.h,'V',t0),i:asig(r.h,'I',t0)}}});
+ T[0]=t0;TD.forEach((d,j)=>ys[j][0]=on?0:asig(res[d.c.id].h,d.k,t0));
+ const cache={},sys=(sw,be)=>{const k=(sw===sw1&&sw!==sw0?'1':'0')+(be?'b':'t');return cache[k]||(cache[k]=trBuild(N,sw,h,be,sw===sw1?kid:null))};
+ let be=0;for(let i=0;i<steps;i++){const tn=t0+(i+1)*h;if(i===K)be=2;const sw=i>=K?sw1:sw0,ub=o.be||be>0;if(be>0)be--;const Y=sys(sw,ub);if(!Y.F)return{err:'This circuit has two sources (or a source and a closed switch) fighting each other, so it has no solution.'};
+  const bv=new Float64Array(Y.sz);
+  for(const e of Y.el){const c=e.c;if(c.type!=='acap'&&c.type!=='aind')continue;const s=st[c.id],q=qOf(c);let J;if(c.type==='acap')J=ub?-e.g*s.v:-e.g*s.v-s.i;else{const L=q.l/1000,rl=+q.rl||0;J=ub?e.g*(L/h)*s.i:e.g*(s.v+s.i*(2*L/h-rl))}e.J=J;if(e.a>=0)bv[e.a]-=J;if(e.b>=0)bv[e.b]+=J}
+  if(!on||i>=K)Y.VB.forEach((c,k)=>{if(c.type==='asrc')bv[N.n+k]=srcV(c,tn)});
+  const x=luS(Y.F,bv);for(const e of Y.el){const c=e.c;if(c.type!=='acap'&&c.type!=='aind')continue;const v=(e.a>=0?x[e.a]:0)-(e.b>=0?x[e.b]:0);st[c.id]={v,i:e.g*v+e.J}}
+  T[i+1]=tn;TD.forEach((d,j)=>{const c=d.c,a=nI(N,c,0),b=nI(N,c,1),v=(a>=0?x[a]:0)-(b>=0?x[b]:0);let y;if(d.k==='V')y=v;else if(st[c.id])y=st[c.id].i;else if(Y.vi.has(c)){y=x[N.n+Y.vi.get(c)];if(c.type==='asrc')y=-y}else if(c.type==='ares')y=v/Math.max(1e-6,+qOf(c).r);else if(c.type==='asw')y=v*1e-6;else y=0;ys[j][i+1]=y})}
+ let kick=0;if(evc&&!sw1[o.ev]){const j=TD.length-1,vs=Math.max(1e-9,...N.srcs.map(c=>+qOf(c).v*((qOf(c).wf||'sin')==='sin'?Math.SQRT2:1)));for(let i=K+1;i<=steps;i++)kick=Math.max(kick,Math.abs(ys[j][i]));if(kick<5*vs)kick=0}
+ let fin=null;if(N.srcs.every(c=>qOf(c).wf==='dc')){const r=acSolveF(N,0,{swo:sw1});if(!r.bad)fin=r.out}
+ return{ok:1,fin,T,ys,TD,md,h,steps,K,t0,Tend,on,ev:o.ev,sw0,sw1,kick,closing:!on&&sw1[o.ev],be:o.be}}
+
+/* ---------- Transient tab ---------- */
+const TRS={ev:null,mult:1,be:false,cur:null};let ACTR=null,TRH={key:'',html:''};
+function acTrTab(){const N=ACR.N,nm=N.nm,sws=N.parts.filter(c=>c.type==='asw');if(TRS.ev!=='on'&&!sws.some(c=>c.id===TRS.ev))TRS.ev=sws.length?sws[0].id:'on';
+ const sp=selPart(),key=snapshot()+'|'+TRS.ev+'|'+TRS.mult+'|'+TRS.be+'|'+(sp?sp.id:'');
+ if(!ACTR||ACTR.key!==key){ACTR=acTran(TRS);ACTR.key=key;TRS.cur=null;TRH.key=''}
+ const hk=key+'|'+TRS.cur;if(TRH.key===hk)return TRH.html;
+ let h=`<label class="lab" for="trev">Event at t = 0</label><select class="num" id="trev" data-tre>${[['on','Power on: sources switch on, everything starts empty'],...sws.map(c=>[c.id,`${nm[c.id]} ${+qOf(c).on?'opens':'closes'}`])].map(([k,n])=>`<option value="${k}"${k===TRS.ev?' selected':''}>${xe(n)}</option>`).join('')}</select>
+ <div class="macts" style="margin-top:8px"><div class="seg ptabs sm" style="flex:1;margin:0">${[.25,.5,1,2,4].map(m=>`<button type="button" data-trm="${m}" aria-pressed="${TRS.mult===m}">${m<1?'×'+(m===.25?'¼':'½'):'×'+m}</button>`).join('')}</div></div>
+ <div class="seg ptabs sm">${[[false,'Trapezoidal'],[true,'Backward Euler']].map(([b,n])=>`<button type="button" data-trb="${b?1:0}" aria-pressed="${TRS.be===b}">${n}</button>`).join('')}</div>`;
+ const R=ACTR;if(R.err)return h+`<p class="alert">${xe(R.err)}</p>`;
+ const W=380,H=220,pl=42,pr=42,t1=R.T[R.steps],X=t=>pl+(t-R.t0)/(t1-R.t0)*(W-pl-pr),vis=R.TD.map((d,j)=>({d,j})).filter(o=>!o.d.hid),rng=u=>{let lo=0,hi=0;vis.filter(o=>o.d.u===u).forEach(o=>{for(const y of R.ys[o.j]){if(y<lo)lo=y;if(y>hi)hi=y}});if(hi-lo<1e-12){hi+=1;lo-=1}const p=(hi-lo)*.08;return[lo-p,hi+p]};
+ const rg={V:rng('V'),A:rng('A')},Y=(y,u)=>{const[lo,hi]=rg[u];return 8+(1-(y-lo)/(hi-lo))*(H-26)};
+ let s=`<rect width="${W}" height="${H}" rx="8" fill="#0b1410"/>`;for(let i=1;i<10;i++){const x=pl+i*(W-pl-pr)/10;s+=`<path d="M${x.toFixed(1)} 8V${H-18}" stroke="rgba(120,220,150,.12)"/>`}
+ ['V','A'].forEach(u=>{if(!vis.some(o=>o.d.u===u))return;const z=Y(0,u);if(z>8&&z<H-18)s+=`<path d="M${pl} ${z.toFixed(1)}H${W-pr}" stroke="rgba(120,220,150,.3)"/>`});
+ const x0=X(0);s+=`<path d="M${x0.toFixed(1)} 8V${H-18}" stroke="#fff" stroke-dasharray="4 3" opacity=".7"/><text x="${(x0+3).toFixed(1)}" y="18" font-size="10" fill="#fff" opacity=".8">t = 0</text>`;
+ const md=R.md,one=md.m===1&&md.lam.length===1&&md.lam[0][0]<-1e-4,tau=one?-1/md.lam[0][0]:0;
+ if(one)for(let k=1;k<=5;k++){const t=k*tau;if(t<t1){const x=X(t);s+=`<path d="M${x.toFixed(1)} 8V${H-18}" stroke="#f2c230" stroke-dasharray="2 3" opacity=".55"/><text x="${(x+2).toFixed(1)}" y="${H-22}" font-size="10" fill="#f2c230">${k}τ</text>`}}
+ const cols=['#f2c230','#4cc9f0','#ff6b9a','#7bd88f','#c792ea','#ff9f43','#ffffff','#9ad0ff'],cw=(W-pl-pr);
+ vis.forEach((o,ci)=>{const y=R.ys[o.j],n=R.steps+1,per=Math.max(1,Math.ceil(n/(cw*1.5)));let d='';for(let b=0;b<n;b+=per){let mi=b,ma=b;const e=Math.min(n,b+per);for(let i=b+1;i<e;i++){if(y[i]<y[mi])mi=i;if(y[i]>y[ma])ma=i}for(const i of mi<=ma?[mi,ma]:[ma,mi])d+=(d?'L':'M')+X(R.T[i]).toFixed(1)+' '+Y(y[i],o.d.u).toFixed(1)}
+  s+=`<path d="${d}" fill="none" stroke="${cols[ci%8]}" stroke-width="1.8"${o.d.k==='I'?' stroke-dasharray="6 3"':''}/>`});
+ const ax=(u,x,a)=>vis.some(o=>o.d.u===u)?`<text x="${x}" y="16" font-size="10" fill="#9fb" text-anchor="${a}">${xe(si(rg[u][1],u))}</text><text x="${x}" y="${H-22}" font-size="10" fill="#9fb" text-anchor="${a}">${xe(si(rg[u][0],u))}</text>`:'';
+ s+=ax('V',4,'start')+ax('A',W-4,'end')+`<text x="${pl}" y="${H-5}" font-size="10" fill="#9fb">${xe(fT(R.t0))}</text><text x="${W-pr}" y="${H-5}" font-size="10" fill="#9fb" text-anchor="end">${xe(fT(t1))}</text>`;
+ let ci=-1;if(TRS.cur!==null){ci=Math.max(0,Math.min(R.steps,Math.round((TRS.cur-R.t0)/R.h)));const x=X(R.T[ci]);s+=`<path d="M${x.toFixed(1)} 8V${H-18}" stroke="#fff" stroke-width="1.5"/>`}
+ h+=`<svg class="scope" viewBox="0 0 ${W} ${H}" data-trc data-t0="${R.t0}" data-t1="${t1}" data-pl="${pl}" data-pr="${pr}" role="img" aria-label="Transient waveforms">${s}</svg><p class="hint">Solid lines are voltages (left scale), dashed lines are currents (right scale). Click the chart to read values at that moment.</p>`;
+ const a0=Math.min(R.steps,R.K+1);h+=`<div class="mlive sleg">`+vis.map((o,k)=>{const y0=R.ys[o.j],u=o.d.u;let mx=0;for(const v of y0)mx=Math.max(mx,Math.abs(v));const y={length:y0.length};for(const i of [ci,R.K,R.steps])if(i>=0)y[i]=Math.abs(y0[i])<1e-6*mx?0:y0[i];return`<div><span><i style="background:${cols[k%8]}"></i>${xe(o.d.lab)}</span><b>${ci>=0?`${xe(si(y[ci],u))} at ${xe(fT(R.T[ci]))}`:`${xe(si(y[R.K],u))} → ${xe(si(y[R.steps],u))}`}</b></div>`}).join('')+`</div>`;
+ if(ci<0)h+=`<p class="hint">Values show just before the event → at the end.</p>`;
+ if(R.kick)h+=`<p class="alert">⚡ Opening the switch interrupts the inductor current. v = L·di/dt makes a spike of ${xe(fV(R.kick))} across the switch: in a real circuit that is a spark. A flyback diode across the coil prevents it. (An open switch is modelled as 1 MΩ.)</p>`;
+ h+=`<span class="lab">Natural response after t = 0</span>`+acModeText(R)+`<p class="hint">Method: ${R.be?'backward Euler (stable, but adds artificial damping)':'trapezoidal rule (accurate; the first two steps after each switching use backward Euler to avoid numerical ringing)'}, step h = ${xe(fT(R.h))}, ${R.steps} steps.</p>`;
+ TRH={key:hk,html:h};return h}
+function acModeText(R){const md=R.md,E=t=>`<p class="eq">${t}</p>`;if(!md.m)return`<p class="hint">No capacitors or inductors: every voltage and current changes instantly, so there is no transient.</p>`;
+ if(md.fail)return`<p class="hint">A capacitor sits directly across a source (or forms a loop with sources), so its voltage is fixed by the source and cannot change gradually.</p>`;
+ const lam=md.lam,dec=lam.filter(l=>l[0]<-1e-4);if(!dec.length)return`<p class="hint">Nothing can discharge: the stored energy has no resistive path, so the voltages stay where they are.</p>`;
+ const nm=ACR.N.nm,DCo=ACR.N.srcs.every(c=>qOf(c).wf==='dc');
+ if(md.m===1){const c=md.st[0],q=qOf(c),tau=-1/lam[0][0],isC=c.type==='acap',Rth=isC?tau/(q.c*1e-6):q.l/1000/tau,j=R.TD.findIndex(d=>d.c===c&&d.k===(isC?'V':'I')),u=isC?'V':'A';
+  let h=E(`${isC?`τ = R_th·C = ${fO(Rth)} × ${si(q.c*1e-6,'F')}`:`τ = L / R_th = ${si(q.l/1000,'H')} / ${fO(Rth)}`} = <b>${fT(tau)}</b>`)+`<p class="hint">R_th is the resistance ${xe(nm[c.id])} sees with every source replaced by a short circuit. After 1τ the change is 63.2% complete, after 3τ 95%, after 5τ 99.3%.</p>`;
+  if(DCo&&j>=0&&R.fin){const y=R.ys[j],xf=R.fin[c.id][isC?'V':'I'][0],x0=Math.abs(y[R.K])<1e-6*Math.max(Math.abs(xf),1e-12)?0:y[R.K],v=isC?'v_C':'i_L';h+=E(`${v}(t) = x_f + (x₀ − x_f)·e^(−t/τ) = ${si(xf,u)} + (${si(x0,u)} − ${si(xf,u)})·e^(−t/${si(tau,'s')})`)}return h}
+ if(md.m===2&&dec.length===2){const[a,b]=lam,w0=Math.sqrt(Math.max(0,a[0]*b[0]-a[1]*b[1])),al=-(a[0]+b[0])/2,z=al/w0;let h=E(`α = ${si(al,'s⁻¹')}, ω₀ = ${si(w0,'rad/s')} (f₀ = ${fHz(w0/2/Math.PI)}), ζ = α/ω₀ = <b>${n2(z,3)}</b>`);
+  if(Math.abs(z-1)<.02)h+=`<p class="mok">Critically damped (ζ ≈ 1): the fastest settling with no overshoot.</p>`;else if(z<1){const wd=Math.abs(a[1]);h+=E(`Underdamped: rings at ω_d = √(ω₀² − α²) = ${si(wd,'rad/s')} (${fHz(wd/2/Math.PI)}); the envelope decays with τ = 1/α = ${fT(1/al)}. Overshoot ≈ ${n2(100*Math.exp(-Math.PI*z/Math.sqrt(1-z*z)),1)}%.`)}
+  else h+=E(`Overdamped: two exponentials, τ₁ = ${fT(-1/a[0])} and τ₂ = ${fT(-1/b[0])}. No overshoot, but slow.`);
+  const L=md.st.find(c=>c.type==='aind'),C=md.st.find(c=>c.type==='acap');if(L&&C)h+=`<p class="hint">For a series RLC: α = R/(2L), ω₀ = 1/√(LC), ζ = (R/2)·√(C/L). Critical damping needs R = 2√(L/C) = ${xe(fO(2*Math.sqrt(qOf(L).l/1000/(qOf(C).c*1e-6))))}.</p>`;return h}
+ return`<p class="hint">${md.m} energy-storing parts, so ${md.m} natural frequencies s = −α ± jω:</p>`+lam.map(l=>E(`s = ${si(l[0])}${l[1]?` ${l[1]<0?'−':'+'} j${si(Math.abs(l[1]))}`:''} s⁻¹ → ${l[0]<-1e-4?`τ = ${fT(-1/l[0])}`:'held'}${l[1]?`, rings at ${fHz(Math.abs(l[1])/2/Math.PI)}`:''}`)).join('')}
+
+/* ---------- Thévenin / Norton, maximum power, superposition ---------- */
+function acTheo(){const N=ACR.N,nm=N.nm,fs=ACR.freqs;if(fs.length>1)return`<p class="mnote">Thévenin needs one frequency. Use sine sources that share one frequency (or DC).</p>`;
+ const fr=fs[0],w=2*Math.PI*fr,cand=N.parts.filter(c=>['ares','aind','acap'].includes(c.type)),sp=selPart(),L=sp&&cand.includes(sp)?sp:null,E=t=>`<p class="eq">${t}</p>`;
+ let h=`<span class="lab">Load: the part to look at</span><div class="chips">${cand.map(c=>`<button type="button" class="chip${L===c?' on':''}" data-thl="${c.id}">${xe(nm[c.id])}</button>`).join('')}</div>`;
+ if(!L)return h+`<p class="mnote">Pick the load above, or select it on the board. The rest of the circuit is replaced by its Thévenin and Norton equivalents.</p>`;
+ const a=nI(N,L,0),b=nI(N,L,1),N2={...N,parts:N.parts.filter(c=>c!==L)},nv=(x,k)=>k<0?[0,0]:x[k],oc=acSolveF(N2,fr),zt=acSolveF(N2,fr,{zero:1,inj:{a,b}});
+ if(oc.bad)return h+`<p class="alert">Without ${xe(nm[L.id])} the rest of the circuit cannot be solved (a source would be shorted).</p>`;
+ const Vth=cs(nv(oc.x,a),nv(oc.x,b)),Zth=cs(nv(zt.x,a),nv(zt.x,b)),open=zt.bad||ca(Zth)>1e8,ZL=acZ(L,w),IL=res[L.id].h[0].I,lab=nm[L.id];
+ if(open)return h+E(`V_th = ${zP(Vth,'V')}`)+`<p class="hint">Nothing in the rest of the circuit connects ${xe(lab)}'s two terminals, so Z_th is an open circuit (∞).</p>`;
+ const In=cd(Vth,Zth),Ieq=ZL?cd(Vth,cx(Zth,ZL)):[0,0],okm=ca(cs(Ieq,IL))<=1e-6+1e-4*ca(IL);
+ h+=`<span class="lab">Thévenin equivalent seen by ${xe(lab)}</span>`+E(`V_th = open-circuit voltage = <b>${zP(Vth,'V')}</b>`)+E(`Z_th = ${zR(Zth,'Ω')} = <b>${zP(Zth,'Ω')}</b>`)+`<p class="hint">V_th: take ${xe(lab)} out and measure across the gap. Z_th: replace every source by a short circuit and find the impedance looking into the gap.</p>`;
+ h+=`<svg class="achart" viewBox="0 0 380 120" role="img" aria-label="Thévenin and Norton equivalent circuits">${thSVG(Vth,Zth,In,lab)}</svg>`;
+ h+=`<span class="lab">Norton equivalent</span>`+E(`I_N = V_th / Z_th = <b>${zP(In,'A')}</b>, in parallel with Z_N = Z_th`);
+ h+=`<span class="lab">Check</span>`+E(`I = V_th / (Z_th + Z_load) = ${zP(Ieq,'A')}`)+`<p class="${okm?'mok':'alert'}">${okm?`Matches the simulated current in ${xe(lab)} (${xe(zP(IL,'A'))}).`:`Simulated: ${xe(zP(IL,'A'))}.`}</p>`;
+ const Rt=Zth[0],Xt=Zth[1];
+ if(Rt>1e-9){const V2=ca(Vth)**2,Pm=V2/(4*Rt),Ro=ca(Zth),PR=r=>V2*r/((Rt+r)**2+Xt*Xt),Pl=res[L.id].P;
+  h+=`<span class="lab">Maximum power transfer</span>`+E(`Conjugate match: Z_load = Z_th* = ${zR([Rt,-Xt],'Ω')} → P_max = |V_th|²/(4R_th) = <b>${fW(Pm)}</b>`);
+  if(fr>0&&Math.abs(Xt)>1e-9*ca(Zth))h+=`<p class="hint">That is ${xe(fO(Rt))} in series with ${Xt>0?`a capacitor C = 1/(ω·${xe(si(Xt))}) = ${xe(si(1/(w*Xt),'F'))}`:`an inductor L = ${xe(si(-Xt))}/ω = ${xe(si(-Xt/w,'H'))}`}, which cancels the reactance of Z_th.</p>`;
+  h+=E(`Best pure resistor: R = |Z_th| = ${fO(Ro)} → P = ${fW(PR(Ro))} (${n2(100*PR(Ro)/Pm,1)}% of P_max)`)+`<p class="hint">${xe(lab)} now takes ${xe(fW(Pl))}: ${xe(n2(100*Pl/Pm,1))}% of P_max.</p>`;
+  const lo=Ro/100,hi=Ro*100,Wc=380,Hc=130,pl=8,X=r=>pl+Math.log(r/lo)/Math.log(hi/lo)*(Wc-2*pl),Yc=p=>8+(1-p/Pm)*(Hc-28),K=120,pts=Array.from({length:K+1},(_,i)=>lo*(hi/lo)**(i/K));
+  let s=`<path d="M${pl} ${Yc(0)}H${Wc-pl}" stroke="var(--line)"/><path d="M${pl} ${Yc(Pm)}H${Wc-pl}" stroke="#22a06b" stroke-dasharray="4 3"/><text x="${Wc-pl}" y="${Yc(Pm)+12}" text-anchor="end" font-size="10" fill="#22a06b">P_max (conjugate)</text><path d="M${pts.map(r=>X(r).toFixed(1)+' '+Yc(PR(r)).toFixed(1)).join('L')}" fill="none" stroke="var(--sel)" stroke-width="2.2"/><path d="M${X(Ro).toFixed(1)} 8V${Hc-20}" stroke="#d23c3c" stroke-dasharray="3 3"/><text x="${X(Ro)+3}" y="${Hc-24}" font-size="10" fill="#d23c3c">R = |Z_th|</text><text x="${pl}" y="${Hc-4}" font-size="10" fill="var(--mut)">${xe(fO(lo))}</text><text x="${Wc-pl}" y="${Hc-4}" font-size="10" fill="var(--mut)" text-anchor="end">${xe(fO(hi))}</text>`;
+  if(L.type==='ares'){const r=+qOf(L).r;if(r>=lo&&r<=hi)s+=`<circle cx="${X(r).toFixed(1)}" cy="${Yc(PR(r)).toFixed(1)}" r="5" fill="var(--ink)"/>`}
+  h+=`<span class="lab">Power in a resistor load vs its resistance</span><svg class="achart" viewBox="0 0 ${Wc} ${Hc}" role="img" aria-label="Load power against load resistance">${s}</svg>`+(L.type==='ares'?`<div class="macts"><button type="button" data-thr="${+Ro.toPrecision(3)}">Set ${xe(lab)} = ${xe(fO(Ro))}</button></div>`:'')}
+ if(N.srcs.length>1){const rows=N.srcs.map(s0=>{const r=acSolveF(N,fr,{only:s0.id});return{s0,I:r.out[L.id].I,V:r.out[L.id].V}}),sum=rows.reduce((t,r)=>cx(t,r.I),[0,0]);
+  h+=`<span class="lab">Superposition</span><p class="hint">Each source on its own (the others replaced by short circuits):</p><table class="atab"><tr><th>Source</th><th>Current in ${xe(lab)}</th><th>Voltage</th></tr>${rows.map(r=>`<tr><td>${xe(nm[r.s0.id])} alone</td><td>${xe(zP(r.I,'A'))}</td><td>${xe(zP(r.V,'V'))}</td></tr>`).join('')}<tr><th>Phasor sum</th><th>${xe(zP(sum,'A'))}</th><th></th></tr></table><p class="hint">The simulated current with all sources on is ${xe(zP(IL,'A'))}: the same as the phasor sum. Adding the sizes alone would give ${xe(fA(rows.reduce((t,r)=>t+ca(r.I),0)))}.</p>`}
+ return h}
+function thSVG(V,Z,I,lab){const k='stroke="var(--ink)" stroke-width="2" fill="none"',t=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" font-size="10.5" font-weight="700" fill="var(--mut)" text-anchor="${a}">${xe(s)}</text>`;
+ return`<path d="M30 30H60M100 30H140M30 30V45M30 75V95H140" ${k}/><circle cx="30" cy="60" r="15" ${k}/><path d="M22 60c3-8 6-8 8 0s5 8 8 0" ${k}/><rect x="60" y="22" width="40" height="16" rx="2" ${k}/><circle cx="140" cy="30" r="3" fill="var(--ink)"/><circle cx="140" cy="95" r="3" fill="var(--ink)"/>`+
+  t(8,112,'V_th '+zP(V,'V'),'start')+t(80,15,'Z_th')+t(148,66,lab,'start')+`<path d="M150 30V50M150 75V95" stroke="var(--line)" stroke-dasharray="3 3"/>`+
+  `<path d="M230 25H330M230 25V45M230 75V100H330M290 25V45M290 75V100M330 25V40M330 85V100" ${k}/><circle cx="230" cy="60" r="15" ${k}/><path d="M230 70V50M224 56L230 50L236 56" ${k}/><rect x="282" y="45" width="16" height="30" rx="2" ${k}/><rect x="322" y="40" width="16" height="45" rx="2" stroke="var(--line)" stroke-dasharray="3 3" fill="none" stroke-width="2"/>`+
+  t(210,116,'I_N '+zP(I,'A'),'start')+t(304,60,'Z_N','start')+t(342,66,lab,'start')}
+
+/* ---------- labs, Phase 3 ---------- */
+const trRan=k=>!!(ACTR&&ACTR.ok&&(k!=='sw'||ACTR.ev!=='on')),labR=i=>aP('ares')[i];
+const SW3=(c,w)=>({c,w});
+ACL.push(
+ {n:'Charging a capacitor',k:'RC transient and the time constant τ.',s:'A 10 V DC supply charges a 100 µF capacitor through 1 kΩ when S1 closes. Start the simulation, then open Instruments → Transient.',
+  predict:{q:'After one time constant (τ = RC), the capacitor has charged to about…',o:['37% of the supply','50%','63%','100%'],ok:2,why:'v_C = V(1 − e^(−t/τ)). At t = τ that is 1 − e^(−1) = 0.632, so 63%. After 5τ it is above 99%, which engineers treat as fully charged.'},
+  setup:SW3([['asrc',200,300,0,{q:{wf:'dc',v:10}}],['asw',320,180,0,{q:{on:0}}],['ares',480,180,0,{q:{r:1000}}],['acap',640,300,90,{q:{c:100}}],['avm',780,300,90]],[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0]),AW([2,1],[3,0],[[640,180]]),AW([3,1],[0,1],[[640,420],[200,420]]),AW([3,0],[4,0]),AW([3,1],[4,1])]),
+  goals:[['Watch S1 close in the Transient tab',()=>trRan('sw')&&ACTR.closing],['Make τ = 0.5 s by changing only R',()=>{const R=labR(0),C=aP('acap')[0];return R&&C&&near(+aq(C).c,100,.001)&&near(aq(R).r*aq(C).c*1e-6,.5,.02)}],['Make the capacitor 99% charged within 50 ms (5τ ≤ 50 ms), changing only R',()=>{const R=labR(0),C=aP('acap')[0];return R&&C&&near(+aq(C).c,100,.001)&&aq(R).r*aq(C).c*1e-6<=.0101}]],
+  live:()=>{const R=labR(0),C=aP('acap')[0];if(!R||!C)return[];const t=aq(R).r*aq(C).c*1e-6;return[['τ = RC',fT(t)],['99% charged after 5τ',fT(5*t)]]},
+  hint:'τ = RC. With C = 100 µF, τ = 0.5 s needs R = 0.5 s / 100 µF = 5 kΩ. For 5τ ≤ 50 ms you need τ ≤ 10 ms, so R ≤ 100 Ω.',
+  done:'Every RC circuit charges along the same curve: 63% after τ, 86% after 2τ, 95% after 3τ, 99.3% after 5τ. Changing R or C only stretches the time axis.'},
+ {n:'Switching an inductor',k:'RL transient, and the spark when it opens.',s:'A 12 V DC supply drives 100 Ω and a 1 H coil through S1. Open Instruments → Transient and watch the current when S1 closes.',
+  predict:{q:'When S1 closes, the current in the coil…',o:['jumps straight to 120 mA','rises gradually to 120 mA','rises, then falls back to zero'],ok:1,why:'An inductor resists any change in its current (v = L·di/dt), so the current cannot jump. It rises as i = (V/R)(1 − e^(−t/τ)) with τ = L/R = 10 ms and ends at V/R = 120 mA.'},
+  setup:SW3([['asrc',200,300,0,{q:{wf:'dc',v:12}}],['asw',320,180,0,{q:{on:0}}],['aamm',480,180],['ares',640,180,0,{q:{r:100}}],['aind',800,300,90,{q:{l:1000}}]],[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0]),AW([2,1],[3,0]),AW([3,1],[4,0],[[800,180]]),AW([4,1],[0,1],[[800,420],[200,420]])]),
+  goals:[['Watch the current build up when S1 closes',()=>trRan('sw')&&ACTR.closing],['Close S1 on the board, then watch it open: see the spike across S1',()=>!!(ACTR&&ACTR.ok&&ACTR.kick)],['Make the current settle 5× faster (τ = 2 ms) by changing only R',()=>{const R=labR(0),L=aP('aind')[0];return R&&L&&near(aq(L).l,1000,.001)&&near(aq(L).l/1000/aq(R).r,.002,.03)}]],
+  live:()=>{const R=labR(0),L=aP('aind')[0];if(!R||!L)return[];return[['τ = L/R',fT(aq(L).l/1000/aq(R).r)],['Final current V/R',fA(12/aq(R).r)]]},
+  hint:'Click S1 on the board while the simulation runs to close it; the Transient tab then shows what happens when it opens. τ = L/R: for τ = 2 ms with L = 1 H, R = 500 Ω.',
+  done:'Closing: the current builds up over about 5τ. Opening: the current has nowhere to go, so L·di/dt makes a huge voltage that can jump the switch gap as a spark. Relays and motor drivers put a flyback diode across the coil to stop this.'},
+ {n:'RLC step response',k:'Underdamped, critically damped, overdamped.',s:'S1 connects 10 V DC to R = 10 Ω, L = 100 mH and C = 47 µF in series. The voltmeter reads the capacitor voltage. Use Instruments → Transient.',
+  predict:{q:'When S1 closes, the capacitor voltage…',o:['rises smoothly to 10 V','overshoots above 10 V and rings','stays at zero'],ok:1,why:'With a small R, energy swings back and forth between L and C, so v_C overshoots and oscillates at about 73 Hz while R slowly drains the energy. This circuit is underdamped: ζ = (R/2)·√(C/L) = 0.11.'},
+  setup:SW3([['asrc',200,300,0,{q:{wf:'dc',v:10}}],['asw',320,180,0,{q:{on:0}}],['ares',480,180,0,{q:{r:10}}],['aind',640,180,0,{q:{l:100}}],['acap',800,300,90,{q:{c:47}}],['avm',940,300,90]],[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0]),AW([2,1],[3,0]),AW([3,1],[4,0],[[800,180]]),AW([4,1],[0,1],[[800,420],[200,420]]),AW([4,0],[5,0]),AW([4,1],[5,1])]),
+  goals:[['See the ringing in the Transient tab',()=>trRan('sw')&&ACTR.closing],['Make it critically damped (ζ = 1) by changing only R',()=>{const x=rlc();return x&&near(x.L,.1,.001)&&near(x.C,47e-6,.001)&&near(x.R,2*Math.sqrt(x.L/x.C),.05)}],['Make it overdamped (ζ > 2)',()=>{const x=rlc();return x&&near(x.L,.1,.001)&&near(x.C,47e-6,.001)&&x.R/2*Math.sqrt(x.C/x.L)>2}]],
+  live:()=>{const x=rlc();return x?[['ζ = (R/2)·√(C/L)',n2(x.R/2*Math.sqrt(x.C/x.L),3)],['R for ζ = 1',fO(2*Math.sqrt(x.L/x.C))]]:[]},
+  hint:'ζ = (R/2)·√(C/L). ζ = 1 when R = 2√(L/C) = 2√(0.1 / 47 µF) ≈ 92 Ω. Larger R gives ζ > 1: slower, with no overshoot.',
+  done:'Underdamped circuits respond fast but overshoot. Overdamped ones never overshoot but are slow. Critical damping (ζ = 1) is the fastest response with no overshoot, which is why meter needles and car suspensions are designed close to it.'},
+ {n:'Thévenin and maximum power',k:'Equivalent circuits and conjugate matching.',s:'A 10 V, 50 Hz source with R1 = 40 Ω and L1 = 100 mH feeds the load R2. Select R2 and open Instruments → Thévenin. The spare capacitor C1 is not connected yet.',
+  setup:SW3([['asrc',200,300,0,{q:{v:10,f:50}}],['ares',340,180,0,{q:{r:40}}],['aind',500,180,0,{q:{l:100}}],['ares',660,300,90,{q:{r:100}}],['acap',820,300,90,{q:{c:10}}]],[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0]),AW([2,1],[3,0],[[660,180]]),AW([3,1],[0,1],[[660,420],[200,420]])]),
+  ans:[['R_th, the real part of Z_th (Ω)',v=>near(v,40,.02)],['X_th, the imaginary part of Z_th (Ω)',v=>near(v,2*Math.PI*5,.03)]],
+  goals:[['Your R_th is within 2%',a=>a[0]!==undefined&&ACL[9].ans[0][1](a[0])],['Your X_th is within 3%',a=>a[1]!==undefined&&ACL[9].ans[1][1](a[1])],['Best pure resistor: set R2 = |Z_th|',()=>{const r1=labR(0),r2=labR(1),l=aP('aind')[0];return r1&&r2&&l&&near(aq(r1).r,40,.001)&&near(aq(l).l,100,.001)&&near(aq(r2).r,Math.hypot(40,10*Math.PI),.03)}],
+   ['Conjugate match: wire C1 in series with R2 so R2 gets at least 98% of P_max',()=>{const r1=labR(0),r2=labR(1),l=aP('aind')[0],s=aS();return r1&&r2&&l&&s&&near(aq(r1).r,40,.001)&&near(aq(l).l,100,.001)&&near(+aq(aP('asrc')[0]).v,10,.001)&&aR(r2)&&aR(r2).P>=.98*.625}]],
+  live:()=>{const r2=labR(1),p=r2&&aR(r2);return p?[['Power in R2',fW(p.P)],['P_max = V²/(4R_th)',fW(.625)],['Share of P_max',n2(100*p.P/.625,1)+'%']]:[]},
+  hint:'Looking back from R2 with the source shorted you see R1 + jωL1 = 40 + j31.4 Ω. The conjugate load is 40 − j31.4 Ω: R2 = 40 Ω in series with C = 1/(ω·31.4) ≈ 101 µF. Rewire: R2\'s bottom → C1\'s top, C1\'s bottom → the supply − wire.',
+  done:'Seen from two terminals, any linear circuit behaves like one source V_th in series with Z_th. Maximum power flows when the load is the complex conjugate of Z_th, and then half the power is lost inside the source: efficiency is only 50%. Power grids never match; amplifiers, radios and antennas do.'},
+ {n:'Superposition',k:'Two sources: add their phasors.',s:'Two 50 Hz sources share R3. Select R3 and open Instruments → Thévenin to see what each source gives on its own.',
+  predict:{q:'Each source on its own drives 33 mA through R3. With both on, the current in R3 is…',o:['always 67 mA','always 0','anything from 0 to 67 mA, depending on the phases'],ok:2,why:'Superposition adds the contributions as phasors, not as plain numbers. In phase they add to 67 mA; 180° apart they cancel to zero; in between you get something in the middle.'},
+  setup:SW3([['asrc',200,300,0,{q:{v:10,f:50}}],['ares',360,180,0,{q:{r:100}}],['ares',640,180,0,{q:{r:100}}],['ares',500,300,90,{q:{r:100}}],['asrc',800,300,0,{q:{v:10,f:50}}]],[AW([0,0],[1,0],[[200,180]]),AW([1,1],[3,0],[[500,180]]),AW([2,0],[3,0],[[500,180]]),AW([2,1],[4,0],[[800,180]]),AW([3,1],[0,1],[[500,420],[200,420]]),AW([4,1],[3,1],[[800,420],[500,420]])]),
+  goals:[['Select R3 and look at the Thévenin tab',()=>{const c=selPart();return c&&labR(2)===c&&ACTB==='th'&&!$('acp').hidden}],['Change only Vs2 so the two contributions cancel and R3 carries no current',()=>{const r=aR(labR(2)),s1=aP('asrc')[0];return r&&s1&&near(+aq(s1).v,10,.001)&&!+aq(s1).ph&&r.Ir<5e-4}]],
+  live:()=>{const r=aR(labR(2));return r?[['Current in R3',fA(r.Ir)]]:[]},
+  hint:'Cancelling needs the same size and opposite phase: give Vs2 10 V with phase 180°.',
+  done:'In a linear circuit each source can be solved on its own (the others replaced by short circuits) and the results added as phasors. The simulator uses the same idea for sources at different frequencies.'});
+
 const EXC=[...ACL.map(m=>({n:m.n,c:m.setup.c,w:m.setup.w})),{n:'RC low-pass filter (Bode plot)',c:[['asrc',200,300,0,{q:{v:1,f:1000}}],['ares',340,180,0,{q:{r:1000}}],['acap',500,300,90,{q:{c:.159}}],['avm',640,300,90]],w:[AW([0,0],[1,0],[[200,180]]),AW([1,1],[2,0],[[500,180]]),AW([2,1],[0,1]),AW([2,0],[3,0]),AW([2,1],[3,1])]}];
 let ALI=-1,ALH=false,ALLAST='',ALDONE=[],ALP={},ALA={},ALK={};try{ALDONE=JSON.parse(localStorage.getItem('circuitlab-acdone')||'[]')}catch(e){}
-function renderLab(){const el=$('mis');if(!el||el.hidden)return;let h;
+function renderLab(){const el=$('mis');if(!el||!ACM)return;if(el.hidden&&ALI<0)return;let h;
  if(ALI<0)h=`<div class="mhd"><span class="grow">Labs · AC circuits</span><button class="x" type="button" data-mx aria-label="Close labs">×</button></div><h2>AC circuits</h2><p>Guided experiments. Make your prediction first, then run the circuit and see if you were right.</p>`+ACL.map((m,i)=>`<button type="button" class="mrow" data-ls="${i}"><span class="mn${ALDONE[i]?' ok':''}">${ALDONE[i]?'✓':i+1}</span><span><b>${m.n}</b><small>${m.k}</small></span></button>`).join('');
  else{const m=ACL[ALI],run=running&&ACR&&ACR.ok,ans=ALA[ALI]||[],pr=ALP[ALI];const gl=(m.predict?[['Make a prediction',()=>pr!==undefined]]:[]).concat(m.goals);
   const lk=ALK[ALI]=ALK[ALI]||{},ok=gl.map(([,f],i)=>{if(lk[i])return true;let v=false;try{v=!!(i===0&&m.predict?pr!==undefined:run&&f(ans))}catch(e){}if(v)lk[i]=1;return v});const all=ok.every(Boolean);
@@ -1678,7 +1855,7 @@ function renderLab(){const el=$('mis');if(!el||el.hidden)return;let h;
   (m.ans||[]).forEach(([l],k)=>h+=`<label class="lab" for="alans${k}">${l}</label><input class="num" id="alans${k}" data-la="${k}" type="number" step="any" value="${ans[k]??''}">`);
   h+=(run?(rows.length?`<div class="mlive">${rows.map(([a,b])=>`<div><span>${a}</span><b>${xe(b)}</b></div>`).join('')}</div>`:''):`<p class="mnote">Press <b>Start Simulation</b> to switch on the supply.</p>`)+(all?`<div class="mwin"><b>Lab complete!</b><p>${m.done}</p></div>`:'')+(ALH&&!all?`<p class="mhint">${m.hint}</p>`:'')+
    `<div class="macts">${all||ALDONE[ALI]?(ALI+1<ACL.length?`<button type="button" class="pri" data-ls="${ALI+1}">Next lab →</button>`:`<button type="button" class="pri" data-ll>All labs</button>`):`<button type="button" data-lh>${ALH?'Hide hint':'Show a hint'}</button>`}<button type="button" data-ib>Instruments</button><button type="button" data-ls="${ALI}">Start again</button></div>`}
- if(h!==ALLAST){el.innerHTML=h;ALLAST=h}}
+ if(!el.hidden&&h!==ALLAST){el.innerHTML=h;ALLAST=h}}
 
 /* ---------- wiring ---------- */
 function openAcP(show){const el=$('acp');el.hidden=show===undefined?!el.hidden:!show;$('acb').setAttribute('aria-pressed',!el.hidden);if(!el.hidden){$('mis').hidden=true;$('misb').setAttribute('aria-pressed','false');ACLAST='';ACT0=performance.now()-ACAL/(Math.PI/2)*1000;renderAcP()}fitView()}
@@ -1688,13 +1865,15 @@ $('mis').addEventListener('click',e=>{if(!ACM)return;const b=e.target.closest('b
  if(d.lp!==undefined){if(ALP[ALI]===undefined)ALP[ALI]=+d.lp;ALLAST='';return renderLab()}
  if(d.ls!==undefined){const i=+d.ls;if(running)$('run').click();ALI=i;ALH=false;delete ALP[i];ALA[i]=[];ALK[i]={};sel=null;loadSetup(ACL[i].setup);ALLAST='';renderLab()}});
 $('mis').addEventListener('change',e=>{if(!ACM||e.target.dataset.la===undefined)return;const a=ALA[ALI]=ALA[ALI]||[];a[+e.target.dataset.la]=e.target.value===''?undefined:+e.target.value;ALLAST='';renderLab()});
-$('acp').addEventListener('click',e=>{const sv2=e.target.closest('[data-swc]');if(sv2&&!e.target.closest('button')){const r=sv2.getBoundingClientRect(),vb=sv2.viewBox.baseVal,x=(e.clientX-r.left)/r.width*vb.width,pl=+sv2.dataset.pl,pr=+sv2.dataset.pr,lo=+sv2.dataset.lo,hi=+sv2.dataset.hi,fr=clamp(lo*(hi/lo)**((x-pl)/(vb.width-pl-pr)),lo,hi),s=ACR&&ACR.N.srcs[0];if(s){push();s.q.f=+fr.toPrecision(3);changed()}return}
+$('acp').addEventListener('click',e=>{const tc=e.target.closest('[data-trc]');if(tc){const r=tc.getBoundingClientRect(),vb=tc.viewBox.baseVal,x=(e.clientX-r.left)/r.width*vb.width,pl=+tc.dataset.pl,pr=+tc.dataset.pr,a=+tc.dataset.t0,b=+tc.dataset.t1;TRS.cur=clamp(a+(x-pl)/(vb.width-pl-pr)*(b-a),a,b);return renderAcP()}
+ const bt=e.target.closest('button');if(bt){const d=bt.dataset;if(d.trm){TRS.mult=+d.trm;return renderAcP()}if(d.trb!==undefined){TRS.be=d.trb==='1';return renderAcP()}if(d.thl){sel={k:'c',id:d.thl};props();render();return renderAcP()}if(d.thr){const c=selPart();if(c&&c.type==='ares'){push();c.q.r=+d.thr;changed()}return}}
+ const sv2=e.target.closest('[data-swc]');if(sv2&&!e.target.closest('button')){const r=sv2.getBoundingClientRect(),vb=sv2.viewBox.baseVal,x=(e.clientX-r.left)/r.width*vb.width,pl=+sv2.dataset.pl,pr=+sv2.dataset.pr,lo=+sv2.dataset.lo,hi=+sv2.dataset.hi,fr=clamp(lo*(hi/lo)**((x-pl)/(vb.width-pl-pr)),lo,hi),s=ACR&&ACR.N.srcs[0];if(s){push();s.q.f=+fr.toPrecision(3);changed()}return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('ax' in d)return openAcP(false);if(d.at){ACTB=d.at;if(ACTB==='ph')ACT0=performance.now()-ACAL/(Math.PI/2)*1000;return renderAcP()}
  if(d.cyc){ACSEL.cyc=+d.cyc;return renderAcP()}if(d.pm){ACSEL.pm=d.pm;return renderAcP()}
  if('rot' in d){ACROT=!ACROT;if(ACROT)ACT0=performance.now()-ACAL/(Math.PI/2)*1000;ACLAST='';return renderAcP()}
  if(d.swr!==undefined){ACSEL.swr=[null,[1,1e3],[10,1e4],[100,1e5],[1e3,1e6]][+d.swr];return renderAcP()}});
-$('acp').addEventListener('change',e=>{const t=e.target;if('sws' in t.dataset){ACSEL.sw=t.value;return renderAcP()}if('h2t' in t.dataset){ACSEL.h2t=t.checked;return renderAcP()}if('pft' in t.dataset){ACSEL.pft=clamp(+t.value||.95,.5,1);return renderAcP()}});
+$('acp').addEventListener('change',e=>{const t=e.target;if('tre' in t.dataset){TRS.ev=t.value;return renderAcP()}if('sws' in t.dataset){ACSEL.sw=t.value;return renderAcP()}if('h2t' in t.dataset){ACSEL.h2t=t.checked;return renderAcP()}if('pft' in t.dataset){ACSEL.pft=clamp(+t.value||.95,.5,1);return renderAcP()}});
 $('prop').addEventListener('pointerdown',e=>{if(e.target.matches('input.rng'))push()});
 $('prop').addEventListener('input',e=>{const t=e.target;if(!t.matches('input.rng'))return;const c=sel&&byId(sel.id);if(!c)return;const lo=+t.dataset.lo,hi=+t.dataset.hi,v=+(lo*(hi/lo)**(t.value/1000)).toPrecision(3);c.q[t.dataset.ak]=v;const o=$('prop').querySelector(`output[data-ko="${t.dataset.ak}"]`);if(o)o.textContent=fq(v);if(running)solve();render();status();readings()});
 $('prop').addEventListener('change',e=>{if(e.target.matches('input.rng')){save();props()}});
