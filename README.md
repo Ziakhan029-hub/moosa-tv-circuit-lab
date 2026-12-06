@@ -88,4 +88,4 @@ It is a single file. Open `index.html` in a browser, or serve the folder:
 python3 -m http.server
 ```
 
-Circuits are saved in the browser's local storage. A link can open a mode directly: add `?mode=basic`, `?mode=ac` or `?mode=adv`.
+Circuits are saved in the browser's local storage. A link can open a mode directly: add `?mode=basic`, `?mode=ac` or `?mode=adv`, or `?drone=1` to open the Drone Lab.

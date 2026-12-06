@@ -2601,6 +2601,8 @@ addEventListener('keyup',e=>{KEYS[e.key.toLowerCase()]=0});
 const simDirty=()=>{if(S&&S.dirty&&S.ground&&!S.crash){S.dead=1;simNew()}};setInterval(()=>{if(!el.hidden&&DR.tab==='fly')simDirty()},500);
 $('dronb').addEventListener('click',()=>{$('menu').hidden=true;open(true)});$('dcard').addEventListener('click',()=>open(true));
 globalThis.DRT={get DR(){return DR},set DR(v){DR=v},calc,issues,asmOK,asm0,simNew,step,missionTick,angles,get S(){return S},dcompile,tunables,TUNE,MIS,CODE0,wSS,mm,setGF:v=>GF=v};
+try{if(new URLSearchParams(location.search).get('drone')){if(curMode()!=='basic')setMode('basic');open(true)}}catch(e){}
+
 })();
 
 }
