@@ -248,6 +248,78 @@ input.rng{width:100%;margin:6px 0 4px}
  #trayx{display:block}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.side{transition:none}}
+/* Drone Lab */
+body.adv #dronb,body.acm #dronb,body.adv #dcard,body.acm #dcard{display:none!important}
+.dcard{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;margin:0 0 12px;cursor:pointer;font:inherit;color:var(--ink)}
+.dcard:hover{border-color:var(--sink)}.dcard svg{flex:none;width:40px;height:40px}.dcard b{display:block;font-size:15px}.dcard small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
+.drone{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;color:var(--ink)}
+.drone[hidden]{display:none}
+.dl-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.dl-ttl{font-size:18px;font-weight:800;margin-right:auto}
+.dl-back,.dl-mb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}
+.dl-mb{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.dl-body{flex:1;min-height:0;overflow:auto;padding:14px}
+.dl-mis{position:absolute;top:64px;right:12px;width:360px;max-height:calc(100% - 76px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:3}
+.dl-mis[hidden]{display:none}.dl-mis h2{font-size:18px;margin:12px 0 4px}.dl-mis p{font-size:14px;line-height:1.45;margin:0 0 10px}
+.dl-mis .mrow b{display:block;font-size:14px}.dl-mis .mrow small{color:var(--mut);font-size:12.5px}.dl-mis .mrow.on{border-color:var(--ink)}.dl-ml .mrow{margin-top:6px;padding:7px 10px}
+.drone h3{font-size:15px;margin:0 0 8px}
+.dl-parts{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.dl-cats section{margin-bottom:16px}
+.dl-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.dl-opt{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:10px;cursor:pointer;font:inherit;color:var(--ink)}
+.dl-opt b{font-size:14px}.dl-opt small{color:var(--mut);font-size:12.5px;line-height:1.35}.dl-opt em{font-style:normal;font-size:12px;font-weight:700;color:var(--mut);margin-top:auto}
+.dl-opt[aria-pressed=true]{border:2px solid var(--acc);padding:9px;background:color-mix(in srgb,var(--acc) 8%,var(--panel))}
+.dl-sum{position:sticky;top:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dl-sum p{font-size:13.5px}
+.mlive>div{display:flex;justify-content:space-between;gap:10px}.mlive>div span{color:var(--mut)}.mlive>div b{text-align:right}
+.dl-bad{color:#d23c3c}
+.dl-tw{position:relative;display:flex;justify-content:space-between;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px 14px;margin-bottom:10px;overflow:hidden}
+.dl-tw span{font-size:13px;color:var(--mut)}.dl-tw b{font-size:24px}.dl-tw i{position:absolute;left:0;bottom:0;height:5px}
+.dl-how{font-size:13.5px;color:var(--mut);margin:6px 0 10px}.dl-how summary{cursor:pointer;font-weight:700;color:var(--ink)}.dl-how p{margin:6px 0 0;line-height:1.45}
+.dl-asm{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.dl-draw{display:grid;gap:12px}.dl-draw svg{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#dlsvg{max-height:58vh}.dl-draw .dl-wire{max-height:36vh}
+.dl-steps{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dl-steps ol{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:3px;counter-reset:s}
+.dl-steps li button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:5px 6px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px;color:var(--mut)}
+.dl-steps li button::before{counter-increment:s;content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;box-sizing:border-box}
+.dl-steps li.ok button::before{content:'✓';background:var(--go);border-color:var(--go);color:#fff}
+.dl-steps li.cur button{background:var(--bg);color:var(--ink);font-weight:700}
+.dl-step{border-top:1px solid var(--line);padding-top:12px;margin-bottom:12px}.dl-step p{font-size:14px;line-height:1.45;margin:0 0 10px}
+.dl-arms{display:grid;gap:6px;margin-bottom:10px}
+.dl-arm{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dl-arm>span{width:96px;font-weight:800;font-size:14px}.dl-arm>span small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.dl-arm button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:32px;padding:0 10px;font-weight:700;cursor:pointer;font-size:13px}
+.dl-arm button[aria-pressed=true],.dl-step .macts button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel))}
+.dl-arm select{min-height:32px}.dl-dir{font-size:13px;min-width:34px}
+.dl-pre{margin:10px 0}.dl-pre p{margin:6px 0 0}
+.dl-spin{animation:dlspin .35s linear infinite}.dl-spin.ccw{animation-direction:reverse}
+@keyframes dlspin{to{transform:rotate(360deg)}}
+.dl-code{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;height:100%}
+#dlcode{width:100%;min-height:60vh;height:100%;box-sizing:border-box;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:none;tab-size:2}
+.dl-ref{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto}
+.dl-ref #dlcerr{margin:10px 0}.dl-api{padding-left:18px;font-size:13px;line-height:1.5;margin:0 0 10px}.dl-api code,.dl-ref code{font-size:12px}
+.dl-fly{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;height:100%}
+.dl-view{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:420px;touch-action:none}
+#dlcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dl-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.dl-hud span{background:rgba(20,20,22,.62);color:#fff;border-radius:7px;padding:4px 8px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.dl-hud span.on{background:#1e9e47}
+.dl-stick{position:absolute;bottom:12px;width:120px;height:120px;border-radius:50%;background:rgba(20,20,22,.28);border:2px solid rgba(255,255,255,.55);touch-action:none;cursor:grab}
+.dl-stick[data-st=l]{left:12px}.dl-stick[data-st=r]{right:12px}
+.dl-stick i{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);left:50%;top:50%;pointer-events:none}
+.dl-stick span{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:10.5px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;margin-top:-16px;pointer-events:none}
+.dl-crash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,86%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);text-align:center}
+.dl-crash[hidden]{display:none}.dl-crash b{font-size:18px}.dl-crash p{font-size:14px;margin:8px 0}.dl-crash .alert{text-align:left}
+.dl-crash button,.dl-side .macts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;min-height:36px;padding:0 14px;font-weight:700;cursor:pointer}
+.dl-crash button.pri{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.dl-side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto}
+.dl-side .ptabs{margin:10px 0 0}
+.dl-side .mlive{margin-top:10px;font-variant-numeric:tabular-nums}
+.dl-gr{width:100%;height:110px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:block;margin-bottom:8px}
+.dl-tl{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}
+.dl-ser{background:#111;color:#cfe;font:12px/1.4 ui-monospace,Menlo,monospace;border-radius:9px;padding:8px;height:90px;overflow:auto;margin:4px 0 10px;white-space:pre-wrap}
+@media(max-width:900px){.dl-parts,.dl-asm,.dl-code,.dl-fly{grid-template-columns:1fr}.dl-sum{position:static}.dl-view{min-height:58svh}#dlcode{min-height:50svh}.dl-mis{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:55svh}}
+@media(max-width:700px){.dl-top{padding:8px}.dl-tabs{order:3;width:100%;display:flex}.dl-tabs button{flex:1;padding:0 4px;font-size:13px}.dl-body{padding:8px}.dl-stick{width:104px;height:104px}}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs">
@@ -290,6 +362,7 @@ input.rng{width:100%;margin:6px 0 4px}
         <button class="tool" id="tidy" type="button" hidden title="Auto-arrange schematic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg>Arrange</button>
         <span class="sp"></span>
         <span class="badge" id="badge"><i></i>Simulating <b id="timer">00:00</b></span>
+        <button class="tool keep" id="dronb" type="button" title="Drone Lab: parts, assembly, code, flying"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7.5 7.5l3 3M16.5 7.5l-3 3M7.5 16.5l3-3M16.5 16.5l-3-3"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg><span class="lbl">Drone Lab</span></button>
         <button class="tool keep" id="misb" type="button" title="Missions: power station to your home" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="lbl">Missions</span></button>
         <button class="tool keep" id="advb" type="button" title="Power system study" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl">Study</span></button>
         <button class="tool keep" id="acb" type="button" title="Instruments: scope, phasors, power, sweep, maths" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M5 12c2-5 4-5 5 0s3 5 5 0 3-5 4 0"/></svg><span class="lbl">Instruments</span></button>
@@ -322,6 +395,7 @@ input.rng{width:100%;margin:6px 0 4px}
     </section>
     <aside class="side" id="side">
       <button class="x mob" id="trayx" type="button" aria-label="Close parts">×</button>
+      <button type="button" class="dcard" id="dcard"><svg viewBox="0 0 48 48" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"><path d="M14 14l20 20M34 14L14 34"/><rect x="19" y="19" width="10" height="10" rx="2" fill="var(--acc)" stroke="none"/><ellipse cx="11" cy="11" rx="9" ry="3"/><ellipse cx="37" cy="11" rx="9" ry="3"/><ellipse cx="11" cy="37" rx="9" ry="3"/><ellipse cx="37" cy="37" rx="9" ry="3"/></svg><span><b>Drone Lab</b><small>Choose parts, build a quadcopter, write its flight code and fly it.</small></span></button>
       <h2>Components</h2>
       <p>Drag onto the workbench, or click to add.</p>
       <input class="num srch" id="q" type="search" placeholder="Search parts" aria-label="Search parts">
@@ -1896,7 +1970,7 @@ $('vbb').addEventListener('click',()=>setView('bb'));$('vsch').addEventListener(
 $('zi').addEventListener('click',()=>zoom(1/1.25));$('zo').addEventListener('click',()=>zoom(1.25));$('zf').addEventListener('click',fitView);
 $('fab').addEventListener('click',()=>{$('menu').hidden=true;$('side').classList.toggle('open')});
 $('trayx').addEventListener('click',()=>$('side').classList.remove('open'));
-function buildMenu(){$('menu').innerHTML=[['misb',ADV?'Exercises':ACM?'AC labs':'Missions: power grid']].concat(ADV?[['advb','Power system study']]:ACM?[['acb','Instruments']]:[]).concat([['mbasic','Basic mode'],['mac','AC circuits mode'],['madv','Advanced mode (EE)']].filter(([id])=>id!==({basic:'mbasic',ac:'mac',adv:'madv'})[curMode()])).concat([['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']]).concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">'+(ADV?'Networks':ACM?'Circuits':'Examples')+'</div>'+(ADV?EXA:ACM?EXC:EX).map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
+function buildMenu(){$('menu').innerHTML=[['misb',ADV?'Exercises':ACM?'AC labs':'Missions: power grid']].concat(ADV?[['advb','Power system study']]:ACM?[['acb','Instruments']]:[['dronb','Drone Lab']]).concat([['mbasic','Basic mode'],['mac','AC circuits mode'],['madv','Advanced mode (EE)']].filter(([id])=>id!==({basic:'mbasic',ac:'mac',adv:'madv'})[curMode()])).concat([['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']]).concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">'+(ADV?'Networks':ACM?'Circuits':'Examples')+'</div>'+(ADV?EXA:ACM?EXC:EX).map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
 $('more').addEventListener('click',()=>{const m=$('menu');if(m.hidden)buildMenu();m.hidden=!m.hidden;$('more').setAttribute('aria-expanded',!m.hidden);$('side').classList.remove('open')});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('menu').hidden=true;$('more').setAttribute('aria-expanded','false');if(b.dataset.m)$(b.dataset.m).click();else loadEx(+b.dataset.x)});
 
@@ -2175,6 +2249,360 @@ const ro=new ResizeObserver(()=>setVB());ro.observe(sv);
 
 let MODE0=null;try{MODE0=localStorage.getItem('circuitlab-mode')}catch(e){}try{const u=new URLSearchParams(location.search).get('mode');if(['basic','ac','adv'].includes(u))MODE0=u}catch(e){}
 setMode(MODE0==='adv'||MODE0==='ac'?MODE0:'basic',true);
+
+/* ================= DRONE LAB: parts, assembly, Arduino flight code, 3D flight physics ================= */
+(()=>{
+const G=9.81,RHO=1.225,ARM=['front-left','front-right','rear-right','rear-left'],ARMS=['FL','FR','RR','RL'],WANT=['CW','CCW','CW','CCW'];
+const PARTS={
+ frame:{lab:'Frame',o:{f250:{n:'250 mm racing frame',s:'Carbon fibre. Takes 5–6" props.',m:110,wb:250,maxP:6},f450:{n:'F450 frame',s:'450 mm, glass fibre, built-in power board. The classic university build.',m:282,wb:450,maxP:10},f650:{n:'650 mm carbon frame',s:'For 13" props and heavy payloads.',m:480,wb:650,maxP:15}}},
+ motor:{lab:'Motors (×4)',o:{m2306:{n:'2306 2450KV',s:'Racing motor: very fast, power-hungry.',m:32,kv:2450,rm:.06,i0:1,imax:40,tau:.015},m2205:{n:'2205 2300KV',s:'Freestyle motor.',m:28,kv:2300,rm:.09,i0:.8,imax:30,tau:.016},m2212:{n:'2212 920KV',s:'The standard F450 motor: efficient with 10" props.',m:56,kv:920,rm:.12,i0:.5,imax:18,tau:.03},m3508:{n:'3508 580KV',s:'Heavy-lift motor for big props.',m:98,kv:580,rm:.1,i0:.4,imax:25,tau:.05}}},
+ prop:{lab:'Propellers (×4)',o:{p5043:{n:'5×4.3"',s:'5" diameter, 4.3" pitch.',m:4,d:5,p:4.3},p6040:{n:'6×4"',s:'6" diameter, 4" pitch.',m:6,d:6,p:4},p1045:{n:'10×4.5"',s:'10" diameter, 4.5" pitch. Slow and efficient.',m:14,d:10,p:4.5},p1344:{n:'13×4.4"',s:'13" carbon props for heavy lift.',m:24,d:13,p:4.4}}},
+ esc:{lab:'ESCs (×4)',o:{e20:{n:'20 A ESC',s:'Electronic speed controller, 20 A continuous.',m:9,a:20},e30:{n:'30 A ESC',s:'30 A continuous, with a 5 V BEC.',m:12,a:30},e45:{n:'45 A ESC',s:'45 A continuous, racing grade.',m:16,a:45}}},
+ bat:{lab:'Battery (LiPo)',o:{b3s1300:{n:'3S 1300 mAh 75C',s:'11.1 V, light racing pack.',m:110,cells:3,cap:1300,c:75},b4s1500:{n:'4S 1500 mAh 100C',s:'14.8 V racing pack.',m:185,cells:4,cap:1500,c:100},b3s2200:{n:'3S 2200 mAh 30C',s:'11.1 V, the usual F450 pack.',m:185,cells:3,cap:2200,c:30},b3s5200:{n:'3S 5200 mAh 25C',s:'11.1 V long-flight pack.',m:410,cells:3,cap:5200,c:25},b4s5000:{n:'4S 5000 mAh 25C',s:'14.8 V for heavy lift.',m:520,cells:4,cap:5000,c:25}}},
+ fc:{lab:'Flight controller',o:{nano:{n:'Arduino Nano + MPU-6050',s:'Runs your Arduino code at 250 Hz. Gyro and accelerometer, no barometer.',m:10,hz:250,pins:['D3','D9','D10','D11'],rx:'D2'},uno:{n:'Arduino Uno + MPU-6050',s:'Same chip as the Nano, but the board is 68 × 53 mm.',m:30,hz:250,big:1,pins:['D3','D9','D10','D11'],rx:'D2'},f4:{n:'F4 flight controller (STM32)',s:'Arduino-compatible, runs at 1 kHz, barometer on board.',m:8,hz:1000,baro:1,pins:['M1','M2','M3','M4'],rx:'RX1'}}},
+ rx:{lab:'Receiver',o:{fs:{n:'FlySky FS-iA6B',s:'6-channel 2.4 GHz receiver (iBus).',m:15},elrs:{n:'ExpressLRS nano',s:'Long-range, low-latency receiver.',m:2}}}};
+const EXTRA={baro:{n:'BMP280 barometer',s:'Measures altitude from air pressure.',m:2},gps:{n:'BN-880 GPS + compass',s:'Position over the ground.',m:12},cam:{n:'FPV camera + video transmitter',s:'Live video for the pilot.',m:18}};
+const DEF=()=>({parts:{frame:'f450',motor:'m2205',prop:'p5043',esc:'e20',bat:'b3s1300',fc:'nano',rx:'fs'},ext:{baro:1,gps:0,cam:0},pay:0,asm:asm0(),code:CODE0,tab:'parts',mi:0,done:[],wind:0,view:'chase'});
+const asm0=()=>({mot:[0,0,0,0],esc:[0,0,0,0],fc:0,fcRot:0,out:[0,0,0,0],rx:0,dir:['CW','CW','CW','CW'],tested:[0,0,0,0],prop:[null,null,null,null],bat:0,batPos:0});
+const asmOK=()=>({mot:[1,1,1,1],esc:[1,1,1,1],fc:1,fcRot:0,out:[1,2,3,4],rx:2,dir:WANT.slice(),tested:[1,1,1,1],prop:WANT.slice(),bat:1,batPos:0});
+const CODE0=`// Drone Lab flight controller: angle (self-level) mode for a quad X
+//
+//   M1 front-left (CW)     M2 front-right (CCW)
+//   M4 rear-left (CCW)     M3 rear-right (CW)
+//
+// ROLL + = right side down, PITCH + = nose down, YAW + = nose turns right.
+// Sticks (readRC) and motors (writeMotor) use 1000-2000 microseconds.
+
+float ANGLE_P = 4.0;    // deg/s of rotation asked for per degree of angle error
+float RATE_P = 0.5;     // motor microseconds per deg/s of rate error
+float RATE_I = 0.3;
+float RATE_D = 0.008;
+float YAW_P = 1.5;
+
+float iRoll = 0, iPitch = 0;
+float lastRoll = 0, lastPitch = 0;
+unsigned long lastTime = 0;
+
+void setup() {
+  Serial.begin(115200);
+  for (int m = 1; m <= 4; m++) writeMotor(m, 1000);   // all motors stopped
+  Serial.println("Flight controller ready");
+  lastTime = micros();
+}
+
+void loop() {
+  unsigned long now = micros();
+  float dt = (now - lastTime) / 1000000.0;
+  lastTime = now;
+
+  // 1. Read the pilot's sticks
+  int throttle = readRC(THROTTLE);
+  bool armed = readRC(AUX1) > 1500;
+  float wantRoll = (readRC(ROLL) - 1500) / 500.0 * 30;    // up to 30 degrees
+  float wantPitch = (readRC(PITCH) - 1500) / 500.0 * 30;
+  float wantYaw = (readRC(YAW) - 1500) / 500.0 * 180;     // deg/s
+
+  if (!armed || throttle < 1050) {   // disarmed or throttle down: motors off
+    for (int m = 1; m <= 4; m++) writeMotor(m, 1000);
+    iRoll = 0;
+    iPitch = 0;
+    return;
+  }
+
+  // 2. Outer loop: angle error -> how fast to rotate
+  float rateRoll = ANGLE_P * (wantRoll - readAngle(ROLL));
+  float ratePitch = ANGLE_P * (wantPitch - readAngle(PITCH));
+
+  // 3. Inner loop: PID on the gyro rates
+  float eRoll = rateRoll - readGyro(ROLL);
+  float ePitch = ratePitch - readGyro(PITCH);
+  float eYaw = wantYaw - readGyro(YAW);
+  iRoll = constrain(iRoll + eRoll * dt, -200, 200);
+  iPitch = constrain(iPitch + ePitch * dt, -200, 200);
+  float r = RATE_P * eRoll + RATE_I * iRoll + RATE_D * (eRoll - lastRoll) / dt;
+  float p = RATE_P * ePitch + RATE_I * iPitch + RATE_D * (ePitch - lastPitch) / dt;
+  float y = YAW_P * eYaw;
+  lastRoll = eRoll;
+  lastPitch = ePitch;
+
+  // 4. Mixer: share the corrections between the four motors
+  writeMotor(1, throttle + r - p - y);   // front-left, CW
+  writeMotor(2, throttle - r - p + y);   // front-right, CCW
+  writeMotor(3, throttle - r + p - y);   // rear-right, CW
+  writeMotor(4, throttle + r + p + y);   // rear-left, CCW
+}
+`;
+let DR;try{DR=JSON.parse(localStorage.getItem('circuitlab-drone1'))}catch(e){}if(!DR||!DR.parts)DR=DEF();DR=Object.assign(DEF(),DR);
+const dsave=()=>{try{localStorage.setItem('circuitlab-drone1',JSON.stringify(DR))}catch(e){}};
+const P=k=>PARTS[k].o[DR.parts[k]];
+
+/* ---------- motor + propeller model (brushless DC motor driving a fixed-pitch prop) ---------- */
+function mm(m,p){const D=p.d*.0254,r=p.p/p.d,CT=.05+.07*r,CP=.01+.04*r;return{kT:CT*RHO*D**4/(4*Math.PI**2),kQ:CP*RHO*D**5/(8*Math.PI**3),Kt:60/(2*Math.PI*m.kv),Rm:m.rm,I0:m.i0}}
+function wSS(M,u){if(u<=0)return 0;const a=M.kQ,b=M.Kt*M.Kt/M.Rm,c=-M.Kt*(u/M.Rm-M.I0);if(c>=0)return 0;return(-b+Math.sqrt(b*b-4*a*c))/(2*a)}
+const ocv=s=>s<=0?3.0:s<.1?3.0+6*s:3.6+.6*s;
+function calc(){const F=P('frame'),Mo=P('motor'),Pr=P('prop'),E=P('esc'),B=P('bat'),FC=P('fc'),RX=P('rx'),ex=Object.keys(EXTRA).filter(k=>DR.ext[k]);
+ const mass=(F.m+4*(Mo.m+Pr.m+E.m)+B.m+FC.m+RX.m+ex.reduce((t,k)=>t+EXTRA[k].m,0)+(+DR.pay||0))/1000,W=mass*G,M=mm(Mo,Pr),V=B.cells*3.8,Rint=B.cells*.4/(B.c*B.cap/1000);
+ const wm=wSS(M,V),Tm=M.kT*wm*wm,Im=(V-M.Kt*wm)/M.Rm,TW=4*Tm/W,wh=Math.sqrt(W/(4*M.kT)),Ih=M.kQ*wh*wh/M.Kt+M.I0,uh=M.Kt*wh+M.Rm*Ih,thr=uh/V,Ibh=4*Ih*thr/.9+.3,ft=.8*B.cap/1000/Ibh*60,Imax=4*Im/.9+.5,Ibat=B.c*B.cap/1000;
+ const is=[],chk=(sev,t)=>is.push({sev,t});
+ if(Pr.d>F.maxP)chk('bad',`${Pr.n} props are too big for the ${F.n} (largest ${F.maxP}"): the blades would hit each other.`);
+ if(Pr.d<F.maxP-4)chk('warn',`${Pr.n} props on a ${F.wb} mm frame are small: it will be inefficient.`);
+ if(TW<1.2)chk('bad',`Thrust-to-weight is only ${TW.toFixed(2)}: it cannot lift off safely (you need at least 2).`);else if(TW<2)chk('warn',`Thrust-to-weight ${TW.toFixed(2)} is low: sluggish, with no reserve for wind.`);
+ if(Im>E.a*1.2)chk('bad',`Each motor draws ${Im.toFixed(1)} A at full throttle, but the ESCs are rated ${E.a} A: they will burn out.`);else if(Im>E.a)chk('warn',`Full-throttle current ${Im.toFixed(1)} A is just above the ${E.a} A ESC rating.`);
+ if(Im>Mo.imax*1.2)chk('bad',`${Mo.n} motors are rated ${Mo.imax} A but would draw ${Im.toFixed(1)} A with these props: they overheat. Use smaller props or a lower KV.`);
+ if(Imax>Ibat*1.05)chk('bad',`At full throttle the battery must give ${Imax.toFixed(0)} A, but ${B.n} is good for ${Ibat.toFixed(0)} A (${B.c}C × ${B.cap/1000} Ah).`);
+ if(thr>.8)chk('bad',`Hover needs ${Math.round(thr*100)}% throttle: no room left to steer.`);
+ if(FC.big&&F.wb<300)chk('bad','An Arduino Uno (68 × 53 mm) does not fit on a 250 mm frame stack. Use a Nano or an F4 board.');
+ if(Mo.kv*V>40000)chk('warn',`${Mo.n} at ${B.cells}S spins near ${Math.round(Mo.kv*V/1000)}k rpm unloaded: very hard on the bearings.`);
+ return{mass,W,M,V,Tm,Im,TW,thr,Ibh,ft,Imax,Ibat,Rint,is,F,Mo,Pr,E,B,FC,RX,baro:!!(FC.baro||DR.ext.baro),gps:!!DR.ext.gps}}
+function issues(){const A=DR.asm,c=calc(),is=c.is.filter(x=>x.sev==='bad').map(x=>({...x,k:'parts'})),add=(t,sev='bad')=>is.push({sev,t,k:'asm'});
+ for(let i=0;i<4;i++){if(!A.mot[i])add(`No motor on the ${ARM[i]} arm.`);else if(!A.esc[i])add(`The ${ARM[i]} motor has no ESC connected.`)}
+ if(!A.fc)add('The flight controller is not mounted.');else if(A.fcRot)add(`The flight controller's arrow points ${A.fcRot===180?'backwards':A.fcRot===90?'to the right':'to the left'}: it thinks a different side is the front, so it corrects the wrong way.`);
+ A.out.forEach((o,i)=>{if(!o)add(`The ${ARM[i]} ESC signal wire is not connected.`);else if(o!==i+1)add(`The ${ARM[i]} ESC is wired to output M${o}, but the code drives M${o} as the ${ARM[o-1]} motor.`)});
+ if(A.rx<2)add(A.rx?'The receiver is wired but not bound to the transmitter: no stick signals.':'The receiver is not connected.');
+ A.dir.forEach((d,i)=>{if(A.mot[i]&&d!==WANT[i])add(`The ${ARM[i]} motor spins ${d}; it must spin ${WANT[i]} (swap any two of its three wires).`)});
+ A.prop.forEach((p,i)=>{if(!p)add(`No propeller on the ${ARM[i]} motor.`);else if(p!==A.dir[i])add(`The ${ARM[i]} motor spins ${A.dir[i]} but has a ${p} propeller: it pushes air up, not down.`)});
+ if(!A.bat)add('The battery is not strapped on and plugged in.');else if(Math.abs(A.batPos)>1)add(`The battery sits ${Math.abs(A.batPos)} cm ${A.batPos>0?'forward':'back'}: the centre of gravity is off, so the drone leans unless the I term fights it.`,'warn');
+ return is}
+const asmDone=()=>{const A=DR.asm;return A.mot.every(Boolean)&&A.esc.every(Boolean)&&A.fc&&A.out.every(Boolean)&&A.rx===2&&A.tested.every(Boolean)&&A.prop.every(Boolean)&&A.bat};
+
+/* ---------- compile the Arduino flight code ---------- */
+const DAPI=['ROLL','PITCH','YAW','THROTTLE','AUX1','HIGH','LOW','PI','readRC','readGyro','readAngle','readAltitude','readClimbRate','readBattery','readGPS','writeMotor','millis','micros','__delay','delayMicroseconds','map','constrain','abs','min','max','pow','sqrt','sq','sin','cos','tan','atan2','round','floor','ceil','random','Serial','__T'];
+function tunables(code){const T=[];const re=/^[ \t]*float[ \t]+([A-Z][A-Z0-9_]*)[ \t]*=[ \t]*(-?\d*\.?\d+)[ \t]*;[^\n]*$/gm;let m;while((m=re.exec(code)))T.push({n:m[1],v:+m[2],line:m[0]});return T}
+function dcompile(code){const T=tunables(code);let c=code;T.forEach(t=>{c=c.replace(t.line,'');c=c.replace(new RegExp('\\b'+t.n+'\\b','g'),'__T.'+t.n)});
+ const js=transpile(c);const f=new Function('__a',`"use strict";const {${DAPI.join(',')}}=__a;\n${js}\nif(typeof setup!=='function'||typeof loop!=='function')throw new Error('the code needs both setup() and loop().');\nreturn (function*(){yield* setup();for(;;){yield* loop();yield '__L'}})();`);return{f,T}}
+const codeKey=code=>code.replace(/^([ \t]*float[ \t]+[A-Z][A-Z0-9_]*[ \t]*=[ \t]*)(-?\d*\.?\d+)/gm,'$1#');
+
+/* ---------- flight simulation ---------- */
+let S=null;const TUNE={};
+function simNew(){const c=calc(),A=DR.asm,d=c.F.wb/1000/(2*Math.SQRT2),dx=c.B.m/1000*(A.bat?A.batPos/100:0)/c.mass;
+ const r=[[d,d],[d,-d],[-d,-d],[-d,d]].map(([x,y])=>[x-dx,y]),ma=(c.Mo.m+c.Pr.m+c.E.m)/1000,mc=c.mass-4*ma,Ixx=4*ma*d*d+mc*.0012+c.F.m/1000*(c.F.wb/1000)**2/24,Izz=2*Ixx;
+ const ok=i=>A.mot[i]&&A.esc[i]&&A.out[i],peff=A.prop.map((p,i)=>!p?0:p===A.dir[i]?1:-.5),sgn=A.dir.map(x=>x==='CW'?1:-1),be=A.fcRot*Math.PI/180;
+ const B={c,r,I:[Ixx,Ixx,Izz],m:c.mass,M:c.M,tau:c.Mo.tau,ok:[0,1,2,3].map(ok),peff,sgn,out:A.out.slice(),hz:c.FC.hz,cd:.5*RHO*(c.F.wb/1000)**2*.35,half:d,
+  ff:[Math.cos(be),-Math.sin(be),0],fl:[Math.sin(be),Math.cos(be),0],Vfull:c.B.cells*4.2,cap:c.B.cap/1000,cells:c.B.cells,Rint:c.Rint,rxOK:A.rx===2&&A.fc};
+ S={B,t:0,p:[0,0,0],v:[0,0,0],R:[[0,-1,0],[1,0,0],[0,0,1]],w:[0,0,0],om:[0,0,0,0],cmd:[1000,1000,1000,1000],used:0,I:0,V:B.Vfull,ground:true,crash:null,prog:null,err:null,wait:0,fcAcc:0,ser:'',gf:[0,0,0],gf2:[0,0,0],hot:[0,0,0,0],burnt:[0,0,0,0],tip:0,hist:[],gust:[0,0,0],tq:[0,0,0],wind:[0,0,0],rc:[1500,1500,1500,1000,1000],gate:0,maxZ:0,armedSeen:0,ms:{hv:0,tl:0,ah:0,ahz:[0,0],landed:0,hovered:0,tilt:0},T:[0,0,0,0]};
+ try{const k=codeKey(DR.code),cc=dcompile(DR.code);cc.T.forEach(t=>{if(!(t.n in TUNE)||TUNE._key!==k)TUNE[t.n]=t.v});TUNE._key=k;S.prog=cc.f(api())}catch(e){S.err=String(e.message||e)}
+ return S}
+const vdot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],col=(R,j)=>[R[0][j],R[1][j],R[2][j]];
+function fcFrame(){const R=S.R,B=S.B,f=[0,1,2].map(i=>R[i][0]*B.ff[0]+R[i][1]*B.ff[1]),l=[0,1,2].map(i=>R[i][0]*B.fl[0]+R[i][1]*B.fl[1]),u=col(R,2);return{f,l,u}}
+function angles(){const{f,l,u}=fcFrame();return[Math.atan2(l[2],u[2])*180/Math.PI,Math.asin(Math.max(-1,Math.min(1,-f[2])))*180/Math.PI,(Math.atan2(f[0],f[1])*180/Math.PI+360)%360]}
+const gn=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return u-3};
+function api(){const ch=[0,1,2,3,4];return{ROLL:0,PITCH:1,YAW:2,THROTTLE:3,AUX1:4,HIGH:1,LOW:0,PI:Math.PI,
+ readRC:c=>{c=Math.trunc(c);if(!(c>=0&&c<5))throw new Error(`readRC(${c}): use ROLL, PITCH, YAW, THROTTLE or AUX1.`);return S.B.rxOK?Math.round(S.rc[c]):[1500,1500,1500,1000,1000][c]},
+ readGyro:a=>{const w=S.gf2,B=S.B,v=a===0?vdot(w,B.ff):a===1?vdot(w,B.fl):-w[2];return v*180/Math.PI+gn()*.3},
+ readAngle:a=>{const g=angles();return a===2?g[2]:g[a]+gn()*.05},
+ readAltitude:()=>S.B.c.baro?S.p[2]+gn()*.04:0,readClimbRate:()=>S.B.c.baro?S.v[2]+gn()*.05:0,readBattery:()=>S.V,readGPS:i=>S.B.c.gps?S.p[i?1:0]+gn()*.3:0,
+ writeMotor:(n,us)=>{n=Math.trunc(n);if(!(n>=1&&n<=4))throw new Error(`writeMotor(${n}): motors are numbered 1 to 4.`);S.cmd[n-1]=Math.max(1000,Math.min(2000,+us||1000))},
+ millis:()=>Math.floor(S.t*1000),micros:()=>Math.floor(S.t*1e6),__delay:ms=>({d:+ms||0}),delayMicroseconds(){},
+ map:(x,a,b,c,d)=>Math.trunc((x-a)*(d-c)/(b-a)+c),constrain:(x,a,b)=>Math.max(a,Math.min(b,x)),abs:Math.abs,min:Math.min,max:Math.max,pow:Math.pow,sqrt:Math.sqrt,sq:x=>x*x,sin:Math.sin,cos:Math.cos,tan:Math.tan,atan2:Math.atan2,round:Math.round,floor:Math.floor,ceil:Math.ceil,
+ random:(a,b)=>b===undefined?Math.floor(Math.random()*a):Math.floor(a+Math.random()*(b-a)),__T:TUNE,
+ Serial:{begin(){},print:(x,b)=>sout(fmt(x,b)),println:(x='',b)=>sout(fmt(x,b)+'\n')}}}
+const fmt=(x,b)=>typeof x==='boolean'?(x?'1':'0'):typeof x!=='number'?String(x):Number.isInteger(x)?(b===2||b===8||b===16?x.toString(b).toUpperCase():String(x)):x.toFixed(b===undefined||b>8?2:b);
+const sout=t=>{S.ser=(S.ser+t).slice(-3000)};
+function runFC(){if(!S.prog||S.err||S.t<S.wait)return;let n=0;try{for(;;){const r=S.prog.next();if(r.done){S.err='The program stopped.';break}const y=r.value;if(y==='__L')break;if(y&&y.d!==undefined){S.wait=S.t+y.d/1000;break}if(++n>200000){S.err='loop() never finishes: is there an endless while loop?';break}}}catch(e){S.err=String(e.message||e)}if(S.err)S.cmd=[1000,1000,1000,1000]}
+let GF=.0035;const WIND=[[0,0,0],[2,.6,.15],[4,2.5,.5]];
+function step(dt){const B=S.B;S.t+=dt;
+ S.fcAcc+=dt;while(S.fcAcc>=1/B.hz){S.fcAcc-=1/B.hz;runFC()}
+ const T=[0,0,0,0];let I=.3,tz=0;
+ for(let i=0;i<4;i++){let u=0,du=0;if(!S.crash&&!S.burnt[i]&&B.ok[i]){du=Math.max(0,Math.min(1,(S.cmd[B.out[i]-1]-1000)/1000));u=du*S.V}
+  const wt=wSS(B.M,u);S.om[i]+=(wt-S.om[i])*Math.min(1,dt/B.tau);const w=S.om[i],Im=u>0?Math.max(0,(u-B.M.Kt*w)/B.M.Rm):0;I+=Im*du/.9;
+  if(Im>B.c.E.a*1.3)S.hot[i]+=dt;else S.hot[i]=Math.max(0,S.hot[i]-dt*.3);if(S.hot[i]>1.5&&!S.burnt[i]){S.burnt[i]=1;sout(`!! ESC on the ${ARM[i]} arm burnt out (${Im.toFixed(0)} A > ${B.c.E.a} A rating)\n`)}
+  T[i]=B.M.kT*w*w*B.peff[i];tz+=B.sgn[i]*B.M.kQ*w*w}
+ S.T=T;S.used+=I*dt/3600;const soc=Math.max(0,1-S.used/B.cap);S.I=I;S.V=Math.max(0,B.cells*ocv(soc)-I*B.Rint);
+ const wl=WIND[DR.mi===3?2:DR.wind];for(let k=0;k<3;k++){S.gust[k]+=(-S.gust[k]*.8*dt)+wl[1]*Math.sqrt(1.6*dt)*gn();S.tq[k]+=(-S.tq[k]*4*dt)+wl[2]*Math.sqrt(8*dt)*gn()}
+ S.wind=[wl[0]*.8+S.gust[0],wl[0]*.6+S.gust[1],S.gust[2]*.3];
+ const R=S.R,up=col(R,2),Ft=T[0]+T[1]+T[2]+T[3],vr=[0,1,2].map(k=>S.v[k]-S.wind[k]),sp=Math.hypot(...vr),F=[0,1,2].map(k=>up[k]*Ft-B.cd*sp*vr[k]);F[2]-=B.m*G;
+ const tq=[0,0,tz];for(let i=0;i<4;i++){tq[0]+=B.r[i][1]*T[i];tq[1]-=B.r[i][0]*T[i]}for(let k=0;k<3;k++)tq[k]+=B.I[k]*(S.tq[k]*(k===2?2:12)-.4*S.w[k]);
+ if(S.ground){if(!S.crash&&Ft>.2*B.m*G&&(Math.abs(tq[0])>.5*B.m*G*B.half||Math.abs(tq[1])>.5*B.m*G*B.half)){S.tip+=dt;if(S.tip>.08)return crash('It flipped over on take-off: one side pushes much harder than the other.')}else S.tip=0;
+  if(F[2]<=0||S.crash){S.v=[0,0,0];S.w=[0,0,0];return hist()}S.ground=false}
+ const Iw=[0,1,2].map(k=>B.I[k]*S.w[k]),w=S.w,cr=[w[1]*Iw[2]-w[2]*Iw[1],w[2]*Iw[0]-w[0]*Iw[2],w[0]*Iw[1]-w[1]*Iw[0]];
+ for(let k=0;k<3;k++){S.w[k]+=(tq[k]-cr[k])/B.I[k]*dt;S.v[k]+=F[k]/B.m*dt;S.p[k]+=S.v[k]*dt}
+ for(let k=0;k<3;k++){S.gf[k]+=(S.w[k]-S.gf[k])*dt/GF;S.gf2[k]+=(S.gf[k]-S.gf2[k])*dt/GF}
+ const[a,b,c]=S.w.map(x=>x*dt),Rn=R.map(row=>[row[0]+row[1]*c-row[2]*b,row[1]-row[0]*c+row[2]*a,row[2]+row[0]*b-row[1]*a]);
+ let x=col(Rn,0),y=col(Rn,1);const nx=Math.hypot(...x);x=x.map(v=>v/nx);const d=vdot(x,y);y=y.map((v,k)=>v-d*x[k]);const ny=Math.hypot(...y);y=y.map(v=>v/ny);const z=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+ S.R=[[x[0],y[0],z[0]],[x[1],y[1],z[1]],[x[2],y[2],z[2]]];S.maxZ=Math.max(S.maxZ,S.p[2]);
+ if(S.p[2]<=0){S.p[2]=0;const tilt=Math.acos(Math.max(-1,Math.min(1,S.R[2][2])))*180/Math.PI,vz=-S.v[2],vh=Math.hypot(S.v[0],S.v[1]);
+  if(vz>2.5||vh>4||tilt>35)return crash(tilt>90?'It hit the ground upside down.':vz>2.5?`It hit the ground at ${vz.toFixed(1)} m/s.`:vh>4?`It hit the ground sliding sideways at ${vh.toFixed(1)} m/s.`:`It landed tilted ${tilt.toFixed(0)}° and tipped over.`);
+  const h=Math.atan2(S.R[1][0],S.R[0][0]);S.R=[[Math.cos(h),-Math.sin(h),0],[Math.sin(h),Math.cos(h),0],[0,0,1]];S.v=[0,0,0];S.w=[0,0,0];S.ground=true;if(S.maxZ>.5)S.ms.landed=1}
+ if(Math.abs(S.p[0])>80||Math.abs(S.p[1])>80||S.p[2]>120)return crash('It flew out of range: the transmitter lost contact (fly-away).');
+ hist()}
+function hist(){if(Math.floor(S.t*50)!==Math.floor((S.t-.001)*50)){const g=angles();S.hist.push([S.t,g[0],g[1],S.p[2],(S.rc[0]-1500)/500*30,(S.rc[1]-1500)/500*30]);if(S.hist.length>400)S.hist.shift()}}
+function crash(why){if(S.crash)return;const is=issues().filter(x=>x.k==='asm'&&x.sev==='bad');S.crash={why,cause:is.length?is[0].t:S.err?'The flight code stopped: '+S.err:null};S.v=[0,0,0];S.w=[0,0,0];S.cmd=[1000,1000,1000,1000];S.om=[0,0,0,0]}
+const GATES=[[0,10,2],[7,18,3],[0,26,2.2]],PAD=[0,32];
+function missionTick(dt){const m=S.ms,z=S.p[2],g=angles(),air=!S.ground&&!S.crash;if(S.rc[4]>1500)S.armedSeen=1;
+ if(air&&z>=1&&z<=3)m.hv+=dt;else m.hv=0;if(m.hv>=5)m.hovered=1;
+ if(air&&z>1&&Math.abs(g[0])<5&&Math.abs(g[1])<5)m.tl+=dt;else m.tl=0;if(m.tl>=10)m.tilt=1;
+ if(S.gate<3){const[gx,gy,gz]=GATES[S.gate],py=S.p[1]-S.v[1]*dt;if(py<gy&&S.p[1]>=gy&&Math.hypot(S.p[0]-gx,S.p[2]-gz)<1.3)S.gate++}
+ if(S.gate===3&&S.ground&&!S.crash&&Math.hypot(S.p[0]-PAD[0],S.p[1]-PAD[1])<1.5)S.padOK=1;
+ if(air&&z>1&&Math.abs(S.rc[3]-1500)<=50){if(!m.ah){m.ahz=[z,z]}m.ah+=dt;m.ahz=[Math.min(m.ahz[0],z),Math.max(m.ahz[1],z)];if(m.ahz[1]-m.ahz[0]>.3){m.ah=0;m.ahz=[z,z]}if(m.ah>=10)m.alt=1}else m.ah=0}
+
+/* ---------- missions ---------- */
+const MIS=[
+ {n:'Choose the parts',k:'Thrust, current and flight time.',s:'Your team needs a quadcopter that lifts itself easily and flies long enough for a demo. Pick the frame, motors, propellers, ESCs, battery and flight controller in the Parts tab.',
+  goals:[['Thrust-to-weight ratio between 2 and 6',()=>{const c=calc();return c.TW>=2&&c.TW<=6}],['Hover flight time of 8 minutes or more',()=>calc().ft>=8],['No red warnings',()=>!calc().is.some(x=>x.sev==='bad')]],
+  hint:'Big, slow props (10") on low-KV motors (920KV) are efficient and give long flights. Small props on high-KV motors give huge thrust but empty the battery fast. Keep the full-throttle current per motor below the ESC rating.',done:'Thrust-to-weight around 2–3 is right for a camera or survey drone; racers use 6–10. Flight time comes from battery capacity ÷ hover current, so efficiency at hover matters more than top thrust.'},
+ {n:'Assemble and wire it',k:'Motor directions, props, ESC wiring.',s:'Build the drone in the Assembly tab, step by step. Then press "Pre-flight check".',
+  goals:[['All 8 assembly steps done',()=>asmDone()],['Pre-flight check passes',()=>!issues().some(x=>x.sev==='bad')],['Battery centred within 1 cm',()=>Math.abs(DR.asm.batPos)<=1]],
+  hint:'Seen from above: front-left and rear-right spin clockwise, front-right and rear-left anticlockwise. Motors spin clockwise out of the box; swap any two of the three motor wires to reverse one. Each prop must match its motor\'s direction. ESC signal wires: front-left → M1, front-right → M2, rear-right → M3, rear-left → M4.',done:'Opposite corners spin the same way so their twisting forces (torque) cancel. To turn (yaw), the flight controller speeds up one diagonal pair and slows the other.'},
+ {n:'First hover',k:'Arm, take off, hold, land.',s:'Go to Fly. Arm with the switch (or Space), raise the throttle slowly (W) until it lifts, and hold it between 1 and 3 m.',
+  goals:[['Arm the drone',()=>S&&S.armedSeen],['Hold between 1 and 3 m for 5 seconds',()=>S&&S.ms.hovered],['Land gently',()=>S&&S.ms.hovered&&S.ms.landed&&!S.crash]],
+  hint:'Hover needs about '+'the throttle shown under "Hover" in the Parts tab. Raise it slowly; the drone climbs while you are above hover throttle and sinks below it. To land, lower the throttle a little at a time.',done:'Throttle controls vertical speed, not height: at hover throttle the thrust equals the weight. The flight controller keeps it level 250 to 1000 times a second.'},
+ {n:'Tune the PID in a gusty wind',k:'Proportional, integral, derivative.',s:'Gusty wind is on. Hover above 1 m and keep roll and pitch within ±5° for 10 seconds. Use the tuning sliders in Fly: they change the constants in your code while it flies.',
+  goals:[['Roll and pitch within ±5° for 10 s above 1 m',()=>S&&S.ms.tilt],['No crash',()=>S&&S.ms.tilt&&!S.crash]],
+  hint:'Start by raising RATE_P (try 1.0). Too low: slow wobbles and drift. Far too high (around 10): violent shaking, because the motors cannot change speed fast enough to keep up. RATE_D damps the shaking. RATE_I removes a steady lean (move the battery off-centre in Assembly to see it). ANGLE_P sets how firmly it returns to level.',done:'PID is the heart of every flight controller. P reacts to the error now, I to the error that has built up, and D to how fast the error is changing.'},
+ {n:'Fly the course',k:'Three gates, then land on the pad.',s:'Fly through the three orange gates in order and land on the far landing pad.',
+  goals:[['Gate 1',()=>S&&S.gate>=1],['Gate 2',()=>S&&S.gate>=2],['Gate 3',()=>S&&S.gate>=3],['Land on the far pad',()=>S&&S.padOK]],
+  hint:'Pitch forward (↑) to fly forward; the drone tilts and part of the thrust pushes it along, so add a little throttle to keep height. Yaw (A/D) to face the next gate. Slow down before landing by pitching back (↓).',done:'A multirotor has no wings: it moves by tilting its thrust. That is why every move starts with a change of angle.'},
+ {n:'Write altitude hold',k:'Your own control loop in code.',s:'Change the code so that with the throttle stick centred (1500) the drone holds its height by itself, using readAltitude(). You need a barometer: a BMP280, or the F4 board.',
+  goals:[['Barometer fitted',()=>calc().baro],['Throttle centred: height held within 0.3 m for 10 s',()=>S&&S.ms.alt]],
+  hint:'Add near the top: float ALT_P = 120; float ALT_D = 150; float HOVER = 1430; float targetAlt = 0;  In loop(), after reading the sticks: float alt = readAltitude(); if (throttle > 1450 && throttle < 1550) { if (targetAlt == 0) targetAlt = alt; throttle = HOVER + ALT_P * (targetAlt - alt) - ALT_D * readClimbRate(); } else targetAlt = 0;  (Set HOVER to the hover throttle from the Parts tab.)',done:'You closed a third loop around the attitude loops: height error → throttle. Real flight controllers fuse the barometer with the accelerometer for a smoother height estimate.'}];
+
+/* ---------- UI ---------- */
+const el=document.createElement('div');el.id='drone';el.className='drone';el.hidden=true;document.body.appendChild(el);
+let RAF=0,LT=0,KEYS={},stk={l:null,r:null},lastHud=0,uiTab=null;
+function open(show){el.hidden=!show;if(show){render();loop0()}else{cancelAnimationFrame(RAF);RAF=0}}
+function render(){uiTab=DR.tab;const t=[['parts','1 · Parts'],['asm','2 · Assembly'],['code','3 · Code'],['fly','4 · Fly']];
+ el.innerHTML=`<div class="dl-top"><button type="button" class="dl-back" data-dx>‹ Circuits</button><b class="dl-ttl">Drone Lab</b><div class="seg dl-tabs">${t.map(([k,n])=>`<button type="button" data-dt="${k}" aria-pressed="${DR.tab===k}">${n}</button>`).join('')}</div><button type="button" class="dl-mb" data-dm>Missions ${DR.done.filter(Boolean).length}/${MIS.length}</button></div><div class="dl-body" id="dlb"></div><div class="dl-mis" id="dlmis" hidden></div>`;
+ body();}
+function body(){const b=$('dlb');b.innerHTML=({parts:partsUI,asm:asmUI,code:codeUI,fly:flyUI})[DR.tab]();if(DR.tab==='fly')flyInit();if(DR.tab==='code')codeInit()}
+function sumUI(){const c=calc(),bar=Math.min(100,c.TW/8*100),row=(a,b,x='')=>`<div><span>${a}</span><b class="${x}">${b}</b></div>`;
+ return`<h3>Your drone</h3><div class="dl-tw"><span>Thrust-to-weight</span><b>${c.TW.toFixed(2)}</b><i style="width:${bar}%;background:${c.TW<1.2?'#d23c3c':c.TW<2?'#f0a020':'var(--acc)'}"></i></div>
+ <div class="mlive">${row('All-up weight',`${Math.round(c.mass*1000)} g`)}${row('Max thrust (4 motors)',`${(4*c.Tm/G*1000).toFixed(0)} g`)}${row('Hover throttle',`${Math.round(c.thr*100)}% (≈ ${Math.round(1000+c.thr*1000)} µs)`)}${row('Hover current',`${c.Ibh.toFixed(1)} A`)}${row('Flight time (hover)',`${c.ft.toFixed(1)} min`)}${row('Full-throttle current per motor',`${c.Im.toFixed(1)} A / ESC ${c.E.a} A`,c.Im>c.E.a?'dl-bad':'')}${row('Full-throttle battery current',`${c.Imax.toFixed(0)} A / max ${c.Ibat.toFixed(0)} A`,c.Imax>c.Ibat?'dl-bad':'')}${row('Battery voltage',`${c.B.cells}S = ${(c.B.cells*3.7).toFixed(1)} V nominal`)}</div>
+ ${c.is.length?c.is.map(x=>`<p class="${x.sev==='bad'?'alert':'mnote'}">${xe(x.t)}</p>`).join(''):`<p class="mok">Everything is within limits.</p>`}
+ <details class="dl-how"><summary>How these numbers are worked out</summary><p>Each motor is modelled as a brushless DC motor (KV, winding resistance, no-load current) driving a propeller whose thrust is C_T·ρ·n²·D⁴ and whose drag torque is C_P·ρ·n²·D⁵/2π. The program finds the speed where the motor torque equals the propeller torque, which gives the thrust and current. Hover current is the current at which the four thrusts equal the weight. Flight time uses 80% of the battery capacity.</p></details>`}
+function partsUI(){return`<div class="dl-parts"><div class="dl-cats">${Object.entries(PARTS).map(([k,cat])=>`<section><h3>${cat.lab}</h3><div class="dl-opts">${Object.entries(cat.o).map(([v,o])=>`<button type="button" class="dl-opt" data-pk="${k}" data-pv="${v}" aria-pressed="${DR.parts[k]===v}"><b>${xe(o.n)}</b><small>${xe(o.s)}</small><em>${o.m} g${k==='bat'?` · ${o.cells*3.7} V`:''}</em></button>`).join('')}</div></section>`).join('')}
+ <section><h3>Extras</h3><div class="dl-opts">${Object.entries(EXTRA).map(([k,o])=>`<button type="button" class="dl-opt" data-px="${k}" aria-pressed="${!!DR.ext[k]}"><b>${xe(o.n)}</b><small>${xe(o.s)}</small><em>${o.m} g</em></button>`).join('')}</div>
+ <label class="lab" for="dlpay">Payload: <output id="dlpayo">${DR.pay} g</output></label><input type="range" id="dlpay" class="rng" min="0" max="1500" step="50" value="${DR.pay}"></section></div><aside class="dl-sum" id="dlsum">${sumUI()}</aside></div>`}
+const STEPS=[['mot','Mount the motors','Screw a motor onto the end of each arm. Click each arm.'],['esc','Fit the ESCs','Solder each motor\'s three wires to an ESC, and the ESC\'s power leads to the power board. Click each arm.'],['fc','Mount the flight controller','Put the flight controller on the centre stack. Its arrow must point to the front.'],['out','Connect the ESC signal wires','Each ESC has a thin signal wire. Plug it into a motor output on the flight controller.'],['rx','Connect and bind the receiver','Wire the receiver to the flight controller, then bind it to the transmitter.'],['dir','Check motor directions (props OFF)','Spin each motor on its own. Seen from above, front-left and rear-right must spin clockwise (CW), front-right and rear-left anticlockwise (CCW). Swap two motor wires to reverse one.'],['prop','Fit the propellers','Each prop is made for one direction. Props marked "R" are for clockwise motors.'],['bat','Fit the battery','Strap the battery on, centred, and plug it in.']];
+const stepDone=k=>{const A=DR.asm;return({mot:A.mot.every(Boolean),esc:A.esc.every(Boolean),fc:!!A.fc,out:A.out.every(Boolean),rx:A.rx===2,dir:A.tested.every(Boolean),prop:A.prop.every(Boolean),bat:!!A.bat})[k]};
+let AS=0,SPIN=[0,0,0,0],PRE=false;
+function asmUI(){const A=DR.asm,c=calc();AS=Math.min(AS,7);const k=STEPS[AS][0],fcp=c.FC.pins;
+ let ctl='';const arms=f=>`<div class="dl-arms">${[0,1,2,3].map(i=>`<div class="dl-arm"><span>${ARMS[i]} <small>${ARM[i]}</small></span>${f(i)}</div>`).join('')}</div>`;
+ if(k==='mot')ctl=arms(i=>`<button type="button" data-am="${i}" aria-pressed="${!!A.mot[i]}">${A.mot[i]?'Mounted ✓':'Mount motor'}</button>`);
+ if(k==='esc')ctl=arms(i=>A.mot[i]?`<button type="button" data-ae="${i}" aria-pressed="${!!A.esc[i]}">${A.esc[i]?'Soldered ✓':'Fit ESC'}</button>`:'<small>Mount the motor first</small>');
+ if(k==='fc')ctl=`<div class="macts"><button type="button" data-af aria-pressed="${!!A.fc}">${A.fc?'Mounted ✓':'Mount flight controller'}</button><button type="button" data-ar>Rotate 90° ↻</button></div><p class="hint">Arrow now points: <b>${['forward','right','backward','left'][A.fcRot/90]}</b>.</p>`;
+ if(k==='out')ctl=arms(i=>`<select class="num" data-ao="${i}"><option value="0">Not connected</option>${[1,2,3,4].map(o=>`<option value="${o}"${A.out[i]===o?' selected':''}>M${o} (${fcp[o-1]})</option>`).join('')}</select>`);
+ if(k==='rx')ctl=`<div class="macts"><button type="button" data-ax1 aria-pressed="${A.rx>=1}">${A.rx>=1?'Wired ✓':`Wire receiver → ${c.FC.rx}`}</button><button type="button" data-ax2 ${A.rx<1?'disabled':''} aria-pressed="${A.rx===2}">${A.rx===2?'Bound ✓':'Bind to transmitter'}</button></div>`;
+ if(k==='dir')ctl=`<p class="alert">Safety: propellers stay off while you test motors.</p>`+arms(i=>`<button type="button" data-asp="${i}">Spin test</button><button type="button" data-asw="${i}">Swap wires</button><b class="dl-dir">${A.tested[i]?A.dir[i]:'?'}</b>`);
+ if(k==='prop')ctl=arms(i=>['CW','CCW'].map(p=>`<button type="button" data-ap="${i}" data-apv="${p}" aria-pressed="${A.prop[i]===p}">${p} prop${p==='CW'?' (R)':''}</button>`).join(''));
+ if(k==='bat')ctl=`<div class="macts"><button type="button" data-ab aria-pressed="${!!A.bat}">${A.bat?'Strapped and plugged in ✓':'Strap on and plug in'}</button></div><label class="lab" for="dlbp">Battery position: <output>${A.batPos>0?A.batPos+' cm forward':A.batPos<0?-A.batPos+' cm back':'centred'}</output></label><input type="range" id="dlbp" class="rng" min="-3" max="3" step="1" value="${A.batPos}">`;
+ const is=PRE?issues():null;
+ return`<div class="dl-asm"><div class="dl-draw"><svg viewBox="0 0 400 400" id="dlsvg" role="img" aria-label="Top view of the drone">${topSVG()}</svg><svg viewBox="0 0 400 230" class="dl-wire" role="img" aria-label="Wiring diagram">${wireSVG()}</svg></div>
+ <aside class="dl-steps"><ol>${STEPS.map(([s,n],i)=>`<li class="${stepDone(s)?'ok':''}${i===AS?' cur':''}"><button type="button" data-as="${i}">${n}</button></li>`).join('')}</ol>
+ <div class="dl-step"><h3>${AS+1}. ${STEPS[AS][1]}</h3><p>${STEPS[AS][2]}</p>${ctl}<div class="macts">${AS>0?`<button type="button" data-as="${AS-1}">‹ Back</button>`:''}${AS<7?`<button type="button" class="pri" data-as="${AS+1}">Next ›</button>`:`<button type="button" class="pri" data-apre>Pre-flight check</button>`}</div></div>
+ ${is?(is.length?`<div class="dl-pre"><b>Pre-flight check: ${is.filter(x=>x.sev==='bad').length} problem(s)</b>${is.map(x=>`<p class="${x.sev==='bad'?'alert':'mnote'}">${xe(x.t)}</p>`).join('')}</div>`:`<p class="mok">Pre-flight check passed. Ready to fly.</p>`):''}
+ <div class="macts"><button type="button" data-aauto>Assemble it for me</button><button type="button" data-a0>Take it apart</button></div></aside></div>`}
+function topSVG(){const A=DR.asm,c=calc(),cx=200,cy=200,L=Math.min(150,60+c.F.wb/6),pr=Math.min(70,c.Pr.d*5.5),pos=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>[cx+x*L/Math.SQRT2,cy+y*L/Math.SQRT2]);
+ let s=`<text x="200" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mut)">▲ FRONT</text>`;
+ pos.forEach(([x,y],i)=>{s+=`<path d="M${cx} ${cy}L${x} ${y}" stroke="${i<2?'#d23c3c':'var(--sink)'}" stroke-width="12" stroke-linecap="round"/>`});
+ pos.forEach(([x,y],i)=>{const mx=cx+(x-cx)*.55,my=cy+(y-cy)*.55;if(A.esc[i])s+=`<rect x="${mx-12}" y="${my-7}" width="24" height="14" rx="3" fill="#2f7bff" transform="rotate(${45+90*i} ${mx} ${my})"/>`});
+ s+=`<rect x="${cx-34}" y="${cy-34}" width="68" height="68" rx="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`;
+ if(A.bat)s+=`<rect x="${cx-22}" y="${cy-44-A.batPos*8}" width="44" height="88" rx="6" fill="#f0a020" opacity=".85"/><text x="${cx}" y="${cy+4-A.batPos*8}" text-anchor="middle" font-size="10" font-weight="800" fill="#1d1d1f" transform="rotate(-90 ${cx} ${cy-A.batPos*8})">LiPo ${c.B.cells}S</text>`;
+ if(A.fc)s+=`<g transform="rotate(${A.fcRot} ${cx} ${cy})"><rect x="${cx-18}" y="${cy-18}" width="36" height="36" rx="4" fill="#1e7a3c" data-fcg/><path d="M${cx} ${cy-14}L${cx+8} ${cy-2}H${cx+3}V${cy+12}H${cx-3}V${cy-2}H${cx-8}Z" fill="#fff"/></g>`;
+ if(A.rx)s+=`<rect x="${cx+38}" y="${cy-10}" width="18" height="20" rx="3" fill="${A.rx===2?'var(--acc)':'#888'}"/><text x="${cx+47}" y="${cy+24}" text-anchor="middle" font-size="9" fill="var(--mut)">RX</text>`;
+ pos.forEach(([x,y],i)=>{const sp=SPIN[i]>performance.now(),cw=A.dir[i]==='CW';
+  s+=`<g data-arm="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${pr+6}" fill="transparent"/>`;
+  if(A.mot[i]){s+=`<circle cx="${x}" cy="${y}" r="16" fill="var(--sink)" stroke="var(--ink)" stroke-width="2"/>`;
+   if(A.tested[i]||sp)s+=`<g${sp?` class="dl-spin${cw?'':' ccw'}" style="transform-origin:${x}px ${y}px"`:''}><path d="M${x+22} ${y}A22 22 0 1 ${cw?1:0} ${x} ${y+(cw?22:-22)}" fill="none" stroke="#2f7bff" stroke-width="3"/><path d="${cw?`M${x-4} ${y+18}L${x} ${y+22}L${x-4} ${y+27}`:`M${x-4} ${y-18}L${x} ${y-22}L${x-4} ${y-27}`}" fill="none" stroke="#2f7bff" stroke-width="3"/></g>`;
+   if(A.prop[i]){const ok=A.prop[i]===A.dir[i];s+=`<g transform="rotate(${30+i*25} ${x} ${y})"><path d="M${x} ${y}C${x+pr*.3} ${y-(A.prop[i]==='CW'?9:-9)},${x+pr*.8} ${y-(A.prop[i]==='CW'?7:-7)},${x+pr} ${y}C${x+pr*.7} ${y+4},${x+pr*.3} ${y+4},${x} ${y}ZM${x} ${y}C${x-pr*.3} ${y+(A.prop[i]==='CW'?9:-9)},${x-pr*.8} ${y+(A.prop[i]==='CW'?7:-7)},${x-pr} ${y}C${x-pr*.7} ${y-4},${x-pr*.3} ${y-4},${x} ${y}Z" fill="${ok?'var(--ink)':'#d23c3c'}" opacity=".75"/></g>`}
+   s+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--panel)"/>`}else s+=`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="var(--mut)" stroke-dasharray="4 3" stroke-width="2"/>`;
+  s+=`<text x="${x}" y="${y+(i<2?-pr-12:pr+20)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${ARMS[i]}${A.out[i]?' → M'+A.out[i]:''}</text></g>`});
+ return s}
+function wireSVG(){const A=DR.asm,c=calc(),k='fill="none" stroke-width="2"',ln=(d,on,col)=>`<path d="${d}" ${k} stroke="${on?col:'var(--line)'}"${on?'':' stroke-dasharray="4 3"'}/>`,bx=(x,y,w,h,t,on=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="var(--panel)" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${t}</text>`;
+ let s=bx(10,90,70,40,`LiPo ${c.B.cells}S`,A.bat)+bx(110,90,60,40,'Power board',1)+ln('M80 110H110',A.bat,'#d23c3c');
+ for(let i=0;i<4;i++){const y=14+i*52;s+=ln(`M170 110L200 ${y+12}`,A.esc[i],'#d23c3c')+bx(200,y,58,24,`ESC ${ARMS[i]}`,A.esc[i])+ln(`M258 ${y+8}H285M258 ${y+12}H285M258 ${y+16}H285`,A.esc[i],'#8a8a8a')+`<circle cx="298" cy="${y+12}" r="12" fill="var(--panel)" stroke="${A.mot[i]?'var(--ink)':'var(--line)'}" stroke-width="1.5"/><text x="298" y="${y+16}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink)">M</text>`+
+  (A.out[i]?ln(`M229 ${y+24}C229 ${y+40},350 ${y+30},350 ${95+(A.out[i]-1)*12}`,1,'#f0a020'):'')}
+ s+=bx(330,80,62,60,'FC',A.fc)+`<text x="361" y="74" text-anchor="middle" font-size="9" fill="var(--mut)">${xe(c.FC.pins.join(' '))}</text>`+bx(330,170,62,26,'Receiver',A.rx)+ln('M361 170V140',A.rx>=1,'#2f7bff');
+ return s+`<text x="10" y="225" font-size="9.5" fill="var(--mut)">Red: battery power · Grey: 3 motor phase wires · Orange: ESC signal (1000–2000 µs pulses) · Blue: receiver</text>`}
+function codeUI(){let err='';try{dcompile(DR.code)}catch(e){err=String(e.message||e)}
+ return`<div class="dl-code"><textarea id="dlcode" spellcheck="false" autocapitalize="off" aria-label="Flight controller code">${xe(DR.code)}</textarea><aside class="dl-ref"><div class="macts"><button type="button" class="pri" data-cu>Check code</button><button type="button" data-cr>Reset to example</button></div><div id="dlcerr">${err?`<p class="alert">${xe(err)}</p>`:'<p class="mok">The code compiles. Go to Fly to test it.</p>'}</div>
+ <h3>Flight controller functions</h3><ul class="dl-api"><li><code>readRC(ROLL | PITCH | YAW | THROTTLE | AUX1)</code> stick or switch, 1000–2000 µs</li><li><code>readAngle(ROLL | PITCH | YAW)</code> angle in degrees (YAW is the compass heading)</li><li><code>readGyro(ROLL | PITCH | YAW)</code> rotation rate in deg/s</li><li><code>readAltitude()</code> metres above take-off (needs a barometer)</li><li><code>readClimbRate()</code> vertical speed in m/s, up is positive (barometer and accelerometer combined)</li><li><code>readGPS(0 | 1)</code> metres east / north (needs GPS)</li><li><code>readBattery()</code> pack voltage</li><li><code>writeMotor(1–4, µs)</code> ESC pulse, 1000 = stop, 2000 = full</li><li><code>millis()</code>, <code>micros()</code>, <code>Serial.println()</code>, <code>constrain()</code>, <code>abs()</code>…</li></ul>
+ <p class="hint">Constants written as <code>float NAME = 1.0;</code> in capitals at the top get a tuning slider in the Fly tab, and can be changed while flying. loop() runs ${calc().FC.hz} times a second on this flight controller.</p></aside></div>`}
+function codeInit(){const t=$('dlcode');t.addEventListener('input',()=>{DR.code=t.value;dsave()});t.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const a=t.selectionStart;t.setRangeText('  ',a,t.selectionEnd,'end');DR.code=t.value;dsave()}})}
+function flyUI(){const ok=asmDone(),T=(()=>{try{return tunables(DR.code)}catch(e){return[]}})();
+ return`<div class="dl-fly"><div class="dl-view" id="dlview"><canvas id="dlcv"></canvas><div class="dl-hud" id="dlhud"></div>
+ <div class="dl-stick" data-st="l"><i></i><span>Throttle / Yaw</span></div><div class="dl-stick" data-st="r"><i></i><span>Pitch / Roll</span></div><div class="dl-crash" id="dlcrash" hidden></div>${ok?'':`<div class="dl-crash"><b>The drone is not assembled yet.</b><p>Finish the steps in the Assembly tab first.</p><button type="button" class="pri" data-dt="asm">Go to Assembly</button></div>`}</div>
+ <aside class="dl-side"><div class="macts"><button type="button" class="pri" id="dlarm" data-farm>Arm (Space)</button><button type="button" data-frs>Reset (R)</button></div>
+ <div class="seg ptabs sm">${['Off','Light','Gusty'].map((n,i)=>`<button type="button" data-fw="${i}" aria-pressed="${(DR.mi===3?2:DR.wind)===i}">Wind: ${n}</button>`).join('')}</div>
+ <div class="seg ptabs sm">${[['chase','Chase camera'],['ground','Pilot view']].map(([k,n])=>`<button type="button" data-fv="${k}" aria-pressed="${DR.view===k}">${n}</button>`).join('')}</div>
+ <div class="mlive" id="dltel"></div><span class="lab">Roll and pitch (solid) vs stick (dashed), last 8 s</span><canvas id="dlgr" class="dl-gr" width="380" height="110"></canvas>
+ ${T.length?`<span class="lab">Tuning (changes your code live)</span>${T.map(t=>{const v=t.n in TUNE?TUNE[t.n]:t.v,hi=+(Math.max(1,Math.abs(t.v)*(/RATE_P/.test(t.n)?25:/_D$/.test(t.n)?60:5))).toPrecision(2);return`<label class="lab dl-tl">${t.n} <output>${+(+v).toPrecision(3)}</output></label><input type="range" class="rng" data-tn="${t.n}" min="0" max="${hi}" step="${hi/400}" value="${v}">`}).join('')}`:''}
+ <span class="lab">Serial monitor</span><pre class="dl-ser" id="dlser"></pre>
+ <p class="hint">Keys: W/S throttle, A/D yaw, arrow keys pitch and roll, Space arm, R reset. Or drag the two sticks.</p></aside></div>`}
+let CV,CX,GR;
+function flyInit(){CV=$('dlcv');CX=CV.getContext('2d');GR=$('dlgr');if(!S||S.dead)simNew();S.rc=[1500,1500,1500,1000,S.rc[4]||1000];stickUI()}
+function stickUI(){el.querySelectorAll('.dl-stick').forEach(p=>{const side=p.dataset.st,kn=p.querySelector('i');
+ const set=(e)=>{const r=p.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),y=Math.max(-1,Math.min(1,1-(e.clientY-r.top)/r.height*2));stk[side]=[x,y]};
+ p.onpointerdown=e=>{p.setPointerCapture(e.pointerId);set(e)};p.onpointermove=e=>{if(stk[side])set(e)};p.onpointerup=p.onpointercancel=()=>{if(side==='l'&&stk.l){S.rc[3]=1500+stk.l[1]*500}stk[side]=null}})}
+function sticks(dt){if(!S)return;const rc=S.rc,k=KEYS,sp=(v,t,r)=>v+(t-v)*Math.min(1,dt*r);
+ if(stk.l){rc[3]=1500+stk.l[1]*500;rc[2]=1500+stk.l[0]*500}else{rc[3]=Math.max(1000,Math.min(2000,rc[3]+((k.w?1:0)-(k.s?1:0))*250*dt));rc[2]=sp(rc[2],1500+((k.d?1:0)-(k.a?1:0))*400,8)}
+ if(stk.r){rc[0]=1500+stk.r[0]*500;rc[1]=1500+stk.r[1]*500}else{rc[0]=sp(rc[0],1500+((k.arrowright?1:0)-(k.arrowleft?1:0))*350,8);rc[1]=sp(rc[1],1500+((k.arrowup?1:0)-(k.arrowdown?1:0))*350,8)}
+ el.querySelectorAll('.dl-stick').forEach(p=>{const kn=p.querySelector('i'),x=p.dataset.st==='l'?(rc[2]-1500)/500:(rc[0]-1500)/500,y=p.dataset.st==='l'?(rc[3]-1500)/500:(rc[1]-1500)/500;kn.style.left=(50+x*40)+'%';kn.style.top=(50-y*40)+'%'})}
+function loop0(){if(RAF)return;LT=performance.now();const f=now=>{RAF=requestAnimationFrame(f);if(el.hidden)return;const dt=Math.min(.05,(now-LT)/1000);LT=now;
+ if(DR.tab==='asm'&&SPIN.some(t=>t>now-50)){const s=$('dlsvg');if(s&&SPIN.some(t=>t>now))s.innerHTML=topSVG();else if(s){SPIN=SPIN.map(()=>0);s.innerHTML=topSVG()}}
+ if(DR.tab!=='fly'&&now-lastHud>300){lastHud=now;checkMis()}
+ if(DR.tab!=='fly'||!S||!CV)return;sticks(dt);if(asmDone()){const n=Math.round(dt*1000);for(let i=0;i<n;i++){step(.001);missionTick(.001)}}draw();if(now-lastHud>100){lastHud=now;hud();checkMis()}};RAF=requestAnimationFrame(f)}
+function proj(cam,P){const d=[P[0]-cam.p[0],P[1]-cam.p[1],P[2]-cam.p[2]],z=vdot(d,cam.f);if(z<.05)return null;return[cam.W/2+cam.F*vdot(d,cam.r)/z,cam.H/2-cam.F*vdot(d,cam.u)/z,z]}
+function draw(){const W=CV.clientWidth,H=CV.clientHeight,dp=devicePixelRatio||1;if(CV.width!==Math.round(W*dp)){CV.width=Math.round(W*dp);CV.height=Math.round(H*dp)}const c=CX;c.setTransform(dp,0,0,dp,0,0);
+ const B=S.B,wb=B.c.F.wb/1000,hd=Math.atan2(S.R[0][0],S.R[1][0]);let cp,tg=S.p.slice();
+ if(DR.view==='chase'){const D=1.4+wb*5;S.camH=S.camH===undefined?hd:S.camH+Math.atan2(Math.sin(hd-S.camH),Math.cos(hd-S.camH))*.05;cp=[S.p[0]-Math.sin(S.camH)*D,S.p[1]-Math.cos(S.camH)*D,Math.max(.4,S.p[2]+D*.4)]}else{cp=[0,-6,1.6];if(DR.mi===4)cp=[-4,-4,2]}
+ const f0=[tg[0]-cp[0],tg[1]-cp[1],tg[2]-cp[2]],fn=Math.hypot(...f0)||1,f=f0.map(v=>v/fn);let r=[f[1],-f[0],0];const rn=Math.hypot(...r)||1;r=r.map(v=>v/rn);const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+ const cam={p:cp,f,r,u,W,H,F:H*1.1};
+ const hz=proj(cam,[cp[0]+f[0]*1e4,cp[1]+f[1]*1e4,cp[2]]);const hy=hz?Math.max(-50,Math.min(H+50,hz[1])):H/2;
+ const sky=c.createLinearGradient(0,0,0,hy);sky.addColorStop(0,'#7fb2e6');sky.addColorStop(1,'#d8e8f5');c.fillStyle=sky;c.fillRect(0,0,W,Math.max(0,hy));c.fillStyle='#8fae74';c.fillRect(0,hy,W,H-hy);
+ const seg=(a,b,col,w)=>{let A=a,Bb=b;const da=vdot([A[0]-cp[0],A[1]-cp[1],A[2]-cp[2]],f),db=vdot([Bb[0]-cp[0],Bb[1]-cp[1],Bb[2]-cp[2]],f);if(da<.05&&db<.05)return;if(da<.05){const t=(.05-da)/(db-da);A=A.map((v,k)=>v+(Bb[k]-v)*t)}if(db<.05){const t=(.05-db)/(da-db);Bb=Bb.map((v,k)=>v+(A[k]-v)*t)}const p=proj(cam,A),q=proj(cam,Bb);if(!p||!q)return;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()};
+ const gx=Math.round(S.p[0]/2)*2,gy=Math.round(S.p[1]/2)*2;for(let i=-30;i<=30;i+=2){seg([gx+i,gy-30,0],[gx+i,gy+30,0],'rgba(255,255,255,.28)',1);seg([gx-30,gy+i,0],[gx+30,gy+i,0],'rgba(255,255,255,.28)',1)}
+ const ring=(cx0,cy0,R0,col,w)=>{let pr=null;for(let k=0;k<=24;k++){const a=k/24*2*Math.PI,q=[cx0+R0*Math.cos(a),cy0+R0*Math.sin(a),0];if(pr)seg(pr,q,col,w);pr=q}};
+ ring(0,0,.8,'#fff',2);if(DR.mi===4){ring(PAD[0],PAD[1],1.5,'#ffd23f',3);GATES.forEach((g,i)=>{const col=i<S.gate?'#34c759':i===S.gate?'#ff7a1a':'#c9783c',s=1.2;seg([g[0]-s,g[1],0],[g[0]-s,g[1],g[2]+s],col,3);seg([g[0]+s,g[1],0],[g[0]+s,g[1],g[2]+s],col,3);seg([g[0]-s,g[1],g[2]+s],[g[0]+s,g[1],g[2]+s],col,4);seg([g[0]-s,g[1],g[2]-s],[g[0]+s,g[1],g[2]-s],col,4)})}
+ const sh=proj(cam,[S.p[0],S.p[1],0]);if(sh&&S.p[2]>.02){const sz=Math.max(3,cam.F*wb*.6/sh[2]);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(sh[0],sh[1],sz,sz*.35,0,0,2*Math.PI);c.fill()}
+ const R=S.R,wp=b=>[S.p[0]+R[0][0]*b[0]+R[0][1]*b[1]+R[0][2]*b[2],S.p[1]+R[1][0]*b[0]+R[1][1]*b[1]+R[1][2]*b[2],S.p[2]+.04+R[2][0]*b[0]+R[2][1]*b[1]+R[2][2]*b[2]];
+ const d=wb/(2*Math.SQRT2),ms=[[d,d],[d,-d],[-d,-d],[-d,d]],arm=Math.max(2,cam.F*.012/Math.max(.3,vdot([S.p[0]-cp[0],S.p[1]-cp[1],S.p[2]-cp[2]],f)));
+ ms.forEach(([x,y],i)=>seg(wp([0,0,0]),wp([x,y,0]),i<2?'#d23c3c':'#2a2a2e',arm*1.4));
+ const bp=[[.05,.03],[.05,-.03],[-.06,-.03],[-.06,.03]].map(([x,y])=>proj(cam,wp([x*wb/.45*.9,y*wb/.45*.9,.015])));if(bp.every(Boolean)){c.fillStyle='#1d1d1f';c.beginPath();bp.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.fill()}
+ const pr=B.c.Pr.d*.0254/2;ms.forEach(([x,y],i)=>{const pts=[];for(let k=0;k<20;k++){const a=k/20*2*Math.PI;pts.push(proj(cam,wp([x+pr*Math.cos(a),y+pr*Math.sin(a),.02])))}if(!pts.every(Boolean))return;const spin=S.om[i]>30;c.fillStyle=spin?(B.peff[i]<0?'rgba(210,60,60,.35)':'rgba(40,40,45,.22)'):'rgba(40,40,45,.06)';c.strokeStyle=spin?'rgba(40,40,45,.35)':'rgba(40,40,45,.25)';c.lineWidth=1;c.beginPath();pts.forEach((p,k)=>k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();c.stroke();
+  if(!spin&&DR.asm.prop[i]){const a=i*.8;seg(wp([x+pr*Math.cos(a),y+pr*Math.sin(a),.02]),wp([x-pr*Math.cos(a),y-pr*Math.sin(a),.02]),'#2a2a2e',arm)}const m=proj(cam,wp([x,y,.01]));if(m){c.fillStyle='#4a4a50';c.beginPath();c.arc(m[0],m[1],arm*1.3,0,7);c.fill()}});
+ const fl=proj(cam,wp([wb*.2,0,.02]));if(fl){c.fillStyle=S.rc[4]>1500?'#34c759':'#d23c3c';c.beginPath();c.arc(fl[0],fl[1],Math.max(2,arm),0,7);c.fill()}}
+function hud(){const g=angles(),B=S.B,armed=S.rc[4]>1500,soc=Math.max(0,1-S.used/B.cap);const h=$('dlhud');if(!h)return;
+ h.innerHTML=`<span class="${armed?'on':''}">${armed?'ARMED':'DISARMED'}</span><span>Alt ${S.p[2].toFixed(1)} m</span><span>↕ ${S.v[2].toFixed(1)} m/s</span><span>${S.V.toFixed(1)} V · ${Math.round(soc*100)}%</span><span>${S.I.toFixed(1)} A</span><span>${Math.floor(S.t/60)}:${String(Math.floor(S.t%60)).padStart(2,'0')}</span>`;
+ const ab=$('dlarm');if(ab){ab.textContent=armed?'Disarm (Space)':'Arm (Space)';ab.classList.toggle('pri',!armed)}
+ const tl=$('dltel');if(tl)tl.innerHTML=[['Roll / pitch',`${g[0].toFixed(1)}° / ${g[1].toFixed(1)}°`],['Heading',`${Math.round(g[2])%360}°`],['Throttle stick',`${Math.round(S.rc[3])} µs`],['Motor outputs',S.cmd.map(v=>Math.round(v)).join(' · ')],['Thrust',`${(S.T.reduce((a,b)=>a+b,0)/G*1000).toFixed(0)} g of ${Math.round(B.m*1000)} g`],...(DR.mi===4?[['Gates',`${S.gate} / 3`]]:[]),...(DR.mi===5&&S.ms.ah?[['Altitude hold',`${S.ms.ah.toFixed(1)} s`]]:[])].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+ const se=$('dlser');if(se){const t=S.ser+(S.err?`\n⚠ ${S.err}`:'');if(se.textContent!==t){se.textContent=t;se.scrollTop=se.scrollHeight}}
+ const cr=$('dlcrash');if(cr&&asmDone()){if(S.crash){cr.hidden=false;cr.innerHTML=`<b>Crash!</b><p>${xe(S.crash.why)}</p>${S.crash.cause?`<p class="alert">Likely cause: ${xe(S.crash.cause)}</p>`:''}<button type="button" class="pri" data-frs>Reset (R)</button>`}else if(S.err&&!cr.dataset.e){cr.hidden=false;cr.innerHTML=`<b>Code error</b><p>${xe(S.err)}</p><button type="button" class="pri" data-dt="code">Open the code</button>`}else if(!S.err)cr.hidden=true}
+ if(GR){const x=GR.getContext('2d'),W=GR.width,Hh=GR.height,t1=S.t,X=t=>W-(t1-t)/8*W,Y=a=>Hh/2-a/40*(Hh/2-6);x.clearRect(0,0,W,Hh);x.strokeStyle='rgba(128,128,128,.4)';x.beginPath();x.moveTo(0,Hh/2);x.lineTo(W,Hh/2);x.stroke();
+  [[1,'#d23c3c',0],[2,'#2f7bff',0],[4,'#d23c3c',1],[5,'#2f7bff',1]].forEach(([k,col,ds])=>{x.strokeStyle=col;x.setLineDash(ds?[4,3]:[]);x.lineWidth=1.6;x.beginPath();S.hist.forEach((p,i)=>{const px=X(p[0]),py=Y(Math.max(-40,Math.min(40,p[k])));i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()});x.setLineDash([]);x.fillStyle='#d23c3c';x.font='10px system-ui';x.fillText('roll',4,12);x.fillStyle='#2f7bff';x.fillText('pitch',30,12);x.fillStyle='rgba(128,128,128,.9)';x.fillText('±40°',W-30,12)}}
+function misUI(){const m=$('dlmis');if(!m||m.hidden)return;const i=DR.mi,M=MIS[i];const ok=M.goals.map(([,f])=>{try{return!!f()}catch(e){return false}});
+ m.innerHTML=`<div class="mhd"><span class="grow">Drone missions</span><button class="x" type="button" data-dm aria-label="Close missions">×</button></div><div class="dl-ml">${MIS.map((x,j)=>`<button type="button" class="mrow${j===i?' on':''}" data-mi="${j}"><span class="mn${DR.done[j]?' ok':''}">${DR.done[j]?'✓':j+1}</span><span><b>${x.n}</b><small>${x.k}</small></span></button>`).join('')}</div>
+ <h2>${M.n}</h2><p>${M.s}</p><ul class="goals">${M.goals.map(([t],j)=>`<li class="${ok[j]?'ok':''}">${t}</li>`).join('')}</ul>${ok.every(Boolean)?`<div class="mwin"><b>Mission complete!</b><p>${M.done}</p></div>`:`<details class="dl-how"><summary>Hint</summary><p>${xe(M.hint)}</p></details>`}`}
+let MLAST='';function checkMis(){const i=DR.mi,M=MIS[i];let ok=false;try{ok=M.goals.every(([,f])=>!!f())}catch(e){}if(ok&&!DR.done[i]){DR.done[i]=true;dsave();const b=el.querySelector('[data-dm].dl-mb');if(b)b.textContent=`Missions ${DR.done.filter(Boolean).length}/${MIS.length}`}const m=$('dlmis');if(m&&!m.hidden){const h=JSON.stringify([i,M.goals.map(([,f])=>{try{return!!f()}catch(e){return 0}})]);if(h!==MLAST){MLAST=h;misUI()}}}
+function reset(){S.dead=1;simNew();S.rc=[1500,1500,1500,1000,1000];const cr=$('dlcrash');if(cr){cr.hidden=true;delete cr.dataset.e}}
+el.addEventListener('click',e=>{const b=e.target.closest('button,[data-arm]');if(!b)return;const d=b.dataset,A=DR.asm;let re=0;
+ if('dx' in d)return open(false);if(d.dt){DR.tab=d.dt;dsave();if(d.dt==='fly'&&(!S||S.dirty)){simNew()}return render()}
+ if('dm' in d){const m=$('dlmis');m.hidden=!m.hidden;MLAST='';return misUI()}
+ if(d.mi!==undefined){DR.mi=+d.mi;dsave();MLAST='';misUI();if(DR.mi===4||DR.mi===3){if(S)reset()}if(DR.tab==='fly')body();return}
+ if(d.pk){DR.parts[d.pk]=d.pv;S&&(S.dirty=1);dsave();return body()}if(d.px){DR.ext[d.px]=DR.ext[d.px]?0:1;S&&(S.dirty=1);dsave();return body()}
+ if(d.as!==undefined){AS=+d.as;PRE=false;return body()}
+ if(d.arm!==undefined){const i=+d.arm,k=STEPS[AS][0];if(k==='mot')A.mot[i]=A.mot[i]?0:1;else if(k==='esc'&&A.mot[i])A.esc[i]=A.esc[i]?0:1;else if(k==='dir'&&A.mot[i]){A.tested[i]=1;SPIN[i]=performance.now()+1500}re=1}
+ if(d.am!==undefined){A.mot[+d.am]=A.mot[+d.am]?0:1;re=1}if(d.ae!==undefined){A.esc[+d.ae]=A.esc[+d.ae]?0:1;re=1}
+ if('af' in d){A.fc=A.fc?0:1;re=1}if('ar' in d){A.fcRot=(A.fcRot+90)%360;re=1}if('ax1' in d){A.rx=A.rx?0:1;re=1}if('ax2' in d){A.rx=2;re=1}
+ if(d.asp!==undefined){const i=+d.asp;if(A.mot[i]&&A.esc[i]){A.tested[i]=1;SPIN[i]=performance.now()+1500}re=1}if(d.asw!==undefined){const i=+d.asw;A.dir[i]=A.dir[i]==='CW'?'CCW':'CW';A.tested[i]=0;re=1}
+ if(d.ap!==undefined){A.prop[+d.ap]=d.apv;re=1}if('ab' in d){A.bat=A.bat?0:1;re=1}if('apre' in d){PRE=true;re=1}
+ if('aauto' in d){DR.asm=asmOK();PRE=true;re=1}if('a0' in d){DR.asm=asm0();AS=0;PRE=false;re=1}
+ if(re){if(S)S.dirty=1;dsave();return body()}
+ if('cu' in d){const t=$('dlcode');DR.code=t.value;dsave();let er='';try{dcompile(DR.code)}catch(x){er=String(x.message||x)}$('dlcerr').innerHTML=er?`<p class="alert">${xe(er)}</p>`:'<p class="mok">The code compiles. Go to Fly to test it.</p>';if(S)S.dirty=1;return}
+ if('cr' in d){DR.code=CODE0;dsave();if(S)S.dirty=1;return body()}
+ if('farm' in d){if(S)S.rc[4]=S.rc[4]>1500?1000:2000;return hud()}if('frs' in d){reset();return}
+ if(d.fw!==undefined){DR.wind=+d.fw;dsave();el.querySelectorAll('[data-fw]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(d.fv){DR.view=d.fv;dsave();el.querySelectorAll('[data-fv]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}});
+el.addEventListener('input',e=>{const t=e.target;if(t.id==='dlpay'){DR.pay=+t.value;$('dlpayo').textContent=t.value+' g';$('dlsum').innerHTML=sumUI();dsave();if(S)S.dirty=1}
+ if(t.id==='dlbp'){DR.asm.batPos=+t.value;dsave();if(S)S.dirty=1;const s=$('dlsvg');if(s)s.innerHTML=topSVG();t.previousElementSibling.querySelector('output').textContent=t.value>0?t.value+' cm forward':t.value<0?-t.value+' cm back':'centred'}
+ if(t.dataset.tn){const n=t.dataset.tn,v=+(+t.value).toPrecision(3);TUNE[n]=v;t.previousElementSibling.querySelector('output').textContent=v;DR.code=DR.code.replace(new RegExp(`^([ \\t]*float[ \\t]+${n}[ \\t]*=[ \\t]*)(-?\\d*\\.?\\d+)`,'m'),'$1'+v);dsave()}});
+el.addEventListener('change',e=>{const t=e.target;if(t.dataset.ao!==undefined){DR.asm.out[+t.dataset.ao]=+t.value;if(S)S.dirty=1;dsave();const s=$('dlsvg');if(s)s.innerHTML=topSVG();body()}});
+addEventListener('keydown',e=>{if(el.hidden||DR.tab!=='fly'||e.target.closest('textarea,input,select'))return;const k=e.key.toLowerCase();if(k===' '){e.preventDefault();if(S)S.rc[4]=S.rc[4]>1500?1000:2000;return hud()}if(k==='r'){reset();return}if(['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();KEYS[k]=1;if(S&&(k==='w'||k==='s'))S.rc[3]=Math.max(1000,Math.min(2000,S.rc[3]+(k==='w'?12:-12)))}});
+addEventListener('keyup',e=>{KEYS[e.key.toLowerCase()]=0});
+const simDirty=()=>{if(S&&S.dirty&&S.ground&&!S.crash){S.dead=1;simNew()}};setInterval(()=>{if(!el.hidden&&DR.tab==='fly')simDirty()},500);
+$('dronb').addEventListener('click',()=>{$('menu').hidden=true;open(true)});$('dcard').addEventListener('click',()=>open(true));
+globalThis.DRT={get DR(){return DR},set DR(v){DR=v},calc,issues,asmOK,asm0,simNew,step,missionTick,angles,get S(){return S},dcompile,tunables,TUNE,MIS,CODE0,wSS,mm,setGF:v=>GF=v};
+})();
+
 }
 </script>
 </body></html>

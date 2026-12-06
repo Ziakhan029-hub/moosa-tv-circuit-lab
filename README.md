@@ -1,6 +1,6 @@
 # moosa.tv Circuit Lab
 
-A circuit simulator for moosa.tv students that runs in the browser. Build circuits on a breadboard, press **Start Simulation**, and watch current flow. Switch to the schematic view to see the same circuit as a diagram, program an Arduino Uno, or follow the **Missions** to bring electricity from a power station to your home.
+A circuit simulator for moosa.tv students that runs in the browser. Build circuits on a breadboard, press **Start Simulation**, and watch current flow. Switch to the schematic view to see the same circuit as a diagram, program an Arduino Uno, follow the **Missions** to bring electricity from a power station to your home, or build, program and fly a quadcopter in the **Drone Lab**.
 
 **Live:** https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/
 
@@ -49,6 +49,19 @@ Pick **AC circuits** at the top right. It has its own board, parts and labs, at 
   - *Maths:* step-by-step working (impedances or admittances, I = V/Z, voltage across each part), or the MNA matrix for other circuits.
 - **Labs (11), predict then observe:** meet the sine wave; R, L and C on their own; series RLC and impedance; resonance, Q and bandwidth (with an answer box); parallel resonance; power factor correction; charging a capacitor; switching an inductor (and its spark); RLC step response and damping; Thévenin and maximum power; superposition. There is also an RC low-pass filter example for Bode plots.
 - **Checked against hand calculations:** for example, series RLC (20 Ω, 100 mH, 47 µF, 10 V, 50 Hz) gives 241 mA ∠61.2° leading and resonance at 73.4 Hz; the 10 Ω + 50 mH motor at 230 V needs 144 µF for unity power factor. Transients match the exact solutions: RC gives 63.2% at τ, and the 10 Ω / 100 mH / 47 µF step response matches v_C(t) = V[1 − e^(−αt)(cos ω_d t + (α/ω_d) sin ω_d t)] to within 0.2%.
+
+## Drone Lab
+
+In **Basic** mode, press **Drone Lab** (toolbar, or the card at the top of the parts panel) to design, build, program and fly a quadcopter. It follows the same four steps as a real university drone project.
+
+1. **Parts.** Choose a frame (250 mm, F450, 650 mm), motors (2205 2300KV, 2306 2450KV, 2212 920KV, 3508 580KV), propellers (5" to 13"), ESCs (20, 30 or 45 A), a LiPo battery (3S/4S, 1300 to 5200 mAh), a flight controller (Arduino Nano or Uno with an MPU-6050, or an F4 board), a receiver, extras (barometer, GPS, FPV camera) and a payload. The lab works out the all-up weight, maximum thrust, thrust-to-weight ratio, hover throttle, hover current and flight time. It warns when props are too big for the frame, an ESC or motor would be overloaded, the battery's C rating is too low, or the drone cannot lift itself.
+2. **Assembly.** Eight steps on a top-view drawing with a live wiring diagram: mount the motors and ESCs, fit and orient the flight controller, connect the ESC signal wires to outputs M1–M4, wire and bind the receiver, spin-test each motor's direction (and swap two wires to reverse it), fit CW or CCW props, and strap on the battery (its position moves the centre of gravity). A pre-flight check lists every mistake. Mistakes have real effects in flight: a backwards flight controller, swapped ESC wires or a wrong prop flips the drone, and a reversed motor makes it spin.
+3. **Code.** The flight controller runs an Arduino-style sketch: an angle-mode PID controller (an outer angle loop, an inner rate PID and a quad-X mixer) that students can read and change. It uses `readRC`, `readAngle`, `readGyro`, `readAltitude`, `readClimbRate`, `readGPS`, `readBattery`, `writeMotor`, `millis`, `micros` and `Serial`. `loop()` runs at 250 Hz on an Arduino or 1 kHz on the F4. Constants written as `float NAME = 1.0;` get live tuning sliders.
+4. **Fly.** A 3D chase or pilot view with a HUD, on-screen sticks or the keyboard (W/S throttle, A/D yaw, arrow keys pitch and roll, Space to arm, R to reset), wind (off, light or gusty), a roll and pitch graph, and a serial monitor. Crashes explain what happened and the likely cause.
+
+**Physics.** Each motor is a brushless DC motor model (KV, winding resistance, no-load current, response lag) driving a propeller with thrust C_T·ρ·n²·D⁴ and drag torque C_P·ρ·n²·D⁵/2π. The battery voltage sags with current and state of charge. The airframe is a 6-degree-of-freedom rigid body stepped every 1 ms, with drag, gusts, gyro noise and filter delay. ESCs burn out when overloaded. PID gains behave as they do on a real drone: if they are too low the drone wobbles and drifts in wind, and if they are far too high it shakes.
+
+**Missions (6):** choose the parts; assemble and wire it; first hover; tune the PID in a gusty wind; fly through three gates and land on a pad; write your own altitude-hold code.
 
 ## Advanced mode (EE / power systems)
 
