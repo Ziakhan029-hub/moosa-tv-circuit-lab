@@ -2797,7 +2797,7 @@ void main(){vec3 p=aP,n=aN;vec4 w;vC=aC;
  else{w=uM*vec4(p,1.);n=mat3(uM)*n;}
  vW=w.xyz;vN=n;vL=uLVP*vec4(w.xyz+normalize(n)*.03,1.);gl_Position=uVP*w;}`;
  const FS=`#version 300 es
-precision highp float;precision highp sampler2DShadow;
+precision highp float;precision highp int;precision highp sampler2DShadow;
 in vec3 vW,vN,vC;in vec4 vL;out vec4 o;
 uniform vec3 uSun,uSunC,uSkyC,uGndC,uHor,uCam;uniform float uFogD,uT,uExpo;uniform int uMode;uniform vec4 uTint;uniform vec2 uSpec;uniform sampler2DShadow uSh;
 ${NOISE}
@@ -2828,11 +2828,11 @@ void main(){vec3 V=normalize(uCam-vW);float dist=length(uCam-vW);vec3 N=normaliz
  float f=1.-exp(-pow(dist*uFogD,1.5));vec3 fc=uHor+uSunC*.1*pow(max(dot(-V,uSun),0.),6.);col=mix(col,fc,f);
  o=vec4(pow(aces(col*uExpo),vec3(1./2.2)),1.);}`;
  const DFS=`#version 300 es
-precision mediump float;out vec4 o;void main(){o=vec4(1.);}`;
+precision highp float;precision highp int;out vec4 o;void main(){o=vec4(1.);}`;
  const SKYV=`#version 300 es
 out vec2 vP;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2))*2.-1.;vP=p;gl_Position=vec4(p,.9999,1.);}`;
  const SKYF=`#version 300 es
-precision highp float;in vec2 vP;out vec4 o;uniform vec3 uF,uR,uU,uSun,uSunC,uSkyC,uHor;uniform vec2 uTan;uniform float uT,uExpo;
+precision highp float;precision highp int;in vec2 vP;out vec4 o;uniform vec3 uF,uR,uU,uSun,uSunC,uSkyC,uHor;uniform vec2 uTan;uniform float uT,uExpo;
 ${NOISE}
 void main(){vec3 d=normalize(uF+vP.x*uTan.x*uR+vP.y*uTan.y*uU);float h=d.z;vec3 col=mix(uHor,uSkyC,pow(max(h,0.),.45));if(h<0.)col=uHor*.97;
  float sd=max(dot(d,uSun),0.);col+=uSunC*(pow(sd,1400.)*90.+pow(sd,14.)*.22+pow(sd,3.)*.06);
@@ -2844,7 +2844,7 @@ layout(location=0) in vec3 aC;layout(location=1) in float aS;layout(location=2) 
 const vec2 Q[6]=vec2[6](vec2(-1,-1),vec2(1,-1),vec2(1,1),vec2(-1,-1),vec2(1,1),vec2(-1,1));
 void main(){vec2 q=Q[gl_VertexID%6];vUV=q;vK=aK;gl_Position=uVP*vec4(aC+(uR*q.x+uU*q.y)*aS,1.);}`;
  const SPF=`#version 300 es
-precision mediump float;in vec2 vUV;in vec4 vK;out vec4 o;uniform int uMode;uniform float uT;
+precision highp float;precision highp int;in vec2 vUV;in vec4 vK;out vec4 o;uniform int uMode;uniform float uT;
 void main(){float d=length(vUV);if(d>1.)discard;float a;
  if(uMode==0){a=exp(-d*d*6.)*vK.a;o=vec4(vK.rgb*a,0.);return;}
  if(uMode==1)a=vK.a*pow(1.-d,1.6);
