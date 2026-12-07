@@ -377,7 +377,7 @@ kbd{display:inline-block;min-width:16px;text-align:center;font:700 11px ui-monos
 .dl-next{margin-top:8px;border:1px solid var(--brand);background:var(--brand);color:var(--onbrand);border-radius:9px;min-height:34px;padding:0 12px;font-weight:700;cursor:pointer}
 .dl-view{background:#8fbbe8}
 
-.dl-gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.dl-gl:active{cursor:grabbing}
+.dl-gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.dl-view{user-select:none;-webkit-user-select:none}.dl-gl:active{cursor:grabbing}
 .dl-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(0,0,0,.30) 100%)}
 .dl-glab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .dl-glab b{position:absolute;transform:translate(-50%,-50%);min-width:1.6em;text-align:center;padding:.05em .35em;border-radius:.4em;background:rgba(20,20,24,.55);color:#fff;font-weight:800;line-height:1.3}
@@ -2934,6 +2934,7 @@ void main(){float d=length(vUV);if(d>1.)discard;float a;
   const up=()=>{cam.drag=null;cam.user=performance.now()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',e=>{e.preventDefault();cam.zoom=Math.max(.5,Math.min(3,cam.zoom*Math.exp(e.deltaY*.0012)))},{passive:false});
   cv.addEventListener('dblclick',()=>{cam.user=-1e9;cam.zoom=1;cam.pitch=.3});
+  document.addEventListener('keydown',e=>{if(!el.hidden&&DR.tab==='fly'&&[' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase())){const a=document.activeElement;if(a&&a.tagName==='BUTTON'&&el.contains(a))a.blur()}},true);
   document.addEventListener('keydown',e=>{if(el.hidden||DR.tab!=='fly'||e.target.closest('textarea,input,select')||e.key.toLowerCase()!=='c')return;const L=['chase','fpv','ground'];DR.view=L[(L.indexOf(DR.view)+1)%3];dsave();el.querySelectorAll('[data-fv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fv===DR.view))});
   ok=true}catch(e){console.warn('Drone Lab WebGL off:',e);ok=false}return ok}
  function attach(view){if(!view||!init())return;const c2=view.querySelector('#dlcv');if(c2){c2.style.display='none';c2.after(cv)}else view.prepend(cv);
@@ -2946,8 +2947,8 @@ void main(){float d=length(vUV);if(d>1.)discard;float a;
   const kv=1-Math.exp(-dt*3);cam.V=cam.V?cam.V.map((v,i)=>v+(S.v[i]-v)*kv):S.v.slice();const vs=Math.hypot(cam.V[0],cam.V[1]);
   const tw=[S.p[0]+Math.max(-.8,Math.min(.8,cam.V[0]*.1)),S.p[1]+Math.max(-.8,Math.min(.8,cam.V[1]*.1)),S.p[2]+.06*k];const kxy=1-Math.exp(-dt*7),kz=1-Math.exp(-dt*4);cam.T=[cam.T[0]+(tw[0]-cam.T[0])*kxy,cam.T[1]+(tw[1]-cam.T[1])*kxy,cam.T[2]+(tw[2]-cam.T[2])*kz];
   const upright=R[2][2]>.3;if(upright&&!S.crash&&now-cam.user>1400&&!cam.drag){const d=Math.atan2(Math.sin(hd-cam.yaw),Math.cos(hd-cam.yaw));cam.yaw+=d*Math.min(1,dt*(1.2+vs*.3));cam.pitch+=(.3-cam.pitch)*Math.min(1,dt*1.5)}
-  const D=(.35+wb*2.2)*cam.zoom,cp=Math.cos(cam.pitch),f=[Math.sin(cam.yaw)*cp,Math.cos(cam.yaw)*cp,Math.sin(cam.pitch)];const e=[cam.T[0]-f[0]*D,cam.T[1]-f[1]*D,Math.max(.32+.12*cam.zoom,cam.T[2]+f[2]*D)];
-  const fv=.95+Math.min(.22,Math.hypot(vs,cam.V[2])*.018);cam.fov+=(fv-cam.fov)*Math.min(1,dt*2);return{e,t:[cam.T[0],cam.T[1],cam.T[2]+D*.1],up:[0,0,1],fov:cam.fov}}
+  const D=(.28+wb*1.9)*cam.zoom,cp=Math.cos(cam.pitch),f=[Math.sin(cam.yaw)*cp,Math.cos(cam.yaw)*cp,Math.sin(cam.pitch)];const e=[cam.T[0]-f[0]*D,cam.T[1]-f[1]*D,Math.max(.32+.12*cam.zoom,cam.T[2]+f[2]*D)];
+  const fv=.9+Math.min(.22,Math.hypot(vs,cam.V[2])*.018);cam.fov+=(fv-cam.fov)*Math.min(1,dt*2);return{e,t:[cam.T[0],cam.T[1],cam.T[2]+D*.1],up:[0,0,1],fov:cam.fov}}
  const dm=()=>{const R=S.R,p=S.p;return new Float32Array([R[0][0],R[1][0],R[2][0],0,R[0][1],R[1][1],R[2][1],0,R[0][2],R[1][2],R[2][2],0,p[0],p[1],p[2],1])};
  /* frame */
 let errs=0;function frame(){try{return frame0()}catch(e){console.warn('Drone Lab 3D',e);if(++errs>3){ok=false;const c2=document.getElementById('dlcv');if(c2)c2.style.display='';if(cv)cv.remove();if(vig)vig.remove();if(labels)labels.remove()}return false}}
