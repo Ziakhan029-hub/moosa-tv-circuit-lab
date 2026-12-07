@@ -2835,7 +2835,7 @@ out vec2 vP;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&
 precision highp float;precision highp int;in vec2 vP;out vec4 o;uniform vec3 uF,uR,uU,uSun,uSunC,uSkyC,uHor;uniform vec2 uTan;uniform float uT,uExpo;
 ${NOISE}
 void main(){vec3 d=normalize(uF+vP.x*uTan.x*uR+vP.y*uTan.y*uU);float h=d.z;vec3 col=mix(uHor,uSkyC,pow(max(h,0.),.45));if(h<0.)col=uHor*.97;
- float sd=max(dot(d,uSun),0.);col+=uSunC*(pow(sd,1400.)*90.+pow(sd,14.)*.22+pow(sd,3.)*.06);
+ float sd=max(dot(d,uSun),0.);col+=uSunC*(pow(sd,1800.)*80.+pow(sd,60.)*.35+pow(sd,6.)*.05);
  if(h>0.){vec2 uv=d.xy/(h+.06)*.7+vec2(uT*.008,uT*.003);float c=fbm(uv*1.3);c=smoothstep(.56,.84,c);float s2=fbm(uv*1.3+uSun.xy*.1);
   vec3 cc=mix(vec3(1.2,1.2,1.25)*1.9,vec3(.6,.65,.75)*1.35,smoothstep(.45,.85,s2))+uSunC*pow(sd,8.)*.5;col=mix(col,cc,c*smoothstep(0.,.2,h)*.95);}
  o=vec4(pow(aces(col*uExpo),vec3(1./2.2)),1.);}`;
@@ -2882,7 +2882,7 @@ void main(){float d=length(vUV);if(d>1.)discard;float a;
   g.cyl([WS[0],WS[1],0],[0,0,1],.04,3,8,'#c9ced4');
   const hill=(r0,r1,amp,base,top,snow)=>{const I=160,J=6,H=(i,j)=>{const a=i/I*2*Math.PI,t=j/J;let h=0;[[3,.5,.3],[5,.35,1.1],[8,.25,2.2],[13,.15,.7],[21,.1,1.9],[34,.06,.4]].forEach(([f,A,p])=>h+=A*Math.sin(f*a+p+r0));return Math.max(0,(h*.7+.55))*amp*Math.sin(t*Math.PI)*(t<.5?1:1)};
    const pt=(i,j)=>{const a=i/I*2*Math.PI,r=r0+(r1-r0)*j/J;return[Math.cos(a)*r,Math.sin(a)*r,H(i%I,j)-2]};
-   for(let i=0;i<I;i++)for(let j=0;j<J;j++){const a=pt(i,j),b=pt(i+1,j),c=pt(i+1,j+1),d=pt(i,j+1),z=(a[2]+c[2])/2,col=snow&&z>amp*.62?'#e8edf2':z>amp*.4?top:base;g.quad(a,b,c,d,col,[0,0,-100])}};
+   for(let i=0;i<I;i++)for(let j=0;j<J;j++){const a=pt(i,j),b=pt(i+1,j),c=pt(i+1,j+1),d=pt(i,j+1),z=(a[2]+c[2])/2,col=snow&&z>amp*.8?'#9aa6ad':z>amp*.4?top:base;g.quad(a,b,c,d,col,[0,0,-100])}};
   hill(380,620,45,'#3f6b38','#4d7347');hill(900,1500,260,'#4b5f52','#6f7a7c',1);
   stat=mesh(g);
   const gb=GB();gb.v([-.022,0,0],[0,-1,0],lin('#2a521a'));gb.v([.022,0,0],[0,-1,0],lin('#2a521a'));gb.v([0,0,.4],[0,-1,0],lin('#6f9e3f'));gb.v([.022,0,0],[0,-1,0],lin('#2a521a'));gb.v([.05,.01,.26],[0,-1,0],lin('#5f8f38'));gb.v([0,0,.4],[0,-1,0],lin('#6f9e3f'));
