@@ -4,6 +4,18 @@ A circuit simulator for moosa.tv students that runs in the browser. Build circui
 
 **Live:** https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/
 
+## Sections
+
+The lab is split into sections, picked with the tabs under the title. Each section has its own modules, and more modules are added over time.
+
+| Section | Modules |
+|---|---|
+| **Electronics** | Circuits (breadboard workbench), Arduino (blocks and code), Drone Lab |
+| **Electrical Power** | Power grid (missions from the power station to your home), AC circuits, Power systems (EE) |
+| **Mechanical** | Coming soon: gears, levers and pulleys, springs and pendulums, four-stroke engine, robot arm |
+
+Add `?sec=el`, `?sec=pw` or `?sec=me` to the URL to open a section directly.
+
 ## What it does
 
 - **Breadboard view.** Drag parts onto the workbench, click a terminal or breadboard hole to start a wire, and click another to finish it. Click empty space while drawing to add a bend.
@@ -35,7 +47,7 @@ Voltages are AC RMS values, solved as a steady state. Transformers are ideal, wi
 
 ## AC circuits mode
 
-Pick **AC circuits** at the top right. It has its own board, parts and labs, at college / first-year university level.
+Open **Electrical Power → AC circuits**. It has its own board, parts and labs, at college / first-year university level.
 
 - **Parts:** AC Source (sine, square or DC; voltage, frequency, phase), Resistor, Inductor (with coil resistance), Capacitor, Switch, AC Ammeter and AC Voltmeter. Values can be set with preset chips or a log slider.
 - **Engine:** modified nodal analysis with complex phasors (RMS). Sources at different frequencies are solved one at a time and added (superposition); a square wave is expanded into its Fourier series (odd harmonics up to the 63rd). DC steady state treats capacitors as open and inductors as short circuits. Short circuits across a source are detected and explained.
@@ -52,7 +64,7 @@ Pick **AC circuits** at the top right. It has its own board, parts and labs, at 
 
 ## Drone Lab
 
-In **Basic** mode, press **Drone Lab** (toolbar, or the card at the top of the parts panel) to design, build, program and fly a quadcopter. It follows the same four steps as a real university drone project, and is written for beginners: plain-language explanations, ready-made kits, guided assembly and an Easy flying mode, with the full engineering detail one click away.
+Open **Electronics → Drone Lab** (or the card at the top of the parts panel) to design, build, program and fly a quadcopter. It follows the same four steps as a real university drone project, and is written for beginners: plain-language explanations, ready-made kits, guided assembly and an Easy flying mode, with the full engineering detail one click away.
 
 1. **Parts.** Start from a ready-made kit (Trainer, Racer, Heavy lifter) or choose a frame (250 mm, F450, 650 mm), motors (2205 2300KV, 2306 2450KV, 2212 920KV, 3508 580KV), propellers (5" to 13"), ESCs (20, 30 or 45 A), a LiPo battery (3S/4S, 1300 to 5200 mAh), a flight controller (Arduino Nano or Uno with an MPU-6050, or an F4 board), a receiver, extras (barometer, GPS, FPV camera) and a payload. Each part shows a small drawing and says what it does. A summary answers three questions (Can it fly? How long? Any problems?), and the full numbers are one click away: all-up weight, maximum thrust, thrust-to-weight ratio, hover throttle, hover current and flight time. It warns when props are too big for the frame, an ESC or motor would be overloaded, the battery's C rating is too low, or the drone cannot lift itself.
 2. **Assembly.** Eight guided steps on a detailed top-view drawing (the arms that need attention pulse), with a progress bar and a wiring diagram: mount the motors and ESCs, fit and orient the flight controller, connect the ESC signal wires to outputs M1–M4, wire and bind the receiver, spin-test each motor's direction (and swap two wires to reverse it), fit CW or CCW props, and strap on the battery (its position moves the centre of gravity). A pre-flight check lists every mistake. Mistakes have real effects in flight: a backwards flight controller, swapped ESC wires or a wrong prop flips the drone, and a reversed motor makes it spin.
@@ -65,7 +77,7 @@ In **Basic** mode, press **Drone Lab** (toolbar, or the card at the top of the p
 
 ## Advanced mode (EE / power systems)
 
-Switch **Basic | AC circuits | Advanced (EE)** at the top right. Advanced mode has its own board and works with single-line diagrams of three-phase networks, at university or diploma level.
+Open **Electrical Power → Power systems (EE)**. Advanced mode has its own board and works with single-line diagrams of three-phase networks, at university or diploma level.
 
 - **Parts:** External Grid, Generator (coal, gas, hydro, nuclear, diesel), Solar Farm, Wind Farm, Busbar, Transformer (Z%, X/R, vector group YNd1 / Dyn11 / YNyn0 / Yd1, HV tap), Line / Cable (132, 33 and 11 kV overhead, 11 kV cable, 400 V), Circuit Breaker with an IEC overcurrent and earth-fault relay, Load (P, pf, daily profile), Induction Motor, Capacitor Bank, Unbalanced 400 V load.
 - **Load flow:** per-unit on a 100 MVA base, Newton–Raphson, with generator reactive limits. Busbars show kV, pu and angle (including transformer phase shift). Lines and transformers show MW, MVAr and % loading.
