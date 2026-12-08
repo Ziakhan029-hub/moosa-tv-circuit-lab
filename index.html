@@ -382,6 +382,32 @@ kbd{display:inline-block;min-width:16px;text-align:center;font:700 11px ui-monos
 .dl-glab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .dl-glab b{position:absolute;transform:translate(-50%,-50%);min-width:1.6em;text-align:center;padding:.05em .35em;border-radius:.4em;background:rgba(20,20,24,.55);color:#fff;font-weight:800;line-height:1.3}
 .dl-glab b.nx{background:#ff7a1a;box-shadow:0 0 14px rgba(255,140,40,.8)}.dl-glab b.ok{background:#1f9d47}
+
+/* Sections: Electronics, Electrical Power, Mechanical */
+.secnav{max-width:1600px;margin:0 auto;padding-top:8px;padding-bottom:2px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.secs{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:4px}
+.secs button{display:flex;align-items:center;gap:7px;border:0;background:none;border-radius:9px;min-height:38px;padding:0 14px;font-weight:700;font-size:15px;color:var(--mut);cursor:pointer;white-space:nowrap}
+.secs button svg{width:18px;height:18px;flex:none}
+.secs button:hover{color:var(--ink)}
+.secs button[aria-pressed=true]{background:var(--brand);color:var(--onbrand)}
+.mods{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mods button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;min-height:32px;padding:0 13px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mods button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mods span{color:var(--mut);font-size:13.5px}
+body.sec-el #misb,body.sec-pw #dronb,body.sec-pw #dcard,body.sec-pw #codeb,body.sec-pw #codep{display:none!important}
+.mech{max-width:1100px;margin:0 auto}
+.mech-hd{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.mech-hd h2{margin:0 0 2px;font-size:20px}.mech-hd p{margin:0;color:var(--mut);font-size:15px}
+.mech-ic{flex:none;width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center}.mech-ic svg{width:28px;height:28px}
+.mech-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.mech-g>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.mech-g b{font-size:15.5px}.mech-g small{color:var(--mut);font-size:13.5px;line-height:1.4;flex:1}
+.mech-g i{font-style:normal;align-self:flex-start;margin-top:6px;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--bg);color:var(--mut)}
+@media(max-width:700px){
+ .secnav{padding-top:4px;gap:6px}
+ .secs{width:100%;box-sizing:border-box}.secs button{flex:1;justify-content:center;padding:0 6px;font-size:13.5px;gap:5px}.secs button svg{width:16px;height:16px}
+ .mods{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}
+}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs">
@@ -405,8 +431,9 @@ kbd{display:inline-block;min-width:16px;text-align:center;font:700 11px ui-monos
   <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/></svg></span>
   <h1>moosa.tv Circuit Lab</h1>
   <p id="hdp">Build a circuit on the workbench, then press Start Simulation</p>
-  <div class="seg mode" role="group" aria-label="Mode"><button type="button" id="mbasic" aria-pressed="true">Basic</button><button type="button" id="mac" aria-pressed="false">AC circuits</button><button type="button" id="madv" aria-pressed="false">Advanced (EE)</button></div>
+  <div class="seg mode" role="group" aria-label="Mode" hidden><button type="button" id="mbasic" aria-pressed="true">Basic</button><button type="button" id="mac" aria-pressed="false">AC circuits</button><button type="button" id="madv" aria-pressed="false">Advanced (EE)</button></div>
 </header>
+<nav class="band secnav" aria-label="Sections"><div class="secs" id="secs"><button type="button" data-sec="el" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Electronics</button><button type="button" data-sec="pw" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Electrical Power</button><button type="button" data-sec="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/></svg>Mechanical</button></div><div class="mods" id="mods" aria-label="Modules"></div></nav>
 
 <main class="band">
   <div class="wrap">
@@ -464,6 +491,16 @@ kbd{display:inline-block;min-width:16px;text-align:center;font:700 11px ui-monos
       <div class="lib" id="tiles"></div>
     </aside>
   </div>
+  <section class="mech" id="mech" hidden>
+    <div class="mech-hd"><span class="mech-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/></svg></span><div><h2>Mechanical lab</h2><p>New modules are on the way. Each one gets a hands-on simulator, like the circuit workbench and the Drone Lab.</p></div></div>
+    <div class="mech-g">
+      <div><b>Gears and gear ratios</b><small>Mesh gears, trade speed for torque, build a gearbox.</small><i>Coming soon</i></div>
+      <div><b>Levers and pulleys</b><small>Lift heavy loads with less force and see why it works.</small><i>Coming soon</i></div>
+      <div><b>Springs and pendulums</b><small>Oscillation, energy and damping you can tune live.</small><i>Coming soon</i></div>
+      <div><b>Engine: four-stroke</b><small>Pistons, crankshaft and valves, cycle by cycle.</small><i>Coming soon</i></div>
+      <div><b>Robot arm</b><small>Joints, reach and control, from servo angles to motion.</small><i>Coming soon</i></div>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -2032,7 +2069,7 @@ $('vbb').addEventListener('click',()=>setView('bb'));$('vsch').addEventListener(
 $('zi').addEventListener('click',()=>zoom(1/1.25));$('zo').addEventListener('click',()=>zoom(1.25));$('zf').addEventListener('click',fitView);
 $('fab').addEventListener('click',()=>{$('menu').hidden=true;$('side').classList.toggle('open')});
 $('trayx').addEventListener('click',()=>$('side').classList.remove('open'));
-function buildMenu(){$('menu').innerHTML=[['misb',ADV?'Exercises':ACM?'AC labs':'Missions: power grid']].concat(ADV?[['advb','Power system study']]:ACM?[['acb','Instruments']]:[['dronb','Drone Lab']]).concat([['mbasic','Basic mode'],['mac','AC circuits mode'],['madv','Advanced mode (EE)']].filter(([id])=>id!==({basic:'mbasic',ac:'mac',adv:'madv'})[curMode()])).concat([['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']]).concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">'+(ADV?'Networks':ACM?'Circuits':'Examples')+'</div>'+(ADV?EXA:ACM?EXC:EX).map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
+function buildMenu(){$('menu').innerHTML=[['misb',ADV?'Exercises':ACM?'AC labs':'Missions: power grid']].concat(ADV?[['advb','Power system study']]:ACM?[['acb','Instruments']]:SEC==='pw'?[]:[['dronb','Drone Lab'],['codeb','Arduino code']]).filter(([id])=>!(id==='misb'&&SEC==='el')).concat([['undo','Undo'],['rot','Rotate selected'],['delb','Delete selected'],['clear','Clear board']]).concat(view==='sch'?[['tidy','Auto-arrange schematic']]:[]).map(([id,n])=>`<button type="button" data-m="${id}">${n}</button>`).join('')+'<hr><div class="mh">'+(ADV?'Networks':ACM?'Circuits':'Examples')+'</div>'+(ADV?EXA:ACM?EXC:EX).map((x,i)=>`<button type="button" data-x="${i}">${x.n}</button>`).join('')}
 $('more').addEventListener('click',()=>{const m=$('menu');if(m.hidden)buildMenu();m.hidden=!m.hidden;$('more').setAttribute('aria-expanded',!m.hidden);$('side').classList.remove('open')});
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('menu').hidden=true;$('more').setAttribute('aria-expanded','false');if(b.dataset.m)$(b.dataset.m).click();else loadEx(+b.dataset.x)});
 
@@ -2537,7 +2574,7 @@ const el=document.createElement('div');el.id='drone';el.className='drone';el.hid
 let RAF=0,LT=0,KEYS={},KT={},stk={l:null,r:null},lastHud=0,uiTab=null;
 function open(show){el.hidden=!show;if(show){render();loop0()}else{cancelAnimationFrame(RAF);RAF=0}}
 function render(){uiTab=DR.tab;const t=[['parts','1 · Parts'],['asm','2 · Assembly'],['code','3 · Code'],['fly','4 · Fly']];
- el.innerHTML=`<div class="dl-top"><button type="button" class="dl-back" data-dx>‹ Circuits</button><b class="dl-ttl">Drone Lab</b><div class="seg dl-tabs">${t.map(([k,n])=>`<button type="button" data-dt="${k}" aria-pressed="${DR.tab===k}">${n}</button>`).join('')}</div><button type="button" class="dl-mb" data-dm>Missions ${DR.done.filter(Boolean).length}/${MIS.length}</button></div><div class="dl-body" id="dlb"></div><div class="dl-mis" id="dlmis" hidden></div>${DEFS}`;
+ el.innerHTML=`<div class="dl-top"><button type="button" class="dl-back" data-dx>‹ Electronics</button><b class="dl-ttl">Drone Lab</b><div class="seg dl-tabs">${t.map(([k,n])=>`<button type="button" data-dt="${k}" aria-pressed="${DR.tab===k}">${n}</button>`).join('')}</div><button type="button" class="dl-mb" data-dm>Missions ${DR.done.filter(Boolean).length}/${MIS.length}</button></div><div class="dl-body" id="dlb"></div><div class="dl-mis" id="dlmis" hidden></div>${DEFS}`;
  body();}
 function body(){const b=$('dlb');b.innerHTML=({parts:partsUI,asm:asmUI,code:codeUI,fly:flyUI})[DR.tab]();if(DR.tab==='fly')flyInit();if(DR.tab==='code')codeInit()}
 const PDESC={frame:'The body that holds everything together.',motor:'They spin the propellers.',prop:'They push air down, which lifts the drone.',esc:'Speed controllers: they set how fast each motor spins.',bat:'Gives power to everything.',fc:'The brain. It runs your code and keeps the drone level.',rx:'Gets your commands from the remote control.'};
@@ -3047,6 +3084,34 @@ try{if(new URLSearchParams(location.search).get('drone')){if(curMode()!=='basic'
 
 })();
 
+
+/* ================= SECTIONS: Electronics · Electrical Power · Mechanical ================= */
+let SEC='el';
+const SECS={el:{mods:[['circ','Circuits'],['ard','Arduino'],['drone','Drone Lab']],hd:'Electronics: build circuits, program an Arduino, build and fly a drone'},
+ pw:{mods:[['grid','Power grid'],['ac','AC circuits'],['ee','Power systems (EE)']],hd:null},
+ me:{mods:[],hd:'Mechanical: new modules are coming soon'}};
+function curMod(){if(SEC==='me')return'';if(SEC==='pw'){const m=curMode();return m==='ac'?'ac':m==='adv'?'ee':'grid'}
+ const d=$('drone');if(d&&!d.hidden)return'drone';return $('codep').hidden?'circ':'ard'}
+function syncSec(){['el','pw','me'].forEach(s=>document.body.classList.toggle('sec-'+s,SEC===s));
+ document.querySelectorAll('#secs [data-sec]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sec===SEC));
+ const m=curMod();$('mods').innerHTML=SEC==='me'?'<span>Modules will appear here as they are added</span>':SECS[SEC].mods.map(([k,n])=>`<button type="button" data-mod="${k}" aria-pressed="${k===m}">${n}</button>`).join('');
+ const me=SEC==='me';$('mech').hidden=!me;document.querySelector('main .wrap').hidden=me;
+ if(SECS[SEC].hd&&!(SEC==='el'&&m==='circ'))$('hdp').textContent=SECS[SEC].hd;
+ else if(SEC==='el')$('hdp').textContent='Build a circuit on the workbench, then press Start Simulation';
+ else if(m==='grid')$('hdp').textContent='Power grid: carry electricity from the power station to every home'}
+function goMod(k){SEC=({circ:'el',ard:'el',drone:'el',grid:'pw',ac:'pw',ee:'pw'})[k]||SEC;try{localStorage.setItem('circuitlab-sec',SEC);localStorage.setItem('circuitlab-mod-'+SEC,k)}catch(e){}
+ const want={circ:'basic',ard:'basic',drone:'basic',grid:'basic',ac:'ac',ee:'adv'}[k];if(curMode()!==want)setMode(want);
+ if(k==='circ'){openCode(false);openMis(false)}else if(k==='ard'){openMis(false);openCode(true)}else if(k==='drone'){openCode(false);$('dronb').click()}else if(k==='grid'){openCode(false);openMis(true)}
+ syncSec()}
+function goSec(s){if(s==='me'){SEC='me';try{localStorage.setItem('circuitlab-sec','me')}catch(e){}if(running)$('run').click();return syncSec()}
+ let k=null;try{k=localStorage.getItem('circuitlab-mod-'+s)}catch(e){}if(!SECS[s].mods.some(([m])=>m===k))k=SECS[s].mods[0][0];if(k==='drone')k='circ';goMod(k)}
+$('secs').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b&&b.dataset.sec!==SEC)goSec(b.dataset.sec)});
+$('mods').addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(b)goMod(b.dataset.mod)});
+try{const mo=new MutationObserver(()=>syncSec());[$('drone'),$('codep')].forEach(x=>x&&mo.observe(x,{attributes:true,attributeFilter:['hidden']}))}catch(e){}
+try{let s=null;try{s=localStorage.getItem('circuitlab-sec')}catch(e){}const q=new URLSearchParams(location.search);
+ if(['el','pw','me'].includes(q.get('sec')))s=q.get('sec');else if(q.get('drone'))s='el';else if(q.get('mode'))s=q.get('mode')==='basic'?'el':'pw';
+ const m=curMode();if(!['el','pw','me'].includes(s))s=m==='basic'?'el':'pw';
+ if(s==='el'&&m!=='basic')setMode('basic');SEC=s;if(s==='pw'&&m==='basic')openCode(false);syncSec()}catch(e){console.warn('sections',e)}
 }
 </script>
 </body></html>
