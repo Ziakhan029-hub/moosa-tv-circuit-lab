@@ -3443,6 +3443,7 @@ function open(k){if(MODS[k])cur=k;try{localStorage.setItem('mx-cur',cur)}catch(e
 function show(on){if(on){if(!root)open(cur);if(!RAF){LT=0;RAF=requestAnimationFrame(frame)}}else if(RAF){cancelAnimationFrame(RAF);RAF=0}}
 document.addEventListener('keydown',e=>{if(!root||root.hidden||(e.target.closest&&e.target.closest('input,textarea,select')))return;const k=e.key.toLowerCase();if(cur!=='arm')return;if(k.startsWith('arrow')){e.preventDefault();KEYS[k]=1}if(k===' '){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(!e.repeat&&ARM.act('grip'))side()}});
 document.addEventListener('keyup',e=>{KEYS[e.key.toLowerCase()]=0});
+globalThis.MXT=MODS;
 return{mods:LIST,has:k=>!!MODS[k],open,show,get cur(){return cur},hd:k=>(MODS[k]||M()).hd};
 })();
 
