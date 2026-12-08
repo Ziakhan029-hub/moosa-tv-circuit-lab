@@ -12,9 +12,19 @@ The lab is split into sections, picked with the tabs under the title. Each secti
 |---|---|
 | **Electronics** | Circuits (breadboard workbench), Arduino (blocks and code), Drone Lab |
 | **Electrical Power** | Power grid (missions from the power station to your home), AC circuits, Power systems (EE) |
-| **Mechanical** | Coming soon: gears, levers and pulleys, springs and pendulums, four-stroke engine, robot arm |
+| **Mechanical** | Gears, Levers & pulleys, Springs & pendulums, Four-stroke engine, Robot arm |
 
 Add `?sec=el`, `?sec=pw` or `?sec=me` to the URL to open a section directly.
+
+## Mechanical lab
+
+Each module is a live simulator with sliders, readouts, four challenges and a short "How it works" note.
+
+- **Gears:** set teeth on the motor and output gears, add an idler or a second compound stage. Gears mesh tooth to tooth; ratio, output speed, torque, direction and losses update live.
+- **Levers and pulleys:** move the fulcrum and balance a load on a lever, or lift a crate with 1 to 6 supporting ropes and see the force saved and the extra rope pulled.
+- **Springs and pendulums:** drag the weight or the bob and let go. Real-time physics (RK4 for the pendulum), a live graph, measured period and an energy split, on Earth, the Moon, Mars or Jupiter.
+- **Four-stroke engine:** a cut-away cylinder with piston, connecting rod, crankshaft, flywheel, camshafts, valves and spark plug, plus a pressure–volume chart. Slow, medium or real speed, and step stroke by stroke.
+- **Robot arm:** a three-joint arm with inverse kinematics. Click or drag to aim, Space to grab, or drive each joint yourself. Pick up blocks, fill the bin, build a tower.
 
 ## What it does
 
