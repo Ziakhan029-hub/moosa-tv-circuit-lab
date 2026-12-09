@@ -26,6 +26,9 @@ Each module is a live simulator with sliders, readouts, four challenges and a sh
 - **Four-stroke engine:** a cut-away cylinder with piston, connecting rod, crankshaft, flywheel, camshafts, valves and spark plug, plus a pressure–volume chart. Slow, medium or real speed, and step stroke by stroke.
 - **Robot arm:** a three-joint arm with inverse kinematics. Click or drag to aim, Space to grab, or drive each joint yourself. Pick up blocks, fill the bin, build a tower.
 - **Car workshop:** a full 3D garage (WebGL2, no libraries) with a car whose bonnet is open; drag to orbit, scroll to zoom, click real 3D parts. There are ten customer job cards, each with one hidden fault (flat battery, corroded terminal, blown fuel pump fuse, crank sensor, ignition coil, fouled plug, drive belt, alternator, cooling fan, headlight bulb). Use the key, inspect parts, probe with a multimeter (volts or ohms, live while cranking), read and clear codes with a scan tool, then replace parts. Stars drop for parts replaced for nothing, codes left stored, or a customer comeback.
+  - Workshop tools on the right edge of the view open as draggable windows: multimeter (dial OFF/V/Ω, probe leads drawn to the part), oscilloscope (coil firing spikes, crank sensor tooth pattern), diagnostic system (identify, fault codes, live data, clear), fuel pressure gauge on the rail test port, jump starter, wiring diagram, work order (pick the cause: a wrong cause costs a star) and invoice.
+  - A dashboard panel with RPM and temperature gauges, warning lights and an OFF / ON / START key. Camera views: engine close-up, bay, top-down, free 3D.
+  - Synthesised engine sound (Web Audio): idle with misfire stumbles, starter whine, solenoid clicks on a weak battery, fuel pump prime, cooling fan, belt squeal. Mute from the tools menu.
 
 ## What it does
 
