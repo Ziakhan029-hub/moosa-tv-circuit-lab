@@ -4066,7 +4066,8 @@ try{const mo=new MutationObserver(()=>syncSec());[$('drone'),$('codep')].forEach
 try{let s=null;try{s=localStorage.getItem('circuitlab-sec')}catch(e){}const q=new URLSearchParams(location.search);
  if(['el','pw','me'].includes(q.get('sec')))s=q.get('sec');else if(q.get('drone'))s='el';else if(q.get('mode'))s=q.get('mode')==='basic'?'el':'pw';
  const m=curMode();if(!['el','pw','me'].includes(s))s=m==='basic'?'el':'pw';
- if(s==='el'&&m!=='basic')setMode('basic');SEC=s;if(s==='me')goSec('me');else if(s==='pw'&&m==='basic')openCode(false);syncSec()}catch(e){console.warn('sections',e)}
+ if(s==='el'&&m!=='basic')setMode('basic');SEC=s;if(s==='me')goSec('me');else if(s==='pw'&&m==='basic')openCode(false);syncSec();
+ const qm=q.get('mod');if(qm&&qm!=='drone'&&(MX.has(qm)||['circ','ard','grid','ac','ee'].includes(qm)))goMod(qm)}catch(e){console.warn('sections',e)}
 }
 </script>
 </body></html>
