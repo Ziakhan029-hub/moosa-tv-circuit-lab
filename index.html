@@ -421,6 +421,27 @@ body.sec-el #misb,body.sec-pw #dronb,body.sec-pw #dcard,body.sec-pw #codeb,body.
 .mx-pend{border:1px solid #f0a020;background:color-mix(in srgb,#f0a020 10%,var(--panel));border-radius:12px;padding:10px;display:grid;gap:6px;font-size:13.5px;line-height:1.4}
 .mx-log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:12.5px;line-height:1.42}.mx-log li{border-left:2px solid var(--line);padding-left:8px}.mx-log li:first-child{border-left-color:var(--ink)}.mx-log time{color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}
 .mx-res{text-align:center;display:grid;gap:2px}.mx-res .stars{font-size:30px;color:#e0a400;letter-spacing:4px}
+.cw-ov{position:absolute;inset:0;pointer-events:none;z-index:2;color:#e8eaed}.cw-ov[hidden]{display:none}.cw-ov>*{pointer-events:auto}
+.cw-menu{position:absolute;right:10px;top:10px;max-height:calc(100% - 20px);overflow:auto;display:flex;flex-direction:column;gap:3px;background:rgba(18,20,24,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:5px;scrollbar-width:none}
+.cw-menu button{width:76px;min-height:48px;border:0;border-radius:10px;background:none;color:#cfd4da;font-family:inherit;font-weight:600;font-size:10.5px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:4px 2px}
+.cw-menu button:hover{background:rgba(255,255,255,.08)}.cw-menu button[aria-pressed=true]{background:#fff;color:#111}.cw-menu svg{width:19px;height:19px}
+.cw-win{position:absolute;background:rgba(22,24,28,.97);color:#e8eaed;border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5);font-size:13px;overflow:hidden;max-height:calc(100% - 20px);display:flex;flex-direction:column}.cw-win[hidden]{display:none}
+.cw-win header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 7px 6px 12px;cursor:move;background:rgba(255,255,255,.06);touch-action:none;user-select:none;flex:none}
+.cw-win header b{font-size:13px}.cw-win header button{border:0;background:rgba(255,255,255,.12);color:inherit;width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:17px;line-height:1}
+.cw-b{padding:10px 12px 12px;display:grid;gap:8px;overflow:auto}
+.cw-win.meter{background:linear-gradient(160deg,#ffd24a,#d89a12);color:#1a1a1a;border-color:#a87408}.cw-win.meter header{background:rgba(0,0,0,.1)}
+.cw-win.diag header{background:#c62828;color:#fff}.cw-win.paper{background:#f7f5ef;color:#1d1d1f}.cw-win.paper header{background:#e7e3d8}
+.cw-win.fuelw .cw-b{justify-items:center}
+.cw-lcd{background:linear-gradient(#c9d8b6,#9fb08b);color:#1a2214;border-radius:8px;padding:8px 10px;font:700 28px/1 ui-monospace,Menlo,monospace;text-align:right;box-shadow:inset 0 2px 6px rgba(0,0,0,.35);min-height:30px}.cw-lcd small{font-size:12px;margin-left:4px}
+.cw-dial{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.cw-dial.two{grid-template-columns:1fr 1fr}
+.cw-dial button,.cw-btn{border:0;border-radius:8px;min-height:34px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;background:#2a2d31;color:#fff;padding:4px 8px;text-align:center}
+.cw-dial button[aria-pressed=true]{background:#fff;color:#111;box-shadow:inset 0 0 0 2px #111}.cw-btn.pri{background:#fff;color:#111}.cw-win.paper .cw-btn{background:#1d1d1f}
+.cw-note{font-size:12px;line-height:1.42;opacity:.82}.cw-sub{font-size:12px;font-weight:700;display:grid;gap:4px}
+.cw-scr{background:#071510;border-radius:8px;display:block;width:100%;height:auto}
+.cw-rows{display:grid;gap:3px;font:600 12px/1.35 ui-monospace,Menlo,monospace;background:#0b1611;color:#7cffb2;border-radius:8px;padding:9px;white-space:normal}.cw-rows b{color:#ffd27c}
+.cw-tbl{width:100%;border-collapse:collapse;font-size:12.5px}.cw-tbl td,.cw-tbl th{padding:5px 6px;border-bottom:1px solid rgba(0,0,0,.1);text-align:left;vertical-align:top}.cw-tbl td:last-child{text-align:right}.cw-tbl tr:last-child th:last-child{text-align:right}
+.cw-win select{width:100%;box-sizing:border-box;background:#fff;color:#111;border:1px solid rgba(0,0,0,.25);border-radius:8px;padding:6px;font:inherit}
+@media(max-width:700px){.cw-menu button{width:60px;font-size:9.5px}.cw-win{max-width:calc(100% - 90px)}}
 @media(max-width:900px){.mx-wrap{grid-template-columns:1fr}.mx-stage{height:58vh;min-height:330px}.mx-side{height:auto;min-height:0}}
 @media(max-width:700px){
  .secnav{padding-top:4px;gap:6px}
@@ -3513,7 +3534,7 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   add(at(sell(.03,.36,.07,.2),2.1,0,.48),'#0e0f10','plastic');add(at(sell(.02,.5,.025,.3),2.08,0,.32),'#0e0f10','plastic');
   [1,-1].forEach(sg=>{add(at(sell(.02,.12,.05,.35),-2.1,sg*.55,.8),'#b3141a','glass',{matf:()=>[60,0,.6,.4]});add(at(sell(.07,.11,.05,.35),.78,sg*.93,1.0),'#a3191f','paint');add(at(sell(.02,.06,.012,.4),-.05,sg*.865,.78),'#d7dce1','chrome');add(at(sell(.02,.06,.012,.4),-1.0,sg*.85,.8),'#d7dce1','chrome')});
   // hood (open)
-  const HM=mMul(mT(.98,0,.875),mRy(-1.18));const hood=grid(40,24,(u,v)=>{const x=u*1.06,w=Math.max(.05,wPl(.98+x)*.93-.03),y=(v*2-1)*w;return[x,y,.012*(1-(v*2-1)**2)-.04*u*u]});fix(hood,[.5,0,-1]);add(xf(hood,HM),'#a3191f','paint',{back:1});
+  const HM=mMul(mT(.98,0,.875),mRy(-1.74));const hood=grid(40,24,(u,v)=>{const x=u*1.06,w=Math.max(.05,wPl(.98+x)*.93-.03),y=(v*2-1)*w;return[x,y,.012*(1-(v*2-1)**2)-.04*u*u]});fix(hood,[.5,0,-1]);add(xf(hood,HM),'#a3191f','paint',{back:1});
   const hp=mP(HM,[.88,.5,0]);add(tube([[1.84,.52,.62],[(1.84+hp[0])/2,(.52+hp[1])/2,(.62+hp[2])/2],hp],.008,8),'#c9ced3','chrome');
   // wheels
   const rim=lathe([[0,.07],[.05,.075],[.17,.07],[.2,.055],[.205,.03],[.205,-.06],[.19,-.07],[0,-.07]],44),disc=cyl(.17,.02,36);
@@ -3527,9 +3548,9 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   add(at(sell(.018,.27,.24,.15),1.875,0,.54),'#141516','plastic',{id:'fan'});const FC=[1.845,0,.54];
   for(let k=0;k<7;k++)add(xf(sell(.006,.05,.1,.6),mMul(mT(...FC),mMul(mRx(k*TAU/7),mMul(mT(0,0,.12),mRz(.35))))),'#2a2d32','plastic',{id:'fan',spin:'fan',c:FC});add(xf(cyl(.04,.04,24),mMul(mT(...FC),mRy(Math.PI/2))),'#4a5058','metal',{id:'fan',spin:'fan',c:FC});
   [['hlL',1],['hlR',-1]].forEach(([id,sg])=>{add(at(sell(.06,.15,.065,.35),2.0,sg*.6,.66),'#9aa3ac','chrome',{id});add(at(sell(.066,.155,.07,.4),2.012,sg*.6,.66),'#f4f6f8','glass',{id,alpha:.45,ns:1,matf:car=>car.lit(id)?[10,0,.8,3.2]:[220,0,1,0]})});
-  add(at(sell(.22,.3,.18,.22),1.4,0,.48),'#7d848b','metal',E);add(at(sell(.2,.27,.05,.3),1.4,0,.3),'#24262a','metal',E);add(at(sell(.12,.27,.05,.3),1.41,0,.7),'#18191c','gloss',E);
-  for(let i=1;i<=4;i++){const y=.18-(i-1)*.12;add(at(sell(.03,.025,.045,.3),1.41,y,.78),'#1d1e21','gloss',Object.assign({id:'coil'+i},E));add(at(sell(.02,.018,.012,.3),1.41,y,.83),'#7a7f86','plastic',Object.assign({id:'coil'+i},E))}
-  add(tube([[1.47,.27,.79],[1.47,-.27,.79]],.007,8),'#121314','rubber',E);
+  add(at(sell(.22,.3,.18,.22),1.4,0,.48),'#7d848b','metal',E);add(at(sell(.2,.27,.05,.3),1.4,0,.3),'#24262a','metal',E);add(at(sell(.125,.29,.045,.18),1.41,0,.705),'#b4bbc2','alu',E);for(let k=0;k<5;k++)for(const sx of[-1,1])add(at(cyl(.007,.012,12),1.41+sx*.112,-.24+k*.12,.745),'#dfe3e7','chrome',E);add(at(cyl(.024,.018,24),1.45,-.23,.758),'#e2b93b','gloss',E);
+  for(let i=1;i<=4;i++){const y=.18-(i-1)*.12,o=Object.assign({id:'coil'+i},E);add(at(sell(.024,.024,.05,.4),1.4,y,.765),'#1a1b1e','gloss',o);add(at(sell(.04,.032,.016,.3),1.405,y,.815),'#141517','gloss',o);add(at(sell(.013,.015,.011,.3),1.44,y,.826),['#3e8ee8','#30a46c','#e5484d','#8a5cf6'][i-1],'gloss',o);add(tube([[1.45,y,.83],[1.48,y,.83],[1.5,y,.8]],.004,6),['#3e8ee8','#30a46c','#e5484d','#8a5cf6'][i-1],'rubber',E)}
+  add(tube([[1.5,.27,.8],[1.5,-.27,.8]],.009,8),'#121314','rubber',E);add(tube([[1.27,.25,.72],[1.27,-.25,.72]],.011,12),'#9aa2aa','metal',Object.assign({id:'rail'},E));add(at(cyl(.012,.025,16),1.27,-.29,.735),'#9aa2aa','metal',Object.assign({id:'rail'},E));add(at(cyl(.015,.014,16),1.27,-.29,.752),'#f2c200','gloss',Object.assign({id:'rail'},E));
   add(xf(cyl(.055,.52,28),mMul(mT(1.12,0,.62),mRx(Math.PI/2))),'#3b3f45','metal',E);for(let i=0;i<4;i++){const y=.18-i*.12;add(tube([[1.13,y,.62],[1.2,y,.73],[1.29,y,.71]],.024,10),'#33373d','metal',E)}
   add(tube([[1.68,.34,.66],[1.55,.36,.73],[1.22,.3,.72],[1.13,.27,.63]],.045,14),'#1d1e20','rubber');add(at(sell(.09,.14,.07,.25),1.72,.35,.68),'#1f2124','plastic');
   add(at(sell(.1,.12,.1,.15),1.15,.54,.55),'#202226','plastic',{id:'bat'});add(at(sell(.03,.1,.003,.2),1.11,.54,.652),'#d8b23a','gloss',{id:'bat'});add(at(cyl(.013,.004,20),1.19,.62,.652),'#2fbf71','gloss',{id:'bat',colf:car=>car.fault()==='bat'?'#1c2026':'#2fbf71'});
@@ -3560,7 +3581,7 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
  projP(p){const V=this.VP;if(!V)return null;const w=V[3]*p[0]+V[7]*p[1]+V[11]*p[2]+V[15];if(w<=0)return null;return[((V[0]*p[0]+V[4]*p[1]+V[8]*p[2]+V[12])/w*.5+.5)*this.W,(1-((V[1]*p[0]+V[5]*p[1]+V[9]*p[2]+V[13])/w*.5+.5))*this.H,w]},
  orbit(dx,dy){const C=this.cam;this.goal=null;C.az-=dx*.0075;C.el=clamp(C.el+dy*.006,.06,1.45)},
  zoom(dy){const C=this.cam;this.goal=null;C.d=clamp(C.d*Math.exp(dy*.0012),1.2,10)},
- view(k){this.goal=k==='car'?{az:.78,el:.3,d:7.2,T:[0,0,.62]}:k==='side'?{az:1.57,el:.42,d:4.2,T:[1.35,-.2,.55]}:{az:.16,el:.95,d:2.25,T:[1.48,0,.5]}},
+ view(k){this.goal={orbit:{az:.78,el:.3,d:7.2,T:[0,0,.62]},car:{az:0,el:1.32,d:6.4,T:[.35,0,.5]},bay:{az:0,el:1.22,d:2.15,T:[1.45,0,.55]},engine:{az:0,el:1.12,d:1.05,T:[1.42,0,.74]},side:{az:1.57,el:.42,d:4.2,T:[1.35,-.2,.55]}}[k]||{az:0,el:1.22,d:2.15,T:[1.45,0,.55]}},
  frame(car,W,H,dpr,dt){const gl=this.gl,cvs=this.cv,w=Math.round(W*dpr),h=Math.round(H*dpr),C=this.cam;if(cvs.width!==w||cvs.height!==h){cvs.width=w;cvs.height=h}this.W=W;this.H=H;
   if(this.goal){const G=this.goal,k=1-Math.exp(-dt*4);let da=G.az-C.az;C.az+=da*k;C.el+=(G.el-C.el)*k;C.d+=(G.d-C.d)*k;C.T=C.T.map((v,i)=>v+(G.T[i]-v)*k);if(Math.abs(da)<.002&&Math.abs(G.d-C.d)<.01)this.goal=null}
   const e=[C.T[0]+C.d*Math.cos(C.el)*Math.cos(C.az),C.T[1]+C.d*Math.cos(C.el)*Math.sin(C.az),Math.max(.12,C.T[2]+C.d*Math.sin(C.el))];this.eye=e;this.fov=.78;
@@ -3592,7 +3613,7 @@ const CP=[['term','Battery + terminal',166,384,46,42,'under 0.3 V drop while cra
  ['fan','Cooling fan',420,120,160,140,'motor 0.5–2 Ω, gets 12 V when the engine is hot'],
  ['rad','Radiator',190,34,620,76,''],['res','Coolant reservoir',860,150,100,110,''],
  ['hlL','Left headlight',30,28,140,84,'bulb 0.4–1 Ω'],['hlR','Right headlight',830,28,140,84,'bulb 0.4–1 Ω'],
- ['ecu','Engine computer (ECU)',860,420,110,90,''],['starter','Starter motor',250,545,120,46,''],['belt','Drive belt',640,230,240,320,'']];
+ ['ecu','Engine computer (ECU)',860,420,110,90,''],['rail','Fuel rail test port',340,448,270,16,'about 350 kPa while cranking or running'],['starter','Starter motor',250,545,120,46,''],['belt','Drive belt',640,230,240,320,'']];
 const CPN={},CPS={};CP.forEach(p=>{CPN[p[0]]=p[1];CPS[p[0]]=p[6]});
 const cbase=id=>/^f\d$/.test(id)?'fuse':/^coil/.test(id)?'coil':/^hl/.test(id)?'bulb':id;
 const JOBS=[
@@ -3610,14 +3631,14 @@ const TOOLIC={look:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const CAR={name:'Car workshop',hd:'Car workshop: find the fault, fix the car',
  intro:'Customers bring in cars with real faults. Test like a technician, find the cause and replace only what is broken.',
  P:Object.assign({done:{}},ld('car')),job:null,res:null,key:'off',temp:22,sysV:12.6,lights:0,crankT:0,fanA:0,beltP:0,hov:null,tool:'look',mm:'V',mis:[0,0,0,0],drain:0,codes:new Set(),log:[],fanCmd:0,fanOn:0,
- start(id){const J=JOBS.find(j=>j.id===id);if(!J)return;Object.assign(this,{job:J,f:J.id,fixed:0,wrong:[],bill:0,min:0,log:[],key:'off',crankT:0,temp:22,sysV:12.6,lights:0,probe:null,mm:'V',tool:'look',pend:null,codes:new Set(STORED[J.id]||[]),runT:0,res:null,tests:0,minV:null,mis:[0,0,0,0],drain:0,fanCmd:0,fanOn:0,comeback:0});this.note(`${J.who} brought in a ${J.car.toLowerCase()}. Start by checking the complaint yourself.`)},
+ start(id){const J=JOBS.find(j=>j.id===id);if(!J)return;Object.assign(this,{job:J,f:J.id,fixed:0,wrong:[],bill:0,min:0,log:[],key:'off',crankT:0,temp:22,sysV:12.6,lights:0,probe:null,mm:'V',tool:'look',pend:null,codes:new Set(STORED[J.id]||[]),runT:0,res:null,tests:0,minV:null,mis:[0,0,0,0],drain:0,fanCmd:0,fanOn:0,comeback:0,parts:[],cause:'',sprobe:null,fprobe:null,jump:0,fp:0,prime:0,wasOn:0,dpage:'home',tdiv:.02});if(this.closeAll)this.closeAll();this.note(`${J.who} brought in a ${J.car.toLowerCase()}. Start by checking the complaint yourself.`)},
  fault(){return this.job&&!this.fixed?this.f:null},
  lit(id){return this.on()&&this.lights&&this.fault()!==id},
  note(t){this.log.unshift({t,m:this.min});if(this.log.length>40)this.log.pop()},
  on(){return this.key!=='off'},
  charging(){const f=this.fault();return f!=='belt'&&f!=='alt'},
- vBat(){const f=this.fault();if(this.key==='run')return this.sysV;if(this.crankT>0)return f==='bat'?8.4:f==='term'?11.9:10.2;return(f==='bat'?11.6:12.62)-this.drain-(this.on()?.12:0)},
- rpm(){const f=this.fault();if(this.key==='run')return 800+((f==='coil3'||f==='plug2')?Math.sin(TM*7)*90+Math.sin(TM*23)*60:Math.sin(TM*3)*8);if(this.crankT>0&&f!=='bat'&&f!=='term')return 230;return 0},
+ vBat(){const f=this.fault();if(this.key==='run')return this.sysV;if(this.crankT>0)return f==='bat'?(this.jump?10.8:8.4):f==='term'?11.9:10.2;return(f==='bat'?11.6:12.62)-this.drain-(this.on()?.12:0)},
+ rpm(){const f=this.fault();if(this.key==='run')return 800+((f==='coil3'||f==='plug2')?Math.sin(TM*7)*90+Math.sin(TM*23)*60:Math.sin(TM*3)*8);if(this.crankT>0&&(f!=='bat'||this.jump)&&f!=='term')return 230;return 0},
  mread(id){const f=this.fault(),b=cbase(id),on=this.on(),cr=this.crankT>0,vb=this.vBat(),n=+id.slice(-1),V=x=>({t:x.toFixed(2)+' V',n:x}),O=x=>x===Infinity?{t:'OL',n:null}:{t:x>=1000?(x/1000).toFixed(2)+' kΩ':x.toFixed(x<10?2:0)+' Ω',n:x},M=m=>({m});
   if(this.mm==='V'){switch(b){case'bat':return V(vb);case'term':return V(cr?(f==='term'?3.8:.12):this.key==='run'?.03:0);
    case'fuse':{const pw=[0,on,on,on&&this.fanCmd,on,on&&this.lights,on&&this.lights,1,1][n],vi=pw?vb:0,ok=!(f==='f4'&&n===4);return{t:vi.toFixed(2)+' V in · '+(ok?vi:0).toFixed(2)+' V out',n:ok?vi:0}}
@@ -3638,15 +3659,15 @@ const CAR={name:'Car workshop',hd:'Car workshop: find the fault, fix the car',
   case'fan':return this.fanOn?'The fan is spinning.':this.fanCmd?'The engine is hot but the fan is not turning.':'Blades are fine and turn freely by hand.';
   case'rad':return'Fins clean, no leaks.';case'res':return'Coolant level is between MIN and MAX.';
   case'bulb':return f===id?'The filament is broken and the glass is blackened.':'The filament looks intact.';
-  case'ecu':return'Connector fully seated, no water damage.';case'starter':return'Bolted on, cables tight.'}return'Looks fine.'},
+  case'ecu':return'Connector fully seated, no water damage.';case'rail':return'Fuel rail and injectors: no leaks. The test port has a yellow cap.';case'starter':return'Bolted on, cables tight.'}return'Looks fine.'},
  opts(id){const b=cbase(id),n=id.slice(-1);if(b==='coil')return[['coil'+n,`Replace ignition coil ${n}`,45,30],['plug'+n,`Replace spark plug ${n}`,12,25]];
   const m={bat:['Replace the battery',120,20],term:['Clean and tighten the terminal',5,15],fuse:[`Replace fuse F${n}`,2,5],alt:['Replace the alternator',260,90],belt:['Replace the drive belt',30,30],cks:['Replace the crank sensor',65,45],cts:['Replace the coolant temp sensor',35,30],fan:['Replace the fan motor',140,60],bulb:['Replace the bulb',15,10],ecu:['Replace the ECU',600,60],starter:['Replace the starter motor',220,90],rad:['Replace the radiator',180,120],res:['Top up the coolant',8,5]}[b];return m?[[id,...m]]:[]},
  scan(){if(!this.on()){this.note('Scan tool: turn the ignition on so it can talk to the ECU.');return}const L=[...this.codes];this.tests++;this.min+=2;if(L.length)this.readCode=1;this.note('Scan tool: '+(L.length?L.map(k=>k+' '+CODES[k]).join('; '):'no fault codes stored.'))},
  probeNote(){const r=this.mread(this.probe),sp=CPS[this.probe];this.note(`Multimeter (${this.mm==='V'?'volts':'ohms'}) on ${CPN[this.probe]}: ${r.t||r.m}${r.t&&sp?` · spec ${sp}`:''}`)},
  endCrank(){if(this.probe&&this.minV!=null&&this.mm==='V'){this.note(`While cranking, ${CPN[this.probe]} read ${this.minV.toFixed(2)} V${this.probe==='term'?' across the terminal':''}.`);if(this.probe==='term')this.dropSeen=1}this.minV=null;sideSoon()},
  ret(){if(this.key!=='off'){this.key='off';this.crankT=0}if(!this.fixed){this.comeback++;this.min+=15;this.note('Test drive with the customer: the fault is still there. Keep looking.');return}
-  let st=3-Math.min(2,this.wrong.length);if(this.codes.size||this.comeback)st=Math.min(st,2);st=Math.max(1,st);this.res={st};this.P.done[this.job.id]=Math.max(this.P.done[this.job.id]||0,st);sv('car',this.P)},
- act(a){const[k,v]=a.split(':');if(k==='view'){C3.view(v);return 0}if(k==='job'){this.start(v);C3.view('bay');return 1}if(k==='board'){C3.view('car');this.job=null;this.res=null;this.key='off';this.lights=0;return 1}if(!this.job||this.res)return 1;
+  let st=3-Math.min(2,this.wrong.length);if(this.codes.size||this.comeback)st=Math.min(st,2);if(this.cause&&this.cause!==this.job.id)st--;st=Math.max(1,st);this.res={st};this.P.done[this.job.id]=Math.max(this.P.done[this.job.id]||0,st);sv('car',this.P)},
+ act(a){const[k,v]=a.split(':');if(k==='view'){C3.view(v);return 0}if(k==='job'){this.start(v);C3.view('bay');return 1}if(k==='board'){C3.view('orbit');this.job=null;this.res=null;this.key='off';this.lights=0;return 1}if(!this.job||this.res)return 1;
   if(k==='tool'){this.tool=v;this.pend=null;if(v==='scan')this.scan();return 1}
   if(k==='mm'){this.mm=v;if(this.probe)this.probeNote();return 1}
   if(k==='key'){if(v==='off'){if(this.key==='run')this.note('Engine switched off.');this.key='off';this.crankT=0}else if(this.key==='off'){this.key='on';this.note('Ignition on.')}return 1}
@@ -3654,7 +3675,7 @@ const CAR={name:'Car workshop',hd:'Car workshop: find the fault, fix the car',
   if(k==='lights'){this.lights=!this.lights;this.note('Headlight switch '+(this.lights?'on.':'off.'));return 1}
   if(k==='scan'){this.scan();return 1}
   if(k==='clear'){if(!this.on()){this.note('Turn the ignition on to use the scan tool.');return 1}this.codes.clear();this.mis=[0,0,0,0];this.note('Fault codes cleared.');return 1}
-  if(k==='rep'){if(v==='x'){this.pend=null;return 1}if(this.key!=='off'){this.note('Switch the engine off before working on it.');this.pend=null;return 1}const o=this.opts(this.pend)[+v];this.pend=null;if(!o)return 1;const[fx,lab,cost,mins]=o;this.bill+=cost;this.min+=mins;
+  if(k==='rep'){if(v==='x'){this.pend=null;return 1}if(this.key!=='off'){this.note('Switch the engine off before working on it.');this.pend=null;return 1}const o=this.opts(this.pend)[+v];this.pend=null;if(!o)return 1;const[fx,lab,cost,mins]=o;this.bill+=cost;this.min+=mins;this.parts.push([lab,cost]);
    if(fx===this.f&&!this.fixed){this.fixed=1;this.temp=Math.min(this.temp,95);this.drain=0}else if(fx!==this.f)this.wrong.push(lab.replace('Replace the ','').replace('Replace ',''));this.note(`${lab}: $${cost}, ${mins} min.`);return 1}
   if(k==='ret'){this.ret();return 1}return 1},
  read(){if(!this.job){const d=Object.values(this.P.done);return[['Cars fixed',d.length+' of '+JOBS.length],['Three-star jobs',d.filter(v=>v>=3).length]]}
@@ -3670,7 +3691,7 @@ const CAR={name:'Car workshop',hd:'Car workshop: find the fault, fix the car',
  goals:[['Fix your first customer\'s car',m=>Object.keys(m.P.done).length>=1],['Read a fault code with the scan tool',m=>m.readCode],['Measure the voltage drop across the battery terminal while cranking',m=>m.dropSeen],['Fix 5 different cars',m=>Object.keys(m.P.done).length>=5],['Earn three stars: no wrong parts and the codes cleared',m=>Object.values(m.P.done).some(v=>v>=3)]],
  learn:'<p>Work like a real technician: <b>1</b> check the complaint yourself, <b>2</b> inspect, <b>3</b> read the fault codes, <b>4</b> measure to prove the cause, <b>5</b> replace only the faulty part, <b>6</b> clear the codes and test again.</p><p><b>Battery:</b> about 12.6 V at rest, above 9.6 V while cranking, 13.8–14.6 V with the engine running (the alternator charging). <b>Voltage drop:</b> a good connection loses under 0.3 V while carrying current. <b>OL</b> on the ohms range means an open circuit: a broken wire, filament or winding. Always switch the ignition off before measuring resistance.</p>',
  sim(dt){if(!this.job)return;const f=this.fault(),on=this.on();
-  if(this.crankT>0){const can=f!=='bat'&&f!=='term',go=can&&f!=='f4'&&f!=='cks';this.crankT-=dt;this.drain=Math.min(.4,this.drain+dt*.01);
+  if(this.crankT>0){const can=(f!=='bat'||this.jump)&&f!=='term',go=can&&f!=='f4'&&f!=='cks';this.crankT-=dt;this.drain=Math.min(.4,this.drain+dt*.01);
    if(this.probe&&this.mm==='V'){const q=this.mread(this.probe);if(q.n!=null)this.minV=this.minV==null?q.n:(this.probe==='term'?Math.max(this.minV,q.n):Math.min(this.minV,q.n))}
    if(go&&this.crankT<1.5){this.crankT=0;this.key='run';this.runT=0;this.sysV=12.3;this.note('The engine started.');this.endCrank()}
    else if(this.crankT<=0){this.crankT=0;if(f==='f4')this.codes.add('P0230');if(f==='cks')this.codes.add('P0335');this.note(can?'The starter turns the engine, but it will not start.':'The starter only clicks. The engine does not turn.');this.endCrank()}}
@@ -3781,6 +3802,161 @@ const CAR={name:'Car workshop',hd:'Car workshop: find the fault, fix the car',
  hit(x,y){if(this.g3){const id=C3.pick(x,y);return id?CP.find(p=>p[0]===id)||null:null}if(!this.v)return null;const bx=(x-this.v.ox)/this.v.s,by=(y-this.v.oy)/this.v.s;return CP.find(p=>bx>=p[2]&&bx<=p[2]+p[4]&&by>=p[3]&&by<=p[3]+p[5])||null}
 };
 
+/* ---------- workshop tools: stage menu, floating tool windows, dashboard panel ---------- */
+const CAUSE={bat:'Flat battery',term:'Corroded battery terminal',f4:'Blown fuel pump fuse F4',coil3:'Faulty ignition coil 3',plug2:'Fouled spark plug 2',belt:'Worn, slipping drive belt',alt:'Failed alternator',fan:'Failed cooling fan motor',cks:'Faulty crankshaft position sensor',hlL:'Blown left headlight bulb',x1:'Faulty starter motor',x2:'Faulty engine computer (ECU)',x3:'Faulty coolant temperature sensor',x4:'Faulty ignition coil 1',x5:'Blocked fuel filter'};
+const CWI={...TOOLIC,
+ scope:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M5 14h3l2-6 3 9 2-5h4"/></svg>',
+ diag:TOOLIC.scan,
+ fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M8 5.5 6.5 3M16 5.5 17.5 3"/></svg>',
+ jump:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+ wiring:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h6v12h4M13 11h6"/></svg>',
+ work:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h6"/></svg>',
+ inv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>'};
+const CWT=[['look','Inspect'],['meter','Multimeter'],['scope','Oscilloscope'],['diag','Diagnostic system'],['fuel','Fuel pressure'],['jump','Jump starter'],['wiring','Wiring diagram'],['work','Work order'],['inv','Invoice'],['repl','Replace parts']];
+const PROBE={look:1,meter:1,scope:1,fuel:1,repl:1};
+const WTITLE={meter:'Multimeter',scope:'Oscilloscope',diag:'Diagnostic system',fuel:'Fuel pressure gauge',jump:'Jump starter',wiring:'Wiring diagram',work:'Work order',inv:'Invoice',repl:'Replace part'};
+const WCLS={meter:'meter',diag:'diag',wiring:'paper',work:'paper',inv:'paper',fuel:'fuelw'};
+const WW={meter:190,scope:330,diag:330,fuel:190,jump:250,wiring:600,work:360,inv:380,repl:280};
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const WIRING=(()=>{const L=[],T=(x,y,s,a='start',w=600,col='#1d1d1f',sz=11)=>L.push(`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" fill="${col}">${s}</text>`),P=(d,col='#1d1d1f',w=2)=>L.push(`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`),R=(x,y,w,h,f='#fff')=>L.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" stroke="#1d1d1f" stroke-width="1.5"/>`);
+ R(14,40,64,46,'#fdf3d0');T(46,60,'BATTERY','middle',800);T(46,76,'12 V','middle');P('M78 52H110V24H588','#c62828',2.5);T(116,18,'+12 V (always on)','start',700,'#c62828',10);
+ P('M46 86V280H588','#1d1d1f',2);T(116,295,'ground','start',600,'#555',10);
+ P('M78 74H96V110H150','#c62828',2);R(150,98,64,26,'#eef3fb');T(182,115,'KEY','middle',800);T(182,138,'ON · START','middle',600,'#555',9.5);
+ P('M214 106H236V40','#e07b00',2);T(240,52,'ignition feed','start',600,'#e07b00',9.5);
+ P('M214 118H226V236H250','#7b4ea3',2);R(250,224,74,26,'#f0eaf8');T(287,241,'STARTER','middle',800);P('M287 250V280');
+ const F=[['F1','10A','ECU',360],['F2','15A','Coils 1–4',408],['F3','30A','Fan relay',456],['F4','15A','Fuel pump',504],['F5','10A','Lights',552]];
+ F.forEach(([f,a,n,x])=>{P(`M${x} 24V54`,'#c62828',2);R(x-16,54,32,30,'#fff');T(x,68,f,'middle',800,'#1d1d1f',10.5);T(x,80,a,'middle',600,'#555',9);P(`M${x} 84V130`,'#c62828',2);R(x-22,130,44,34,'#f4f4f2');T(x,145,n.split(' ')[0],'middle',700,'#1d1d1f',9.5);T(x,158,n.split(' ')[1]||'','middle',600,'#555',9);P(`M${x} 164V280`)});
+ R(330,190,60,30,'#e8f4ec');T(360,209,'ECU','middle',800);P('M360 164V190','#c62828',1.5);
+ P('M330 205H300V180H250','#1f6fd6',1.5);R(186,168,64,24,'#eaf1fb');T(218,184,'CKP sensor','middle',700,'#1f6fd6',9.5);
+ P('M390 200H396V170H408','#1f6fd6',1.5);P('M390 212H504V164','#1f6fd6',1.5);P('M390 216H456V164','#1f6fd6',1.5);T(420,232,'ECU switches coils, pump and fan','start',600,'#1f6fd6',9.5);
+ R(530,190,56,30,'#fdf3d0');T(558,209,'ALT','middle',800);P('M558 190V24','#c62828',2);T(564,180,'charging','start',600,'#c62828',9);
+ return`<svg viewBox="0 0 600 305" width="100%" role="img" aria-label="Simplified wiring diagram">${L.join('')}</svg>`})();
+const CW={
+ ovInit(){if(this.ov||!st)return;const o=document.createElement('div');o.className='cw-ov';o.hidden=true;
+  o.innerHTML='<nav class="cw-menu" aria-label="Workshop tools">'+CWT.map(([k,n])=>`<button type="button" data-cwt="${k}" aria-pressed="false">${CWI[k]}<span>${n}</span></button>`).join('')+`<button type="button" data-cwt="snd" aria-pressed="${this.sndOn}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>${this.sndOn?'Sound on':'Sound off'}</span></button></nav>`;
+  st.appendChild(o);this.ov=o;this.WN={};this.z=10;
+  o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cwt){this.cwTool(b.dataset.cwt);sideSoon()}else if(b.dataset.cwx!==undefined){this.closeWin(b.closest('.cw-win').dataset.k);sideSoon()}else if(b.dataset.cw){this.cwAct(b.dataset.cw);sideSoon()}});
+  o.addEventListener('change',e=>{const t=e.target;if(t.dataset.cwsel==='cause'){this.cause=t.value;this.note(t.value?'Work order: cause set to '+CAUSE[t.value]+'.':'Work order: cause cleared.');sideSoon()}});
+  o.addEventListener('pointerdown',e=>{const w=e.target.closest('.cw-win');if(w)w.style.zIndex=++this.z;const h=e.target.closest('.cw-win header');if(!h||e.target.closest('button'))return;const r=w.getBoundingClientRect(),s=st.getBoundingClientRect(),d=[e.clientX-r.left,e.clientY-r.top];h.setPointerCapture(e.pointerId);
+   const mv=ev=>{w.style.left=clamp(ev.clientX-s.left-d[0],0,s.width-60)+'px';w.style.top=clamp(ev.clientY-s.top-d[1],0,s.height-40)+'px'},up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up)};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)})},
+ ovSync(){this.ovInit();if(!this.ov)return;const show=!!(this.job&&!this.res);this.ov.hidden=!show;if(!show)return;
+  this.ov.querySelectorAll('[data-cwt]').forEach(b=>{const k=b.dataset.cwt;if(k==='snd')return;const on=PROBE[k]?this.tool===k:!!(this.WN[k]&&!this.WN[k].hidden);if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',on)})},
+ closeAll(){if(this.WN)for(const k in this.WN)this.WN[k].hidden=true},
+ winHTML(k){const on=this.on();
+  if(k==='meter')return`<div class="cw-lcd" data-live="mlcd"></div><div class="cw-note" data-live="mmsg"></div><div class="cw-dial">${[['off','OFF'],['V','V ⎓'],['O','Ω']].map(([v,n])=>`<button type="button" data-cw="mm:${v}" aria-pressed="${this.mm===v}">${n}</button>`).join('')}</div><div class="cw-note">Click a part in the engine bay to clip on the red probe. The black probe goes to ground.</div>`;
+  if(k==='scope')return`<canvas class="cw-scr" width="306" height="176" data-scope></canvas><div class="cw-dial">${[[.001,'1 ms'],[.005,'5 ms'],[.02,'20 ms']].map(([v,n])=>`<button type="button" data-cw="tdiv:${v}" aria-pressed="${this.tdiv===v}">${n}/div</button>`).join('')}</div><div class="cw-note" data-live="smsg"></div>`;
+  if(k==='fuel')return`<canvas class="cw-gauge" width="166" height="150" data-fuel></canvas><div class="cw-note" data-live="fmsg"></div>`;
+  if(k==='jump')return`<div class="cw-note">A jump starter is a charged booster pack. Clamp it on the battery to see if the car starts with good voltage. It does not fix anything.</div><button type="button" class="cw-btn pri" data-cw="jump">${this.jump?'Disconnect jump starter':'Connect to the battery'}</button><div class="cw-note" data-live="jmsg"></div>`;
+  if(k==='wiring')return WIRING+'<div class="cw-note">Battery feeds every fuse. The ECU powers the fuel pump only when it sees the crank sensor signal.</div>';
+  if(k==='diag'){if(!on)return'<div class="cw-rows"><span>NO COMMUNICATION</span><span>Switch the ignition on.</span></div>';const p=this.dpage||'home',back='<button type="button" class="cw-btn" data-cw="dp:home">‹ Menu</button>';
+   if(p==='home')return'<div class="cw-sub">Connected to the ECU</div><div class="cw-dial two">'+[['id','Identify vehicle'],['codes','Fault codes'],['live','Live data'],['clear','Clear codes']].map(([v,n])=>`<button type="button" data-cw="dp:${v}">${n}</button>`).join('')+'</div>';
+   if(p==='id')return`<div class="cw-rows"><span>VEHICLE   ${esc(this.job.car)}</span><span>ENGINE    1.6 L petrol, 4 cyl</span><span>FIRING    1-3-4-2</span><span>ECU       ME-16 (generic)</span></div>${back}`;
+   if(p==='codes'){const L=[...this.codes];return`<div class="cw-rows">${L.length?L.map(c=>`<span><b>${c}</b> ${CODES[c]}</span>`).join(''):'<span>No fault codes stored.</span>'}</div>${back}`}
+   if(p==='live')return`<div class="cw-rows" data-live="dlive"></div>${back}`;
+   if(p==='clear')return`<div class="cw-rows"><span>Fault codes cleared.</span></div>${back}`}
+  if(k==='work'){const J=this.job;return`<table class="cw-tbl"><tr><th>Customer</th><td>${esc(J.who)}</td></tr><tr><th>Vehicle</th><td>${esc(J.car)}</td></tr><tr><th>Complaint</th><td>${esc(J.say)}</td></tr><tr><th>Tests done</th><td>${this.tests}</td></tr></table>
+   <label class="cw-sub">Cause<select data-cwsel="cause"><option value="">Choose the cause you found…</option>${Object.entries(CAUSE).sort((a,b)=>a[1].localeCompare(b[1])).map(([v,n])=>`<option value="${v}"${this.cause===v?' selected':''}>${n}</option>`).join('')}</select></label>
+   <div class="cw-sub">Correction</div><div class="cw-note">${this.parts.length?this.parts.map(p=>esc(p[0])).join('<br>'):'No parts replaced yet.'}</div><div class="cw-note">Write the cause before you return the car: a wrong cause costs a star.</div>`}
+  if(k==='inv'){const lab=Math.round(this.min),rows=this.parts.map(([n,c])=>`<tr><td>${esc(n)}</td><td>$${c}</td></tr>`).join('');return`<table class="cw-tbl"><tr><th>Item</th><th>Amount</th></tr>${rows||'<tr><td>No parts yet</td><td>$0</td></tr>'}<tr><td>Labour, ${lab} min at $60/h</td><td>$${lab}</td></tr><tr><th>Total</th><th>$${this.bill+lab}</th></tr></table>`}
+  if(k==='repl'){const id=this.pend;if(!id)return'<div class="cw-note">Click the part to replace.</div>';return`<div class="cw-sub">${esc(CPN[id])}</div>${this.opts(id).map((o,i)=>`<button type="button" class="cw-btn" data-cw="rep:${i}">${o[1]} · $${o[2]}, ${o[3]} min</button>`).join('')}<div class="cw-note">Every part goes on the customer's bill.</div>`}
+  return''},
+ openWin(k){this.ovInit();if(!this.ov)return;let w=this.WN[k];const s=st.getBoundingClientRect(),SW=s.width,SH=s.height;
+  if(!w){w=document.createElement('div');w.className='cw-win '+(WCLS[k]||'');w.dataset.k=k;w.style.width=Math.min(WW[k],SW-120)+'px';w.innerHTML=`<header><b>${WTITLE[k]}</b><button type="button" data-cwx aria-label="Close ${WTITLE[k]}">×</button></header><div class="cw-b"></div>`;this.ov.appendChild(w);this.WN[k]=w;
+   const pos={meter:[SW-300,10],scope:[SW-450,150],diag:[SW-440,40],fuel:[SW-300,250],jump:[290,20],wiring:[30,30],work:[60,24],inv:[90,40],repl:[SW/2-140,SH/2-90]}[k]||[100,40];w.style.left=clamp(pos[0],0,SW-120)+'px';w.style.top=clamp(pos[1],0,SH-80)+'px'}
+  w.hidden=false;w.style.zIndex=++this.z;this.fillWin(k)},
+ fillWin(k){const w=this.WN&&this.WN[k];if(!w)return;w.querySelector('.cw-b').innerHTML=this.winHTML(k);this.LV={};if(k==='diag')this._dOn=this.on()},
+ closeWin(k){const w=this.WN[k];if(w)w.hidden=true;if(k==='meter'){this.probe=null;if(this.tool==='meter')this.tool='look'}if(k==='scope'){this.sprobe=null;if(this.tool==='scope')this.tool='look'}if(k==='fuel'){this.fprobe=null;if(this.tool==='fuel')this.tool='look'}if(k==='jump'&&this.jump){this.jump=0;this.note('Jump starter disconnected.')}if(k==='repl')this.pend=null},
+ isOpen(k){return!!(this.WN&&this.WN[k]&&!this.WN[k].hidden)},
+ cwTool(k){if(PROBE[k]){this.tool=k;this.pend=null;if(k==='meter'||k==='scope'||k==='fuel')this.openWin(k);if(k==='repl')this.openWin('repl');return}
+  if(this.isOpen(k)){this.closeWin(k);return}if(k==='diag')this.dpage='home';this.openWin(k)},
+ cwAct(a){const[k,v]=a.split(':');
+  if(k==='mm'){if(v==='off'){this.mm='off'}else this.act('mm:'+v);this.fillWin('meter');return}
+  if(k==='tdiv'){this.tdiv=+v;this.fillWin('scope');return}
+  if(k==='jump'){if(this.key!=='off'&&!this.jump){this.note('Switch the ignition off before clamping on a jump starter.');return}this.jump=!this.jump;this.min+=2;this.note(this.jump?'Jump starter clamped on the battery.':'Jump starter disconnected.');this.fillWin('jump');return}
+  if(k==='dp'){this.dpage=v;if(v==='codes'){this.tests++;this.min+=2;this.readCode=1;const L=[...this.codes];this.note('Diagnostic system: '+(L.length?L.map(c=>c+' '+CODES[c]).join('; '):'no fault codes stored.'))}if(v==='clear'){this.codes.clear();this.mis=[0,0,0,0];this.note('Fault codes cleared.')}if(v==='live'){this.tests++;this.min+=1}this.fillWin('diag');return}
+  if(k==='rep'){this.act('rep:'+v);this.closeWin('repl');if(this.isOpen('inv'))this.fillWin('inv');if(this.isOpen('work'))this.fillWin('work');return}},
+ setL(k,h){const w=this.ov&&this.ov.querySelector(`[data-live="${k}"]`);if(!w)return;if(this.LV[k]!==h){this.LV[k]=h;w.innerHTML=h}},
+ fuelP(dt){const f=this.fault(),on=this.on();if(on&&!this.wasOn)this.prime=2;this.wasOn=on;this.prime=Math.max(0,this.prime-dt);
+  const pump=f!=='f4'&&(this.key==='run'||(this.crankT>0&&f!=='cks')||(on&&this.prime>0)),tg=pump?(this.key==='run'?300:350):0;this.fp+=pump?(tg-this.fp)*Math.min(1,dt*4):-Math.min(this.fp,dt*6);return this.fp},
+ wave(id,t){if(!id)return 0;const f=this.fault(),b=cbase(id),on=this.on(),rp=this.rpm(),n=+id.slice(-1);
+  if(b==='cks'){if(f==='cks'||rp<1)return 0;const tooth=(t*rp/60*60)%60;return Math.floor(tooth)>=58?0:Math.min(6,rp/140)*Math.sin(tooth*TAU)}
+  if(b==='coil'){if(!on)return 0;const vb=this.vBat();if((f==='coil3'&&n===3)||rp<1)return vb;const per=120/rp,off={1:0,3:1,4:2,2:3}[n]*per/4,u=(((t-off)%per)+per)%per,weak=f==='plug2'&&n===2;
+   if(u>per-.003)return .7;if(u<.0004)return weak?250:340;if(u<.0018)return weak?vb+18*Math.exp(-u*2500):36;const q=u-.0018;return vb+14*Math.exp(-q*3500)*Math.sin(q*26000)}
+  const m=this.mm;this.mm='V';const r=this.mread(id);this.mm=m;const vv=r.n||0;if(b==='fuse'||b==='bat'||b==='alt'||b==='term'||b==='starter')return vv+(this.crankT>0?.35*Math.sin(t*TAU*rp/60*4):this.key==='run'&&b!=='term'?.06*Math.sin(t*TAU*600):0);return vv},
+ scopeDraw(cv2){const g=cv2.getContext('2d'),w=cv2.width,h=cv2.height;g.fillStyle='#071510';g.fillRect(0,0,w,h);g.strokeStyle='rgba(124,255,178,.13)';g.lineWidth=1;g.beginPath();for(let i=1;i<10;i++){g.moveTo(i*w/10,0);g.lineTo(i*w/10,h)}for(let i=1;i<8;i++){g.moveTo(0,i*h/8);g.lineTo(w,i*h/8)}g.stroke();
+  const id=this.sprobe,b=id?cbase(id):'',span=this.tdiv*10,t0=TM-span,R=b==='coil'?[0,400,'50 V/div']:b==='cks'?[-8,8,'2 V/div']:[0,20,'2.5 V/div'],Y=v=>h-(clamp(v,R[0],R[1])-R[0])/(R[1]-R[0])*h;
+  g.fillStyle='rgba(124,255,178,.75)';g.font='600 10px ui-monospace,Menlo,monospace';g.fillText(id?`CH1 ${R[2]}  ${this.tdiv*1000} ms/div`:'CH1 not connected',6,13);if(!id)return;
+  g.strokeStyle='#7cffb2';g.lineWidth=1.6;g.beginPath();for(let x=0;x<w;x++){let lo=1e9,hi=-1e9;for(let k=0;k<10;k++){const v=this.wave(id,t0+(x+k/10)/w*span);lo=Math.min(lo,v);hi=Math.max(hi,v)}if(x===0)g.moveTo(x,Y(hi));g.lineTo(x,Y(hi));g.lineTo(x,Y(lo))}g.stroke()},
+ fuelDraw(cv2,p){const g=cv2.getContext('2d'),w=cv2.width,h=cv2.height,cx=w/2,cy=78,r=62;g.clearRect(0,0,w,h);let gr=g.createRadialGradient(cx-15,cy-20,5,cx,cy,r+8);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#c9ced3');g.beginPath();g.arc(cx,cy,r+6,0,TAU);g.fillStyle='#2a2d31';g.fill();g.beginPath();g.arc(cx,cy,r,0,TAU);g.fillStyle=gr;g.fill();
+  const A=v=>Math.PI*.75+v/600*Math.PI*1.5;g.strokeStyle='#1d1d1f';g.fillStyle='#1d1d1f';g.font='700 10px -apple-system,sans-serif';g.textAlign='center';for(let v=0;v<=600;v+=50){const a=A(v),big=v%100===0;g.lineWidth=big?2:1;g.beginPath();g.moveTo(cx+Math.cos(a)*(r-4),cy+Math.sin(a)*(r-4));g.lineTo(cx+Math.cos(a)*(r-(big?13:9)),cy+Math.sin(a)*(r-(big?13:9)));g.stroke();if(big)g.fillText(v,cx+Math.cos(a)*(r-24),cy+Math.sin(a)*(r-24)+3.5)}
+  g.lineWidth=5;g.strokeStyle='rgba(48,164,108,.8)';g.beginPath();g.arc(cx,cy,r-7,A(270),A(380));g.stroke();g.fillStyle='#555';g.fillText('kPa',cx,cy+26);
+  const a=A(clamp(p,0,600));g.strokeStyle='#c62828';g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.moveTo(cx-Math.cos(a)*10,cy-Math.sin(a)*10);g.lineTo(cx+Math.cos(a)*(r-10),cy+Math.sin(a)*(r-10));g.stroke();g.beginPath();g.arc(cx,cy,5,0,TAU);g.fillStyle='#1d1d1f';g.fill();g.lineCap='butt'},
+ live(dt){if(!this.ov)return;const fp=this.fuelP(dt);
+  if(this.isOpen('meter')){let t='',u='',msg='';if(this.mm!=='off'){if(!this.probe)t='- - - -';else{const r=this.mread(this.probe);if(r.t){const s=r.t.includes(' · ')?r.t.split(' · ')[1].replace(' out',''):r.t,ps=s.split(' ');t=ps[0];u=ps.slice(1).join(' ');msg=esc(CPN[this.probe])+(CPS[this.probe]?' · spec '+esc(CPS[this.probe]):'')}else{t='- - - -';msg=esc(r.m)}}}this.setL('mlcd',t+(u?`<small>${u}</small>`:''));this.setL('mmsg',msg)}
+  if(this.isOpen('scope')){const cv2=this.ov.querySelector('[data-scope]');if(cv2)this.scopeDraw(cv2);this.setL('smsg',this.sprobe?'Channel 1 on '+esc(CPN[this.sprobe])+'. Try it while cranking or running.':'Click a part to connect channel 1.')}
+  if(this.isOpen('fuel')){const cv2=this.ov.querySelector('[data-fuel]'),p=this.fprobe?fp:0;if(cv2)this.fuelDraw(cv2,p);this.setL('fmsg',this.fprobe?`${Math.round(p)} kPa · spec about 350 kPa while cranking, 300 running`:'Click the fuel rail test port (yellow cap) to connect the gauge.')}
+  if(this.isOpen('jump'))this.setL('jmsg',this.jump?'Clamped on. Booster holds the battery up while cranking.':'Not connected.');
+  if(this.isOpen('diag')){if(this._dOn!==this.on()){this.dpage='home';this.fillWin('diag')}if(this.dpage==='live'){const f=this.fault(),fpo=f!=='f4'&&(this.key==='run'||(this.crankT>0&&f!=='cks')||this.prime>0);this.setL('dlive',[['Engine speed',Math.round((f==='cks'&&this.crankT>0)?0:this.rpm())+' rpm'],['Coolant temp',Math.round(this.temp)+' °C'],['Battery',this.vBat().toFixed(1)+' V'],['Fuel pump',fpo?'ON':'OFF'],['Cooling fan',this.fanCmd?'ON':'OFF'],['Misfires 1-4',this.mis.map(v=>Math.floor(v)).join(' ')]].map(([a,b])=>`<span>${a.padEnd(14,' ').replace(/ /g,'&nbsp;')}${b}</span>`).join(''))}}},
+ leads(){if(!this.g3||!this.ov)return;const s=st.getBoundingClientRect(),GND=C3.projP([1.23,.62,.7]);
+  const cab=(x0,y0,P,col,w=3.5)=>{if(!P)return;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.bezierCurveTo(x0,y0+80,P[0],P[1]+90,P[0],P[1]);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=w+3;c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke();c.beginPath();c.arc(P[0],P[1],4.5,0,TAU);c.fillStyle=col;c.fill();c.lineCap='butt'};
+  const jack=(k,fx)=>{const r=this.WN[k].getBoundingClientRect();return[r.left-s.left+r.width*fx,r.bottom-s.top-4]};
+  if(this.isOpen('meter')&&this.probe){const a=jack('meter',.32),b=jack('meter',.68);cab(...a,GND,'#1b1b1b');cab(...b,C3.proj(this.probe,true),'#d32f2f')}
+  if(this.isOpen('scope')&&this.sprobe){const a=jack('scope',.25),b=jack('scope',.75);cab(...a,GND,'#1b1b1b');cab(...b,C3.proj(this.sprobe,true),'#1f6fd6')}
+  if(this.isOpen('fuel')&&this.fprobe){const a=jack('fuel',.5);cab(...a,C3.proj('rail',true),'#2b2b2b',6)}
+  if(this.jump){const P=this.isOpen('jump')?jack('jump',.3):[W*.25,H-10],Q=this.isOpen('jump')?jack('jump',.7):[W*.3,H-10];cab(...P,C3.projP([1.23,.46,.7]),'#d32f2f',5);cab(...Q,GND,'#1b1b1b',5)}},
+ dashPanel(){const x=12,y=12,w=268,h=158;c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=18;c.shadowOffsetY=6;rr(x,y,w,h,16);let g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#5b6168');g.addColorStop(1,'#2b2f34');c.fillStyle=g;c.fill();c.restore();c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=1;rr(x,y,w,h,16);c.stroke();
+  const on=this.on(),f=this.fault(),run=this.key==='run',rp=(f==='cks'&&this.crankT>0)?0:this.rpm();
+  const gauge=(cx,cy,r,v,lab,nums,red)=>{c.beginPath();c.arc(cx,cy,r+4,0,TAU);c.fillStyle='#16181b';c.fill();c.beginPath();c.arc(cx,cy,r,0,TAU);g=c.createRadialGradient(cx,cy-10,4,cx,cy,r);g.addColorStop(0,'#2c3036');g.addColorStop(1,'#0d0e10');c.fillStyle=g;c.fill();
+   const A=k=>Math.PI*.75+k*Math.PI*1.5;c.lineWidth=4;c.strokeStyle='rgba(229,72,77,.9)';c.beginPath();c.arc(cx,cy,r-5,A(red),A(1));c.stroke();nums.forEach((t,i)=>{const a=A(i/(nums.length-1));c.strokeStyle='#ddd';c.lineWidth=1.5;c.beginPath();c.moveTo(cx+Math.cos(a)*(r-3),cy+Math.sin(a)*(r-3));c.lineTo(cx+Math.cos(a)*(r-9),cy+Math.sin(a)*(r-9));c.stroke();if(t)txt(t,cx+Math.cos(a)*(r-17),cy+Math.sin(a)*(r-17)+3.5,9,'rgba(255,255,255,.75)','center',700)});
+   const a=A(clamp(v,0,1));c.strokeStyle='#ff6a3d';c.lineWidth=2.5;c.lineCap='round';c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*(r-6),cy+Math.sin(a)*(r-6));c.stroke();c.lineCap='butt';c.beginPath();c.arc(cx,cy,4,0,TAU);c.fillStyle='#ccc';c.fill();txt(lab,cx,cy+r*.55,8.5,'rgba(255,255,255,.55)','center',700)};
+  gauge(x+54,y+58,42,rp/7000,'RPM×1000',['0','1','2','3','4','5','6','7'],.82);gauge(x+w-54,y+58,42,(this.temp-40)/90,'°C',['40','','85','','130'],.8);
+  const L=[['Charging',on&&(!run||!this.charging()),'#ff4d4d'],['Engine',on&&(!run||this.codes.size>0),'#ffb020'],['Hot',on&&this.temp>=115,'#ff4d4d'],['Lights',on&&this.lights,'#3fd47a']];
+  L.forEach(([n,lit,col],i)=>{const lx=x+w/2,ly=y+20+i*19;c.save();if(lit){c.shadowColor=col;c.shadowBlur=10}rr(lx-26,ly-7,52,15,5);c.fillStyle=lit?col:'rgba(255,255,255,.06)';c.fill();c.restore();txt(n,lx,ly+4,8.5,lit?'#151515':'rgba(255,255,255,.35)','center',800)});
+  const K=[['OFF','key:off',this.key==='off'],['ON','key:on',this.key==='on'&&!this.crankT],['START','start',this.key==='run'||this.crankT>0]];this.kz=[];
+  txt('KEY',x+16,y+h-18,9,'rgba(255,255,255,.55)','left',800);K.forEach(([n,a,p],i)=>{const bx=x+48+i*72,by=y+h-34,bw=66,bh=24;rr(bx,by,bw,bh,8);c.fillStyle=p?'#ffffff':'rgba(255,255,255,.08)';c.fill();txt(n,bx+bw/2,by+16,11,p?'#111':'#e8eaed','center',800);this.kz.push([bx,by,bw,bh,a])})},
+ draw(dt){this.sim(dt);this.g3=C3.init();
+  if(this.g3){C3.show(true);C3.frame(this,W,H,DPR,dt)}else{const s=Math.min(W/1000,(H-18)/660),ox=(W-1000*s)/2,oy=8;this.v={s,ox,oy};const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2c3138');g.addColorStop(1,'#15171a');c.fillStyle=g;c.fillRect(0,0,W,H);c.save();c.translate(ox,oy);c.scale(s,s);this.bay();c.restore()}
+  this.ovSync();if(this.job&&!this.res)this.sound(dt);else this.sndOff();
+  if(this.job&&!this.res){this.leads();this.dashPanel();this.live(dt);
+   const hint={look:'Inspect: click any part to look at it',meter:'Multimeter: click a part to clip the red probe on',scope:'Oscilloscope: click a part to connect channel 1',fuel:'Fuel gauge: click the fuel rail test port',repl:'Replace: click the part to change'}[this.tool];if(hint)tag(hint,W/2-40,H-22,'rgba(14,16,20,.8)');
+   if(this.hov){const p=this.hov,v=this.v,q=this.g3?C3.proj(p[0],true):v&&[v.ox+(p[2]+p[4]/2)*v.s,v.oy+p[3]*v.s];if(q)tag(p[1],q[0],q[1]-16,'rgba(14,16,20,.9)','#5ee6d0')}}
+  else{c.fillStyle=this.g3?'rgba(8,9,11,.18)':'rgba(8,9,11,.55)';c.fillRect(0,0,W,H);const cw=Math.min(420,W-40),cx=W/2-cw/2,cy=24;card(cx,cy,cw,120);
+   if(this.res){txt('★'.repeat(this.res.st)+'☆'.repeat(3-this.res.st),W/2,cy+50,30,'#ffc53d','center',700);txt(this.job.who+'\'s car is fixed. Bill $'+this.bill,W/2,cy+84,15,'#fff','center',700);txt(this.wrong.length?this.wrong.length+' part'+(this.wrong.length>1?'s':'')+' replaced for nothing':'No wrong parts. Well done!',W/2,cy+106,12.5,'rgba(255,255,255,.7)','center',600)}
+   else{txt('Car workshop',W/2,cy+46,22,'#fff','center',800);txt('Pick a customer\'s car from the job board',W/2,cy+76,14,'rgba(255,255,255,.75)','center',600);txt('then diagnose and fix it with real workshop tools',W/2,cy+98,12.5,'rgba(255,255,255,.55)','center',600)}}},
+ click(x,y){this.sndInit();if(!this.job||this.res)return;for(const k of this.kz||[])if(x>=k[0]&&x<=k[0]+k[2]&&y>=k[1]&&y<=k[1]+k[3]){this.act(k[4]);if(this.isOpen('diag'))this.fillWin('diag');sideSoon();return}
+  const h=this.hit(x,y);if(!h)return;const id=h[0],t=this.tool;
+  if(t==='look'){this.tests++;this.min+=2;this.note(`Inspect ${h[1]}: ${this.look(id)}`)}
+  else if(t==='meter'){if(this.mm==='off')this.note('Turn the multimeter dial to V or Ω first.');else{this.probe=id;this.tests++;this.min+=3;this.minV=null;this.probeNote()}}
+  else if(t==='scope'){this.sprobe=id;this.tests++;this.min+=3;this.note(`Oscilloscope channel 1 on ${h[1]}.`)}
+  else if(t==='fuel'){if(id!=='rail')this.note('The fuel pressure gauge screws onto the test port on the fuel rail (yellow cap).');else if(this.fprobe!=='rail'){this.fprobe='rail';this.tests++;this.min+=5;this.note('Fuel pressure gauge connected to the fuel rail.')}}
+  else if(t==='repl'){if(this.opts(id).length){this.pend=id;this.openWin('repl')}else this.note(`${h[1]} cannot be replaced here.`)}
+  sideSoon()},
+ ui(){if(!this.job||this.res){let h=this._ui0();if(this.res)h+=this.cause?`<div class="mx-pend"><b>Work order cause</b>${CAUSE[this.cause]} · ${this.cause===this.job.id?'correct':'wrong, the real cause is above'}</div>`:'<div class="mx-pend">No cause was written on the work order.</div>';return h}
+  const J=this.job;let h=`<div class="mx-quote"><small>${J.who} · ${J.car}</small>“${J.say}”</div><div class="mx-lbl">Camera · drag to orbit, scroll to zoom</div><div class="mx-btns">`+[['engine','Engine'],['bay','Bay'],['car','Top'],['orbit','3D']].map(([k,n])=>`<button type="button" class="mx-b sm" data-act="view:${k}">${n}</button>`).join('')+'</div>';
+  h+='<div class="mx-pend">Use the dashboard key (top left) and the workshop tools on the right edge of the view. Tool windows can be dragged.</div>';
+  h+=`<div class="mx-btns">${BT('ret','Return car',1)}${BT('board','Leave job')}</div><div class="mx-lbl">Workshop notes</div><ol class="mx-log">`+this.log.slice(0,16).map(l=>`<li><time>${Math.floor(l.m/60)}:${String(l.m%60).padStart(2,'0')}</time> ${l.t}</li>`).join('')+'</ol>';return h}
+};
+CAR._ui0=CAR.ui;Object.assign(CAR,CW);
+/* ---------- workshop sound (Web Audio, synthesised) ---------- */
+Object.assign(CAR,{sndOn:(()=>{try{return localStorage.getItem('mx-snd')!=='0'}catch(e){return true}})(),
+ sndInit(){if(this.au||!this.sndOn)return;const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;try{
+  const a=new AC(),M=a.createGain();M.gain.value=.55;M.connect(a.destination);const nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const noise=()=>{const s=a.createBufferSource();s.buffer=nb;s.loop=true;s.start();return s},chain=(src,type,f,q)=>{const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||.7;const g=a.createGain();g.gain.value=0;src.connect(fl);fl.connect(g);g.connect(M);return{fl,g}},osc=(t,f)=>{const o=a.createOscillator();o.type=t;o.frequency.value=f;o.start();return o};
+  const e1=osc('sawtooth',27),e2=osc('square',54),em=a.createGain();em.gain.value=1;e1.connect(em);e2.connect(em);const eng=chain(em,'lowpass',320,1.2),en=chain(noise(),'lowpass',260,.8);
+  const st=osc('sawtooth',150),stg=chain(st,'bandpass',900,1.5),fan=chain(noise(),'bandpass',700,.6),sq=osc('sine',2600),sqg=chain(sq,'bandpass',2600,4),pm=osc('triangle',190),pmg=chain(pm,'lowpass',600);
+  this.au={a,M,nb,e1,e2,eng,en,st,stg,fan,sq,sqg,pm,pmg,mis:0}}catch(e){console.warn('sound',e)}},
+ sndClick(f=1800,dur=.05,vol=.5){const u=this.au;if(!u||!this.sndOn)return;const a=u.a,s=a.createBufferSource();s.buffer=u.nb;const fl=a.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f;fl.Q.value=2;const g=a.createGain(),t=a.currentTime;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);g.connect(u.M);s.start(t);s.stop(t+dur+.02)},
+ sndOff(){const u=this.au;if(!u)return;const t=u.a.currentTime;[u.eng,u.en,u.stg,u.fan,u.sqg,u.pmg].forEach(x=>x.g.gain.setTargetAtTime(0,t,.05))},
+ sound(dt){const u=this.au;if(!u)return;if(u.a.state==='suspended')u.a.resume();const t=u.a.currentTime,S=(x,v,k=.06)=>x.g.gain.setTargetAtTime(this.sndOn?v:0,t,k),f=this.fault(),run=this.key==='run',cr=this.crankT>0,turns=cr&&(f!=='bat'||this.jump)&&f!=='term';
+  const rp=run?this.rpm():turns?230:0,fire=Math.max(5,rp/60*2);u.e1.frequency.setTargetAtTime(fire,t,.05);u.e2.frequency.setTargetAtTime(fire*2,t,.05);u.eng.fl.frequency.setTargetAtTime(run?260+rp*.12:180,t,.1);
+  let ev=run?.42:0;if(run&&(f==='coil3'||f==='plug2')){u.mis-=dt;if(u.mis<0){u.mis=.18+Math.random()*.35;ev=.08}}S(u.eng,ev,run&&ev<.2?.01:.06);S(u.en,run?.12:turns?.08:0);
+  u.st.frequency.setTargetAtTime(turns?140+Math.sin(TM*TAU*7.7)*25:90,t,.02);S(u.stg,turns?.16*(.6+.4*Math.max(0,Math.sin(TM*TAU*7.7))):0,.02);
+  if(cr&&!this._crk){this.sndClick(900,.07,.8)}if(cr&&!turns){this._ck=(this._ck||0)-dt;if(this._ck<0){this._ck=.32;this.sndClick(1100,.04,.7)}}this._crk=cr;
+  const on=this.on();if(on&&!this._son)this.sndClick(2200,.03,.45);this._son=on;
+  S(u.pmg,(f!=='f4'&&((on&&this.prime>0)||(cr&&f!=='cks')||run))?.035:0,.1);S(u.fan,this.fanOn?.22:0,.25);
+  if(f==='belt'&&run){u.sq.frequency.setTargetAtTime(2400+Math.sin(TM*9)*300,t,.03);S(u.sqg,.05+.05*Math.max(0,Math.sin(TM*2.3)),.05)}else S(u.sqg,0)}});
+const _cwTool=CAR.cwTool;CAR.cwTool=function(k){if(k==='snd'){this.sndOn=!this.sndOn;try{localStorage.setItem('mx-snd',this.sndOn?'1':'0')}catch(e){}if(this.sndOn){this.sndInit();this.au&&this.au.a.resume()}else this.sndOff();const b=this.ov.querySelector('[data-cwt=snd]');if(b){b.setAttribute('aria-pressed',this.sndOn);b.querySelector('span').textContent=this.sndOn?'Sound on':'Sound off'}return}this.sndInit();return _cwTool.call(this,k)};
+
 /* =================== shell =================== */
 const MODS={gear:GEAR,lever:LEV,osc:OSC,engine:ENG,arm:ARM,car:CAR};
 const LIST=[['gear','Gears'],['lever','Levers & pulleys'],['osc','Springs & pendulums'],['engine','Engine'],['arm','Robot arm'],['car','Car workshop']];
@@ -3801,10 +3977,10 @@ function reads(){const el=$('mxread');if(!el)return;const h=M().read().map(([a,b
 function goals(force){const m=M(),d=DONE[cur]||(DONE[cur]=[]);let ch=force;m.goals.forEach(([,f],i)=>{if(d[i])return;let ok=false;try{ok=!!f(m)}catch(e){}if(ok){d[i]=1;ch=1;NEW=i}});if(!ch)return;sv('done',DONE);
  $('mxgl').innerHTML=m.goals.map(([t],i)=>`<li class="${d[i]?'ok':''}${NEW===i&&!force?' new':''}"><i></i><span>${t}</span></li>`).join('');$('mxgc').textContent=`${d.filter(Boolean).length} of ${m.goals.length} done`;NEW=-1}
 function fit(){const r=st.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);if(r.width<2)return false;if(Math.round(r.width)!==W||Math.round(r.height)!==H||dp!==DPR){W=Math.round(r.width);H=Math.round(r.height);DPR=dp;cv.width=W*DPR;cv.height=H*DPR}return true}
-function frame(t){RAF=0;if(!root||root.hidden)return;RAF=requestAnimationFrame(frame);const dt=LT?Math.min(.05,(t-LT)/1000):0;LT=t;TM+=dt;if(!fit())return;c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,W,H);if(C3.cv)C3.show(cur==='car');try{M().draw(dt)}catch(e){console.warn('Mechanical lab',e)}
+function frame(t){RAF=0;if(!root||root.hidden)return;RAF=requestAnimationFrame(frame);const dt=LT?Math.min(.05,(t-LT)/1000):0;LT=t;TM+=dt;if(!fit())return;c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,W,H);if(C3.cv)C3.show(cur==='car');if(cur!=='car'&&CAR.ov){CAR.ov.hidden=true;CAR.sndOff()}try{M().draw(dt)}catch(e){console.warn('Mechanical lab',e)}
  if(t-lastRead>150){lastRead=t;if(SS){SS=0;side()}else{reads();goals()}}}
 function open(k){if(MODS[k])cur=k;try{localStorage.setItem('mx-cur',cur)}catch(e){}build();const m=M();m.init&&m.init();drag=0;side()}
-function show(on){if(on){if(!root)open(cur);if(!RAF){LT=0;RAF=requestAnimationFrame(frame)}}else if(RAF){cancelAnimationFrame(RAF);RAF=0}}
+function show(on){if(!on&&CAR.sndOff)CAR.sndOff();if(on){if(!root)open(cur);if(!RAF){LT=0;RAF=requestAnimationFrame(frame)}}else if(RAF){cancelAnimationFrame(RAF);RAF=0}}
 document.addEventListener('keydown',e=>{if(!root||root.hidden||(e.target.closest&&e.target.closest('input,textarea,select')))return;const k=e.key.toLowerCase();if(cur!=='arm')return;if(k.startsWith('arrow')){e.preventDefault();KEYS[k]=1}if(k===' '){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(!e.repeat&&ARM.act('grip'))side()}});
 document.addEventListener('keyup',e=>{KEYS[e.key.toLowerCase()]=0});
 globalThis.MXT=MODS;
