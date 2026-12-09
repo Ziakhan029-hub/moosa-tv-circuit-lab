@@ -3862,7 +3862,7 @@ const CW={
   return''},
  openWin(k){this.ovInit();if(!this.ov)return;let w=this.WN[k];const s=st.getBoundingClientRect(),SW=s.width,SH=s.height;
   if(!w){w=document.createElement('div');w.className='cw-win '+(WCLS[k]||'');w.dataset.k=k;w.style.width=Math.min(WW[k],SW-120)+'px';w.innerHTML=`<header><b>${WTITLE[k]}</b><button type="button" data-cwx aria-label="Close ${WTITLE[k]}">×</button></header><div class="cw-b"></div>`;this.ov.appendChild(w);this.WN[k]=w;
-   const pos={meter:[SW-300,10],scope:[SW-450,150],diag:[SW-440,40],fuel:[SW-300,250],jump:[290,20],wiring:[30,30],work:[60,24],inv:[90,40],repl:[SW/2-140,SH/2-90]}[k]||[100,40];w.style.left=clamp(pos[0],0,SW-120)+'px';w.style.top=clamp(pos[1],0,SH-80)+'px'}
+   const R=SW-100,pos={meter:[R-196,10],fuel:[R-196,262],diag:[R-196-340,10],scope:[290,SH-262],jump:[290,184],wiring:[20,20],work:[40,30],inv:[60,40],repl:[SW/2-140,SH/2-90]}[k]||[100,40];w.style.left=clamp(pos[0],0,SW-120)+'px';w.style.top=clamp(pos[1],0,SH-80)+'px'}
   w.hidden=false;w.style.zIndex=++this.z;this.fillWin(k)},
  fillWin(k){const w=this.WN&&this.WN[k];if(!w)return;w.querySelector('.cw-b').innerHTML=this.winHTML(k);this.LV={};if(k==='diag')this._dOn=this.on()},
  closeWin(k){const w=this.WN[k];if(w)w.hidden=true;if(k==='meter'){this.probe=null;if(this.tool==='meter')this.tool='look'}if(k==='scope'){this.sprobe=null;if(this.tool==='scope')this.tool='look'}if(k==='fuel'){this.fprobe=null;if(this.tool==='fuel')this.tool='look'}if(k==='jump'&&this.jump){this.jump=0;this.note('Jump starter disconnected.')}if(k==='repl')this.pend=null},
