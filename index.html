@@ -3497,7 +3497,7 @@ void main(){vec3 N=normalize(vN);bool bf=!gl_FrontFacing;if(bf)N=-N;vec3 V=norma
  float sh=shade();vec3 L=normalize(uSun);float d=max(dot(N,L),0.)*sh;vec3 H=normalize(L+V);
  float sp=pow(max(dot(N,H),0.),uMat.x)*sh*(uMat.x/120.+.15);float fr=pow(1.-max(dot(N,V),0.),5.);vec3 E=env(reflect(-V,N));
  vec3 amb=mix(vec3(.10,.10,.11),vec3(.36,.38,.42),N.z*.5+.5);
- float cav=(vW.x>.97&&vW.x<2.02&&abs(vW.y)<.82&&vW.z<.9)?smoothstep(.28,.76,vW.z):1.;amb*=mix(.5,1.,cav);d*=mix(.78,1.,cav);vec3 col=base*(d*vec3(2.3,2.2,2.05)+amb);
+ float cav=(vW.x>.97&&vW.x<2.02&&abs(vW.y)<.82&&vW.z<.9)?smoothstep(.28,.76,vW.z):1.;amb*=mix(.6,1.,cav);d*=mix(.82,1.,cav);vec3 col=base*(d*vec3(2.3,2.2,2.05)+amb);
  col=mix(col,E*base*1.2,uMat.y);col+=sp*vec3(1.6);col+=E*uMat.z*(.035+.965*fr);
  if(bf&&uBack==1)col*=.28;col+=base*uMat.w;
  col+=uHiC*uHi*(.45+.55*pow(1.-max(dot(N,V),0.),1.5))*(.75+.25*sin(uT*7.));
@@ -3526,19 +3526,19 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   // ---- car body ----
   const wPl=x=>.86*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/2.12,6)),1/6),zTop=x=>x>.98?.74+(2.02-x)*.12:.865+(.98-x)/3.1*.075,
    zBot=x=>{let z=.22;for(const wx of[1.35,-1.25]){const d=Math.abs(x-wx);if(d<.4)z=Math.max(z,.31+Math.sqrt(.16-d*d)*.93)}if(x>1.85)z+=(x-1.85)*.5;if(x<-1.9)z+=(-1.9-x)*.5;return z};
-  [1,-1].forEach(sg=>add(fix(grid(170,16,(u,v)=>{const x=-2.12+u*4.24,w=wPl(x),zb=zBot(x),zt=zTop(x),NZ=12/16;if(v<=NZ){const t=v/NZ;return[x,sg*w*(.92+.08*Math.sin(Math.PI*Math.min(1,t*1.08))),zb+(zt-zb)*t]}const k=(v-NZ)/(1-NZ);return[x,sg*Math.max(0,w*.92-(x>.99&&x<1.97?.02:.13)*k),zt+.012*Math.min(1,k*4)]}),[0,0,.5]),'#a3191f','paint',{back:1}));
+  [1,-1].forEach(sg=>add(fix(grid(170,16,(u,v)=>{const x=-2.12+u*4.24,w=wPl(x),zb=zBot(x),zt=zTop(x),NZ=12/16;if(v<=NZ){const t=v/NZ;return[x,sg*w*(.92+.08*Math.sin(Math.PI*Math.min(1,t*1.08))),zb+(zt-zb)*t]}const k=(v-NZ)/(1-NZ);return[x,sg*Math.max(0,w*.92-(x>.99&&x<1.97?.02:.13)*k),zt+.012*Math.min(1,k*4)]}),[0,0,.5]),'#dcd9d2','paint',{back:1}));
   const zr=x=>{const zb=zTop(x);if(x>.15)return zb+(1-x)/.85*(1.42-zb);if(x>-1.35)return 1.42-.02*Math.pow((x+.6)/.75,2);return 1.4-(-1.35-x)/.63*.4},NU=120,NV=44;
   const cab=grid(NU,NV,(u,v)=>{const x=1-u*2.98,zb=zTop(x)+.004,top=Math.max(zb,zr(x)),wc=wPl(x)*.86,th=Math.PI*v,c=Math.cos(th),s=Math.sin(th);return[x,wc*spw(c,.42)*(1-.16*s),zb+(top-zb)*Math.pow(s,.55)]});fix(cab,[-.5,0,.9]);
   const parts=split(cab,NU,NV,(u,v)=>{const x=1-u*2.98;if(v<.035||v>.965)return'trim';if(x<.12&&x>-1.42&&v>.2&&v<.8)return'paint';if(x>=.12&&(v<.16||v>.84))return'paint';if(x<=-1.42&&(v<.26||v>.74))return'paint';if(Math.abs(x+.42)<.05)return'trim';return'glass'});
-  add(parts.paint,'#a3191f','paint',{back:1});add(parts.trim,'#121314','trim');add(parts.glass,'#101820','glass',{alpha:.5,ns:1});
+  add(parts.paint,'#dcd9d2','paint',{back:1});add(parts.trim,'#121314','trim');add(parts.glass,'#101820','glass',{alpha:.5,ns:1});
   // interior
   [[.05,.38],[.05,-.38],[-.85,.36],[-.85,-.36]].forEach(([x,y],i)=>{add(at(sell(.24,.21,.12,.3),x,y,.6),'#2a2c31','matte');add(at(sell(.07,.2,.26,.3),x-.2,y,.85),'#2a2c31','matte')});
   add(at(sell(.2,.72,.09,.25),.72,0,.84),'#1b1c1f','plastic');add(at(lathe(Array.from({length:17},(_,k)=>{const a=k/16*TAU;return[.17+.018*Math.cos(a),.018*Math.sin(a)]}),36),.45,.38,.98,mRy(1.1)),'#151617','plastic');
   // grille, lights, mirrors, handles
   add(at(sell(.03,.36,.07,.2),2.1,0,.48),'#0e0f10','plastic');add(at(sell(.02,.5,.025,.3),2.08,0,.32),'#0e0f10','plastic');
-  [1,-1].forEach(sg=>{add(at(sell(.02,.12,.05,.35),-2.1,sg*.55,.8),'#b3141a','glass',{matf:()=>[60,0,.6,.4]});add(at(sell(.07,.11,.05,.35),.78,sg*.93,1.0),'#a3191f','paint');add(at(sell(.02,.06,.012,.4),-.05,sg*.865,.78),'#d7dce1','chrome');add(at(sell(.02,.06,.012,.4),-1.0,sg*.85,.8),'#d7dce1','chrome')});
+  [1,-1].forEach(sg=>{add(at(sell(.02,.12,.05,.35),-2.1,sg*.55,.8),'#b3141a','glass',{matf:()=>[60,0,.6,.4]});add(at(sell(.07,.11,.05,.35),.78,sg*.93,1.0),'#dcd9d2','paint');add(at(sell(.02,.06,.012,.4),-.05,sg*.865,.78),'#d7dce1','chrome');add(at(sell(.02,.06,.012,.4),-1.0,sg*.85,.8),'#d7dce1','chrome')});
   // hood (open)
-  const HM=mMul(mT(.98,0,.875),mRy(-1.74));const hood=grid(40,24,(u,v)=>{const x=u*1.06,w=Math.max(.05,wPl(.98+x)*.93-.03),y=(v*2-1)*w;return[x,y,.012*(1-(v*2-1)**2)-.04*u*u]});fix(hood,[.5,0,-1]);add(xf(hood,HM),'#a3191f','paint',{back:1});
+  const HM=mMul(mT(.98,0,.875),mRy(-1.74));const hood=grid(40,24,(u,v)=>{const x=u*1.06,w=Math.max(.05,wPl(.98+x)*.93-.03),y=(v*2-1)*w;return[x,y,.012*(1-(v*2-1)**2)-.04*u*u]});fix(hood,[.5,0,-1]);add(xf(hood,HM),'#dcd9d2','paint',{back:1});
   const hp=mP(HM,[.7,-.62,0]);add(tube([[1.3,-.76,.74],[(1.3+hp[0])/2,(-.76+hp[1])/2,(.74+hp[2])/2],hp],.008,8),'#c9ced3','chrome');
   // wheels
   const rim=lathe([[0,.07],[.05,.075],[.17,.07],[.2,.055],[.205,.03],[.205,-.06],[.19,-.07],[0,-.07]],44),disc=cyl(.17,.02,36);
@@ -3549,11 +3549,13 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   // ---- engine bay ----
   const E={eng:1},RB=(o,k)=>Object.assign({},o,k),WC=['#3e8ee8','#30a46c','#e5484d','#8a5cf6'];
   // bay shell: inner fenders (body colour), cowl, front cross member
-  [1,-1].forEach(sg=>add(grid(1,1,(u,v)=>[1.0+u*.96,sg*.8,.3+v*.44]),'#8e1a1f','paint',{ns:1,back:1}));
-  add(at(sell(.05,.82,.03,.2),1.0,0,.755),'#141516','plastic');add(at(sell(.03,.78,.02,.2),1.955,0,.74),'#141516','plastic');
-  for(const y of[-.42,0,.42])add(at(cyl(.008,.01,12),1.955,y,.765),'#d0d4d8','chrome');
+  [1,-1].forEach(sg=>add(grid(1,1,(u,v)=>[1.0+u*.96,sg*.8,.3+v*.44]),'#cfccc5','paint',{ns:1,back:1}));
+  add(at(sell(.06,.82,.03,.15),1.0,0,.755),'#45474b','plastic');add(at(sell(.085,.8,.018,.1),1.955,0,.738),'#4a4c51','matte');
+  for(let k=0;k<9;k++)add(at(cyl(.009,.008,14),1.925,-.64+k*.16,.758),'#232427','plastic');
+  for(const[y0,n]of[[-.5,6],[-.18,4],[.12,2],[.32,5]])for(let k=0;k<n;k++)add(at(sell(.016,.004,.004,.3),1.98,y0+k*.022,.757),'#111214','plastic');
+  add(at(sell(.03,.1,.004,.2),1.97,.06,.757),'#3c3e42','matte');for(let k=0;k<4;k++)add(at(sell(.003,.09,.002,.3),1.955+k*.009,-.1,.757),'#2a2b2e','plastic');
   // strut towers
-  [1,-1].forEach(sg=>{const c=[1.13,sg*.66];add(at(lathe([[0,.06],[.06,.058],[.1,.045],[.125,.02],[.13,0],[.13,-.2]],48),c[0],c[1],.68),'#8e1a1f','paint');add(at(lathe([[0,.02],[.045,.018],[.05,0],[.05,-.03]],32),c[0],c[1],.74),'#2a2c30','metal');add(at(cyl(.015,.03,16),c[0],c[1],.765),'#c9ced3','chrome');
+  [1,-1].forEach(sg=>{const c=[1.13,sg*.66];add(at(lathe([[0,.06],[.06,.058],[.1,.045],[.125,.02],[.13,0],[.13,-.2]],48),c[0],c[1],.68),'#cfccc5','paint');add(at(lathe([[0,.02],[.045,.018],[.05,0],[.05,-.03]],32),c[0],c[1],.74),'#2a2c30','metal');add(at(cyl(.015,.03,16),c[0],c[1],.765),'#c9ced3','chrome');
    for(let k=0;k<3;k++){const a=k*TAU/3+.5;add(at(cyl(.011,.012,12),c[0]+Math.cos(a)*.085,c[1]+Math.sin(a)*.085,.735),'#e3e6e9','chrome')}});
   // radiator + fan (front, vertical)
   add(at(sell(.025,.56,.22,.1),1.93,0,.5),'#8f979f','alu',{mode:2,id:'rad'});add(at(sell(.035,.575,.022,.3),1.93,0,.725),'#141516','plastic',{id:'rad'});
@@ -3573,6 +3575,11 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
    add(xf(sell(.036,.026,.024,.35),mMul(mT(1.42,y,.758),R)),'#17181b','gloss',o);add(xf(sell(.018,.022,.022,.35),mMul(mT(1.465,y,.75),R)),'#1d1f22','gloss',o);
    add(at(cyl(.008,.01,12),1.475,y+.035,.745),'#d0d4d8','chrome',E);add(at(sell(.013,.014,.011,.3),1.37,y,.775),'#101113','gloss',o);
    add(tube([[1.36,y-.006,.785],[1.335,y-.01,.79],[1.315,y-.004,.77]],.0035,6),WC[i-1],'rubber',E);add(tube([[1.36,y+.006,.785],[1.335,y+.012,.79],[1.315,y+.006,.77]],.0035,6),WC[(i+1)%4],'rubber',E)}
+  // engine cover: two white panels and a dark centre strip, lift off to reach the coils
+  {const CV=RB(E,{id:'cover',vis:car=>!car.coverOff});add(at(sell(.205,.305,.018,.2),1.44,-.01,.775),'#2a2b2e','plastic',CV);
+   for(const y of[.125,-.145])add(at(sell(.19,.115,.035,.28),1.44,y,.81),'#ebe8e2','gloss',CV);add(at(sell(.2,.05,.04,.18),1.44,-.01,.815),'#2d2e32','plastic',RB(CV,{mode:2}));
+   for(let k=0;k<3;k++)add(at(sell(.012,.04,.006,.3),1.31+k*.028,-.01,.857),'#1c1d20','plastic',CV);
+   add(at(cyl(.034,.012,32),1.53,.16,.843),'#c9ced3','chrome',CV);add(at(cyl(.027,.014,28),1.53,.16,.846),'#141517','gloss',CV)}
   // injector row, intake plenum (front), fuel rail with test port
   for(let i=0;i<4;i++){const y=.18-i*.12;add(at(sell(.012,.015,.012,.3),1.635,y,.66),'#121314','gloss',E);add(tube([[1.645,y-.005,.665],[1.67,y-.006,.64],[1.7,y-.004,.6]],.003,6),'#d32f2f','rubber',E);add(tube([[1.645,y+.005,.665],[1.67,y+.006,.64],[1.7,y+.004,.6]],.003,6),WC[i],'rubber',E)}
   add(at(sell(.06,.32,.055,.2),1.74,-.03,.55),'#17181a','plastic',RB(E,{mode:2}));for(let i=0;i<4;i++)add(tube([[1.62,.18-i*.12,.6],[1.67,.18-i*.12,.62],[1.72,.18-i*.12,.58]],.026,12),'#1a1b1d','plastic',E);
@@ -3580,7 +3587,7 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   // throttle body, ribbed intake hose, air box
   add(xf(cyl(.045,.07,28),mMul(mT(1.48,.3,.62),mRx(Math.PI/2))),'#b4bbc2','alu',E);add(at(sell(.03,.01,.03,.3),1.48,.265,.62),'#26282b','metal',E);
   add(tube([[1.48,.34,.62],[1.58,.36,.62],[1.66,.44,.61],[1.56,.54,.63],[1.46,.56,.64]],.05,20),'#151617','rubber',{mode:5,rib:70});
-  add(at(sell(.11,.13,.08,.12),1.38,.62,.62),'#18191b','plastic');add(at(sell(.1,.12,.01,.2),1.38,.62,.705),'#222427','plastic');for(const[x,y]of[[1.29,.52],[1.47,.52],[1.29,.72],[1.47,.72]])add(at(sell(.008,.012,.006,.4),x,y,.71),'#55595e','metal');
+  add(at(sell(.11,.13,.08,.12),1.38,.62,.62),'#36383c','plastic');add(at(sell(.1,.12,.01,.2),1.38,.62,.705),'#404247','matte');for(const[x,y]of[[1.29,.52],[1.47,.52],[1.29,.72],[1.47,.72]])add(at(sell(.008,.012,.006,.4),x,y,.71),'#55595e','metal');
   add(tube([[1.42,.74,.6],[1.6,.76,.56],[1.88,.72,.5]],.035,16),'#151617','rubber',{mode:5,rib:40});
   // alternator (top left) + belt drive on the left end of the engine
   add(xf(lathe([[0,-.07],[.07,-.07],[.078,-.06],[.078,.05],[.07,.065],[.03,.07],[0,.07]],36),mMul(mT(1.1,-.3,.6),mRx(Math.PI/2))),'#c4cad0','alu',RB(E,{id:'alt'}));for(let k=0;k<14;k++){const a=k/14*TAU;add(at(sell(.004,.055,.004,.5,10,6),1.1+Math.cos(a)*.079,-.3,.6+Math.sin(a)*.079),'#5f666d','metal',RB(E,{id:'alt'}))}
@@ -3600,16 +3607,17 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   // ECU (left)
   add(at(sell(.11,.08,.035,.12),1.5,-.64,.56),'#b8bec4','alu',{id:'ecu'});add(at(sell(.09,.065,.004,.2),1.5,-.64,.597),'#c9ced3','alu',{id:'ecu'});add(at(sell(.04,.035,.002,.3),1.53,-.64,.602),'#f2f2ee','matte',{id:'ecu'});add(at(sell(.012,.03,.002,.3),1.51,-.64,.604),'#1d1d1f','matte',{id:'ecu',mode:6});add(at(sell(.02,.06,.02,.3),1.4,-.64,.57),'#141516','plastic',{id:'ecu'});
   // battery (bottom right): blue, + on the left (engine side), - on the right
-  add(at(sell(.11,.15,.09,.1),1.75,.58,.5),'#2f45b8','gloss',{id:'bat'});add(at(sell(.1,.14,.008,.2),1.75,.58,.592),'#3550c8','gloss',{id:'bat'});
-  for(let k=0;k<4;k++)add(at(cyl(.012,.003,16),1.7+(k%2)*.035,.55+Math.floor(k/2)*.035,.6),['#e5484d','#3e8ee8','#e5484d','#f2c200'][k],'gloss',{id:'bat'});
+  add(at(sell(.11,.15,.09,.1),1.75,.58,.5),'#1e1f22','gloss',{id:'bat'});add(at(sell(.1,.14,.008,.2),1.75,.58,.592),'#2a2b2f','gloss',{id:'bat'});
+  for(let k=0;k<6;k++)add(at(cyl(.011,.004,18),1.71,.49+k*.033,.602),'#e9e9e6','gloss',{id:'bat'});add(at(sell(.03,.05,.002,.3),1.79,.52,.601),'#f4f1e8','matte',{id:'bat'});add(at(sell(.012,.05,.002,.3),1.775,.52,.603),'#d32f2f','matte',{id:'bat'});add(at(sell(.008,.05,.002,.3),1.8,.52,.603),'#f2c200','matte',{id:'bat'});
   add(at(cyl(.013,.003,20),1.8,.66,.6),'#2fbf71','gloss',{id:'bat',colf:car=>car.fault()==='bat'?'#1c2026':'#2fbf71'});
   add(at(cyl(.014,.03,20),1.69,.47,.61),'#b9b9b9','metal',{id:'term'});add(at(sell(.024,.022,.012,.4),1.69,.47,.632),'#c62828','gloss',{id:'term'});add(at(cyl(.014,.03,20),1.69,.69,.61),'#b9b9b9','metal');add(at(sell(.024,.022,.012,.4),1.69,.69,.632),'#18191b','gloss');
   for(let i=0;i<14;i++){const a=hash(i)*TAU,r=.012+hash(i+9)*.02;add(at(sell(.006+hash(i+3)*.006,.006+hash(i+4)*.006,.005,1,12,8),1.69+Math.cos(a)*r,.47+Math.sin(a)*r,.618+hash(i+5)*.02),i%2?'#a6d8b9':'#eef1ea','matte',{id:'term',vis:car=>car.fault()==='term'})}
   add(tube([[1.69,.47,.64],[1.62,.42,.62],[1.5,.32,.45],[1.25,.22,.38]],.011,10),'#b3261e','rubber');add(tube([[1.69,.69,.64],[1.62,.74,.6],[1.5,.77,.45]],.011,10),'#151515','rubber');
   // coolant reservoir (round, bottom left) + washer / dipstick caps
-  add(at(lathe([[0,.06],[.05,.058],[.08,.045],[.092,.02],[.095,-.05],[.09,-.1],[0,-.1]],40),1.8,-.58,.6),'#ece9dd','glass',{id:'res',alpha:.82,matf:()=>[60,0,.35,.08]});add(at(cyl(.08,.08,28),1.8,-.58,.56),'#ff6fa3','gloss',{id:'res'});
-  add(at(cyl(.042,.022,32),1.8,-.58,.67),'#e8b923','gloss',{id:'res'});for(let k=0;k<3;k++)add(at(sell(.03,.004,.004,.4),1.8,-.6+k*.02,.683),'#a17b12','gloss',{id:'res'});
+  add(at(sell(.075,.065,.075,.18),1.8,-.58,.58),'#efede6','glass',{id:'res',alpha:.86,matf:()=>[60,0,.35,.1]});add(at(sell(.068,.058,.04,.2),1.8,-.58,.545),'#ff7fae','gloss',{id:'res'});
+  add(at(cyl(.032,.022,32),1.79,-.6,.665),'#16171a','gloss',{id:'res'});add(at(cyl(.022,.006,24),1.79,-.6,.68),'#2a2b2f','gloss',{id:'res'});
   add(at(cyl(.022,.015,20),1.86,-.35,.59),'#e8b923','gloss');add(xf(sell(.028,.012,.012,.3),mMul(mT(1.7,-.44,.6),mRz(.6))),'#f2c200','gloss');
+  add(tube([[1.15,-.48,.7],[1.3,-.46,.66],[1.55,-.44,.62],[1.75,-.42,.58],[1.86,-.3,.5]],.016,14),'#d4d8dc','chrome');add(tube([[1.18,-.52,.66],[1.4,-.5,.6],[1.62,-.47,.56]],.01,10),'#c9ced3','chrome');
   // wiring harness (corrugated) looping round the engine
   add(tube([[1.12,-.5,.7],[1.2,-.36,.68],[1.66,-.36,.63],[1.72,-.1,.61],[1.72,.2,.61],[1.66,.36,.64],[1.3,.38,.7],[1.12,.34,.72]],.013,10),'#111213','rubber',{mode:5,rib:420});
   add(tube([[1.31,-.3,.76],[1.25,-.42,.72],[1.2,-.55,.66],[1.4,-.6,.6]],.009,8),'#111213','rubber',{mode:5,rib:160});
@@ -3618,13 +3626,13 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   this.occ=[[-2.15,-.9,.2,.96,.9,1.45],[.96,.7,.2,2.15,.95,.75],[.96,-.95,.2,2.15,-.7,.75],[1.99,-.9,.2,2.2,.9,.6]]},
  rayBox(o,d,b){let t0=-1e9,t1=1e9;for(let q=0;q<3;q++){const inv=1/(d[q]||1e-9);let a=(b[q]-o[q])*inv,c=(b[q+3]-o[q])*inv;if(a>c)[a,c]=[c,a];t0=Math.max(t0,a);t1=Math.min(t1,c)}return t1>=Math.max(t0,0)?Math.max(t0,0):null},
  ray(x,y){const C=this.cam,e=this.eye,f=v3.norm(v3.sub(C.T,e)),r=v3.norm(v3.cross(f,[0,0,1])),u=v3.cross(r,f),th=Math.tan(this.fov/2),nx=(x/this.W*2-1)*th*this.W/this.H,ny=(1-y/this.H*2)*th;return v3.norm([0,1,2].map(q=>f[q]+r[q]*nx+u[q]*ny))},
- pick(x,y){if(!this.eye)return null;const d=this.ray(x,y),e=this.eye;let best=null,bt=1e9;for(const id in this.box){const t=this.rayBox(e,d,this.box[id]);if(t!==null&&t<bt){bt=t;best=id}}if(best)for(const b of this.occ){const t=this.rayBox(e,d,b);if(t!==null&&t<bt-.02)return null}return best},
+ pick(x,y){if(!this.eye)return null;const d=this.ray(x,y),e=this.eye;let best=null,bt=1e9;for(const id in this.box){if(id==='cover'&&this.car&&this.car.coverOff)continue;const t=this.rayBox(e,d,this.box[id]);if(t!==null&&t<bt){bt=t;best=id}}if(best)for(const b of this.occ){const t=this.rayBox(e,d,b);if(t!==null&&t<bt-.02)return null}return best},
  proj(id,top){const b=this.box[id];if(!b||!this.VP)return null;const p=[(b[0]+b[3])/2,(b[1]+b[4])/2,top?b[5]:(b[2]+b[5])/2],V=this.VP,w=V[3]*p[0]+V[7]*p[1]+V[11]*p[2]+V[15];if(w<=0)return null;return[((V[0]*p[0]+V[4]*p[1]+V[8]*p[2]+V[12])/w*.5+.5)*this.W,(1-((V[1]*p[0]+V[5]*p[1]+V[9]*p[2]+V[13])/w*.5+.5))*this.H]},
  projP(p){const V=this.VP;if(!V)return null;const w=V[3]*p[0]+V[7]*p[1]+V[11]*p[2]+V[15];if(w<=0)return null;return[((V[0]*p[0]+V[4]*p[1]+V[8]*p[2]+V[12])/w*.5+.5)*this.W,(1-((V[1]*p[0]+V[5]*p[1]+V[9]*p[2]+V[13])/w*.5+.5))*this.H,w]},
  orbit(dx,dy){const C=this.cam;this.goal=null;C.az-=dx*.0075;C.el=clamp(C.el+dy*.006,.06,1.45)},
  zoom(dy){const C=this.cam;this.goal=null;C.d=clamp(C.d*Math.exp(dy*.0012),1.2,10)},
  view(k){this.goal={orbit:{az:.78,el:.3,d:7.2,T:[0,0,.62]},car:{az:0,el:1.32,d:6.4,T:[.35,0,.5]},bay:{az:0,el:1.42,d:1.55,T:[1.45,.03,.5]},engine:{az:0,el:1.32,d:.95,T:[1.43,0,.7]},side:{az:1.57,el:.42,d:4.2,T:[1.35,-.2,.55]}}[k]||{az:0,el:1.22,d:2.15,T:[1.45,0,.55]}},
- frame(car,W,H,dpr,dt){const gl=this.gl,cvs=this.cv,w=Math.round(W*dpr),h=Math.round(H*dpr),C=this.cam;if(cvs.width!==w||cvs.height!==h){cvs.width=w;cvs.height=h}this.W=W;this.H=H;
+ frame(car,W,H,dpr,dt){this.car=car;const gl=this.gl,cvs=this.cv,w=Math.round(W*dpr),h=Math.round(H*dpr),C=this.cam;if(cvs.width!==w||cvs.height!==h){cvs.width=w;cvs.height=h}this.W=W;this.H=H;
   if(this.goal){const G=this.goal,k=1-Math.exp(-dt*4);let da=G.az-C.az;C.az+=da*k;C.el+=(G.el-C.el)*k;C.d+=(G.d-C.d)*k;C.T=C.T.map((v,i)=>v+(G.T[i]-v)*k);if(Math.abs(da)<.002&&Math.abs(G.d-C.d)<.01)this.goal=null}
   const e=[C.T[0]+C.d*Math.cos(C.el)*Math.cos(C.az),C.T[1]+C.d*Math.cos(C.el)*Math.sin(C.az),Math.max(.12,C.T[2]+C.d*Math.sin(C.el))];this.eye=e;this.fov=.78;
   this.VP=mMul(persp(this.fov,W/H,.04,90),lookAt(e,C.T,[0,0,1]));
@@ -3655,7 +3663,7 @@ const CP=[['term','Battery + terminal',166,384,46,42,'under 0.3 V drop while cra
  ['fan','Cooling fan',420,120,160,140,'motor 0.5–2 Ω, gets 12 V when the engine is hot'],
  ['rad','Radiator',190,34,620,76,''],['res','Coolant reservoir',860,150,100,110,''],
  ['hlL','Left headlight',30,28,140,84,'bulb 0.4–1 Ω'],['hlR','Right headlight',830,28,140,84,'bulb 0.4–1 Ω'],
- ['ecu','Engine computer (ECU)',860,420,110,90,''],['rail','Fuel rail test port',340,448,270,16,'about 350 kPa while cranking or running'],['starter','Starter motor',250,545,120,46,''],['belt','Drive belt',640,230,240,320,'']];
+ ['ecu','Engine computer (ECU)',860,420,110,90,''],['cover','Engine cover',352,335,0,0,''],['rail','Fuel rail test port',340,448,270,16,'about 350 kPa while cranking or running'],['starter','Starter motor',250,545,120,46,''],['belt','Drive belt',640,230,240,320,'']];
 const CPN={},CPS={};CP.forEach(p=>{CPN[p[0]]=p[1];CPS[p[0]]=p[6]});
 const cbase=id=>/^f\d$/.test(id)?'fuse':/^coil/.test(id)?'coil':/^hl/.test(id)?'bulb':id;
 const JOBS=[
@@ -3673,7 +3681,7 @@ const TOOLIC={look:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const CAR={name:'Car workshop',hd:'Car workshop: find the fault, fix the car',
  intro:'Customers bring in cars with real faults. Test like a technician, find the cause and replace only what is broken.',
  P:Object.assign({done:{}},ld('car')),job:null,res:null,key:'off',temp:22,sysV:12.6,lights:0,crankT:0,fanA:0,beltP:0,hov:null,tool:'look',mm:'V',mis:[0,0,0,0],drain:0,codes:new Set(),log:[],fanCmd:0,fanOn:0,
- start(id){const J=JOBS.find(j=>j.id===id);if(!J)return;Object.assign(this,{job:J,f:J.id,fixed:0,wrong:[],bill:0,min:0,log:[],key:'off',crankT:0,temp:22,sysV:12.6,lights:0,probe:null,mm:'V',tool:'look',pend:null,codes:new Set(STORED[J.id]||[]),runT:0,res:null,tests:0,minV:null,mis:[0,0,0,0],drain:0,fanCmd:0,fanOn:0,comeback:0,parts:[],cause:'',sprobe:null,fprobe:null,jump:0,fp:0,prime:0,wasOn:0,dpage:'home',tdiv:.02});if(this.closeAll)this.closeAll();this.note(`${J.who} brought in a ${J.car.toLowerCase()}. Start by checking the complaint yourself.`)},
+ start(id){const J=JOBS.find(j=>j.id===id);if(!J)return;Object.assign(this,{job:J,f:J.id,fixed:0,wrong:[],bill:0,min:0,log:[],key:'off',crankT:0,temp:22,sysV:12.6,lights:0,probe:null,mm:'V',tool:'look',pend:null,codes:new Set(STORED[J.id]||[]),runT:0,res:null,tests:0,minV:null,mis:[0,0,0,0],drain:0,fanCmd:0,fanOn:0,comeback:0,parts:[],cause:'',sprobe:null,fprobe:null,jump:0,fp:0,prime:0,wasOn:0,dpage:'home',tdiv:.02,coverOff:0});if(this.closeAll)this.closeAll();this.note(`${J.who} brought in a ${J.car.toLowerCase()}. Start by checking the complaint yourself.`)},
  fault(){return this.job&&!this.fixed?this.f:null},
  lit(id){return this.on()&&this.lights&&this.fault()!==id},
  note(t){this.log.unshift({t,m:this.min});if(this.log.length>40)this.log.pop()},
@@ -3719,7 +3727,7 @@ const CAR={name:'Car workshop',hd:'Car workshop: find the fault, fix the car',
   if(k==='clear'){if(!this.on()){this.note('Turn the ignition on to use the scan tool.');return 1}this.codes.clear();this.mis=[0,0,0,0];this.note('Fault codes cleared.');return 1}
   if(k==='rep'){if(v==='x'){this.pend=null;return 1}if(this.key!=='off'){this.note('Switch the engine off before working on it.');this.pend=null;return 1}const o=this.opts(this.pend)[+v];this.pend=null;if(!o)return 1;const[fx,lab,cost,mins]=o;this.bill+=cost;this.min+=mins;this.parts.push([lab,cost]);
    if(fx===this.f&&!this.fixed){this.fixed=1;this.temp=Math.min(this.temp,95);this.drain=0}else if(fx!==this.f)this.wrong.push(lab.replace('Replace the ','').replace('Replace ',''));this.note(`${lab}: $${cost}, ${mins} min.`);return 1}
-  if(k==='ret'){this.ret();return 1}return 1},
+  if(k==='cover'){this.coverOff=0;this.note('Engine cover refitted.');return 1}if(k==='ret'){this.ret();return 1}return 1},
  read(){if(!this.job){const d=Object.values(this.P.done);return[['Cars fixed',d.length+' of '+JOBS.length],['Three-star jobs',d.filter(v=>v>=3).length]]}
   const st=this.key==='run'?'Running':this.crankT>0?'Cranking':this.key==='on'?'Ignition on':'Off';return[['Engine',st],['Job time',Math.floor(this.min/60)+'h '+String(this.min%60).padStart(2,'0')+'m'],['Parts bill','$'+this.bill],['Tests done',this.tests]]},
  ui(){if(!this.job)return'<div class="mx-lbl">Job board: pick a car</div><div class="mx-jobs">'+JOBS.map(j=>{const d=this.P.done[j.id];return`<button type="button" class="mx-job" data-act="job:${j.id}"><b>${j.who} · ${j.car}</b><em class="${d?'st':''}">${d?'★'.repeat(d)+'☆'.repeat(3-d):['','Easy','Medium','Hard'][j.lv]}</em><small>“${j.say}”</small></button>`}).join('')+'</div>';
@@ -3967,6 +3975,7 @@ const CW={
    else{txt('Car workshop',W/2,cy+46,22,'#fff','center',800);txt('Pick a customer\'s car from the job board',W/2,cy+76,14,'rgba(255,255,255,.75)','center',600);txt('then diagnose and fix it with real workshop tools',W/2,cy+98,12.5,'rgba(255,255,255,.55)','center',600)}}},
  click(x,y){this.sndInit();if(!this.job||this.res)return;for(const k of this.kz||[])if(x>=k[0]&&x<=k[0]+k[2]&&y>=k[1]&&y<=k[1]+k[3]){this.act(k[4]);if(this.isOpen('diag'))this.fillWin('diag');sideSoon();return}
   const h=this.hit(x,y);if(!h)return;const id=h[0],t=this.tool;
+  if(id==='cover'){this.coverOff=1;this.min+=2;this.note('Engine cover lifted off. The coils, plugs and injectors are underneath.');sideSoon();return}
   if(t==='look'){this.tests++;this.min+=2;this.note(`Inspect ${h[1]}: ${this.look(id)}`)}
   else if(t==='meter'){if(this.mm==='off')this.note('Turn the multimeter dial to V or Ω first.');else{this.probe=id;this.tests++;this.min+=3;this.minV=null;this.probeNote()}}
   else if(t==='scope'){this.sprobe=id;this.tests++;this.min+=3;this.note(`Oscilloscope channel 1 on ${h[1]}.`)}
@@ -3975,7 +3984,7 @@ const CW={
   sideSoon()},
  ui(){if(!this.job||this.res){let h=this._ui0();if(this.res)h+=this.cause?`<div class="mx-pend"><b>Work order cause</b>${CAUSE[this.cause]} · ${this.cause===this.job.id?'correct':'wrong, the real cause is above'}</div>`:'<div class="mx-pend">No cause was written on the work order.</div>';return h}
   const J=this.job;let h=`<div class="mx-quote"><small>${J.who} · ${J.car}</small>“${J.say}”</div><div class="mx-lbl">Camera · drag to orbit, scroll to zoom</div><div class="mx-btns">`+[['engine','Engine'],['bay','Bay'],['car','Top'],['orbit','3D']].map(([k,n])=>`<button type="button" class="mx-b sm" data-act="view:${k}">${n}</button>`).join('')+'</div>';
-  h+='<div class="mx-pend">Use the dashboard key (top left) and the workshop tools on the right edge of the view. Tool windows can be dragged.</div>';
+  h+=(this.coverOff?`<div class="mx-btns">${BT('cover','Refit engine cover')}</div>`:'')+'<div class="mx-pend">Use the dashboard key (top left) and the workshop tools on the right edge of the view. Tool windows can be dragged.</div>';
   h+=`<div class="mx-btns">${BT('ret','Return car',1)}${BT('board','Leave job')}</div><div class="mx-lbl">Workshop notes</div><ol class="mx-log">`+this.log.slice(0,16).map(l=>`<li><time>${Math.floor(l.m/60)}:${String(l.m%60).padStart(2,'0')}</time> ${l.t}</li>`).join('')+'</ol>';return h}
 };
 CAR._ui0=CAR.ui;Object.assign(CAR,CW);
