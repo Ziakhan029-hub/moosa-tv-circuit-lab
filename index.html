@@ -3623,7 +3623,7 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
  projP(p){const V=this.VP;if(!V)return null;const w=V[3]*p[0]+V[7]*p[1]+V[11]*p[2]+V[15];if(w<=0)return null;return[((V[0]*p[0]+V[4]*p[1]+V[8]*p[2]+V[12])/w*.5+.5)*this.W,(1-((V[1]*p[0]+V[5]*p[1]+V[9]*p[2]+V[13])/w*.5+.5))*this.H,w]},
  orbit(dx,dy){const C=this.cam;this.goal=null;C.az-=dx*.0075;C.el=clamp(C.el+dy*.006,.06,1.45)},
  zoom(dy){const C=this.cam;this.goal=null;C.d=clamp(C.d*Math.exp(dy*.0012),1.2,10)},
- view(k){this.goal={orbit:{az:.78,el:.3,d:7.2,T:[0,0,.62]},car:{az:0,el:1.32,d:6.4,T:[.35,0,.5]},bay:{az:0,el:1.4,d:2.05,T:[1.47,0,.5]},engine:{az:0,el:1.3,d:1.15,T:[1.43,0,.7]},side:{az:1.57,el:.42,d:4.2,T:[1.35,-.2,.55]}}[k]||{az:0,el:1.22,d:2.15,T:[1.45,0,.55]}},
+ view(k){this.goal={orbit:{az:.78,el:.3,d:7.2,T:[0,0,.62]},car:{az:0,el:1.32,d:6.4,T:[.35,0,.5]},bay:{az:0,el:1.42,d:1.55,T:[1.45,.03,.5]},engine:{az:0,el:1.32,d:.95,T:[1.43,0,.7]},side:{az:1.57,el:.42,d:4.2,T:[1.35,-.2,.55]}}[k]||{az:0,el:1.22,d:2.15,T:[1.45,0,.55]}},
  frame(car,W,H,dpr,dt){const gl=this.gl,cvs=this.cv,w=Math.round(W*dpr),h=Math.round(H*dpr),C=this.cam;if(cvs.width!==w||cvs.height!==h){cvs.width=w;cvs.height=h}this.W=W;this.H=H;
   if(this.goal){const G=this.goal,k=1-Math.exp(-dt*4);let da=G.az-C.az;C.az+=da*k;C.el+=(G.el-C.el)*k;C.d+=(G.d-C.d)*k;C.T=C.T.map((v,i)=>v+(G.T[i]-v)*k);if(Math.abs(da)<.002&&Math.abs(G.d-C.d)<.01)this.goal=null}
   const e=[C.T[0]+C.d*Math.cos(C.el)*Math.cos(C.az),C.T[1]+C.d*Math.cos(C.el)*Math.sin(C.az),Math.max(.12,C.T[2]+C.d*Math.sin(C.el))];this.eye=e;this.fov=.78;
