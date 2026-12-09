@@ -413,6 +413,14 @@ body.sec-el #misb,body.sec-pw #dronb,body.sec-pw #dcard,body.sec-pw #codeb,body.
 .mx-goals li.ok i{background:var(--go);border-color:var(--go)}.mx-goals li.ok i::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}.mx-goals li.ok span{color:var(--mut)}
 .mx-goals li.new{animation:mxpop .8s ease}@keyframes mxpop{0%{transform:scale(1)}30%{transform:scale(1.04)}100%{transform:scale(1)}}
 .mx-learn{border-top:1px solid var(--line);padding-top:10px}.mx-learn summary{cursor:pointer;font-weight:700;font-size:13.5px}.mx-learn p{font-size:13.5px;color:var(--mut);line-height:1.5;margin:8px 0 0}
+.mx-lbl{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:-5px;text-transform:uppercase;letter-spacing:.04em}
+.mx-jobs{display:grid;gap:8px}.mx-job{display:grid;grid-template-columns:1fr auto;gap:3px 8px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit}.mx-job:hover{border-color:var(--ink)}.mx-job b{font-size:14px}.mx-job small{grid-column:1/-1;color:var(--mut);font-size:12.5px;line-height:1.38}.mx-job em{font-style:normal;font-size:12px;color:var(--mut);font-weight:700;white-space:nowrap}.mx-job em.st{color:#d99a00;letter-spacing:1px}
+.mx-quote{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.45}.mx-quote small{display:block;color:var(--mut);font-weight:700;font-size:12px;margin-bottom:2px}
+.mx-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.mx-tools button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:54px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px}.mx-tools button[aria-pressed=true]{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}.mx-tools svg{width:20px;height:20px}
+.mx-b.sm{min-height:36px;font-size:13px;padding:0 10px}.mx-b[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mx-pend{border:1px solid #f0a020;background:color-mix(in srgb,#f0a020 10%,var(--panel));border-radius:12px;padding:10px;display:grid;gap:6px;font-size:13.5px;line-height:1.4}
+.mx-log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:12.5px;line-height:1.42}.mx-log li{border-left:2px solid var(--line);padding-left:8px}.mx-log li:first-child{border-left-color:var(--ink)}.mx-log time{color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}
+.mx-res{text-align:center;display:grid;gap:2px}.mx-res .stars{font-size:30px;color:#e0a400;letter-spacing:4px}
 @media(max-width:900px){.mx-wrap{grid-template-columns:1fr}.mx-stage{height:58vh;min-height:330px}.mx-side{height:auto;min-height:0}}
 @media(max-width:700px){
  .secnav{padding-top:4px;gap:6px}
@@ -3417,9 +3425,207 @@ const ARM={name:'Robot arm',hd:'Robot arm: joints, reach and inverse kinematics'
  up(){this.dr=0}
 };
 
+/* =================== 6. CAR WORKSHOP =================== */
+const CODES={P0230:'Fuel pump primary circuit',P0335:'Crankshaft position sensor A circuit',P0303:'Cylinder 3 misfire detected',P0353:'Ignition coil C circuit',P0302:'Cylinder 2 misfire detected',P0562:'System voltage low',P0217:'Engine overheat condition'};
+const STORED={f4:['P0230'],cks:['P0335'],coil3:['P0303','P0353'],plug2:['P0302'],belt:['P0562'],alt:['P0562'],fan:['P0217']};
+const FUSN=['','ECU 10A','Ignition 15A','Cooling fan 30A','Fuel pump 15A','Left headlight 10A','Right headlight 10A','Horn 15A','Radio 10A'],FUSA=[0,10,15,30,15,10,10,15,10];
+const CP=[['term','Battery + terminal',166,384,46,42,'under 0.3 V drop while cranking'],['bat','Battery',60,400,170,120,'12.4–12.7 V at rest, above 9.6 V cranking, 13.8–14.6 V running'],
+ ...[1,2,3,4,5,6,7,8].map(i=>['f'+i,'Fuse F'+i+' · '+FUSN[i],84+((i-1)%4)*32,222+Math.floor((i-1)/4)*62,24,48,'0.1 Ω or less']),
+ ['cts','Coolant temperature sensor',468,258,36,26,'about 2.5 kΩ cold, 0.2 kΩ hot'],
+ ...[1,2,3,4].map(i=>['coil'+i,'Ignition coil '+i,372+(i-1)*62,352,44,74,'primary 0.5–1.0 Ω']),
+ ['alt','Alternator',725,245,110,110,'13.8–14.6 V with the engine running'],
+ ['cks','Crankshaft position sensor',566,520,44,32,'500–900 Ω, about 1.5 V AC while cranking'],
+ ['fan','Cooling fan',420,120,160,140,'motor 0.5–2 Ω, gets 12 V when the engine is hot'],
+ ['rad','Radiator',190,34,620,76,''],['res','Coolant reservoir',860,150,100,110,''],
+ ['hlL','Left headlight',30,28,140,84,'bulb 0.4–1 Ω'],['hlR','Right headlight',830,28,140,84,'bulb 0.4–1 Ω'],
+ ['ecu','Engine computer (ECU)',860,420,110,90,''],['starter','Starter motor',250,545,120,46,''],['belt','Drive belt',640,230,240,320,'']];
+const CPN={},CPS={};CP.forEach(p=>{CPN[p[0]]=p[1];CPS[p[0]]=p[6]});
+const cbase=id=>/^f\d$/.test(id)?'fuse':/^coil/.test(id)?'coil':/^hl/.test(id)?'bulb':id;
+const JOBS=[
+ {id:'bat',lv:1,who:'Sara',car:'Hatchback, 2016',say:'My car is completely dead this morning. Turning the key just makes it click.',why:'The battery was flat: 11.6 V at rest, where a healthy battery shows about 12.6 V.'},
+ {id:'hlL',lv:1,who:'Fatima',car:'Sedan, 2015',say:'My left headlight doesn\'t work.',why:'The left bulb had a broken filament (OL). Power was reaching its connector, so the fuse and wiring were fine.'},
+ {id:'belt',lv:1,who:'Usman',car:'Pickup, 2012',say:'The battery light comes on while I drive and something squeals under the bonnet.',why:'The drive belt was cracked and slipping, so the alternator could not charge: about 12 V instead of 14 V with the engine running.'},
+ {id:'f4',lv:2,who:'Ali',car:'Hatchback, 2018',say:'The engine turns over but never starts. It ran fine yesterday.',why:'Fuse F4 for the fuel pump had blown, so the pump never ran. Code P0230 pointed at the fuel pump circuit.'},
+ {id:'term',lv:2,who:'Omar',car:'Sedan, 2014',say:'It only clicks when I try to start. I put a new battery in last month!',why:'The battery was fine, but the positive terminal was corroded: 3.8 V was lost across the dirty clamp while cranking.'},
+ {id:'coil3',lv:2,who:'Bilal',car:'Sedan, 2017',say:'The engine shakes at idle and the engine light is on.',why:'Ignition coil 3 had an open winding (OL instead of about 0.7 Ω). Codes P0303 and P0353 pointed at cylinder 3.'},
+ {id:'alt',lv:2,who:'Zainab',car:'Sedan, 2019',say:'The battery light is on and the car died twice on the way home. The belt looks new.',why:'The belt was good, but the alternator output stayed at battery voltage with the engine running: the alternator had failed.'},
+ {id:'fan',lv:2,who:'Hamza',car:'Hatchback, 2016',say:'The temperature gauge goes into the red when I\'m stuck in traffic.',why:'When hot, the fan got 12 V at its connector but did not turn, and its motor measured OL: the fan motor had failed.'},
+ {id:'cks',lv:3,who:'Hina',car:'SUV, 2015',say:'It cranks and cranks but won\'t start. The rev counter doesn\'t move at all.',why:'The crankshaft position sensor was open circuit, so the ECU never saw the engine turning and never fired the plugs or injectors.'},
+ {id:'plug2',lv:3,who:'Ayesha',car:'Hatchback, 2013',say:'The engine shakes and the light is on. Another garage already changed a coil and it didn\'t help.',why:'Spark plug 2 was fouled with carbon. Coil 2 measured a healthy 0.7 Ω, so the plug was the next suspect.'}];
+const TOOLIC={look:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',meter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><rect x="8" y="5" width="8" height="5" rx="1"/><circle cx="12" cy="15.5" r="2.5"/></svg>',scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h6M7 12h10M12 17v4M9 21h6"/></svg>',repl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'};
+const CAR={name:'Car workshop',hd:'Car workshop: find the fault, fix the car',
+ intro:'Customers bring in cars with real faults. Test like a technician, find the cause and replace only what is broken.',
+ P:Object.assign({done:{}},ld('car')),job:null,res:null,key:'off',temp:22,sysV:12.6,lights:0,crankT:0,fanA:0,beltP:0,hov:null,tool:'look',mm:'V',mis:[0,0,0,0],drain:0,codes:new Set(),log:[],fanCmd:0,fanOn:0,
+ start(id){const J=JOBS.find(j=>j.id===id);if(!J)return;Object.assign(this,{job:J,f:J.id,fixed:0,wrong:[],bill:0,min:0,log:[],key:'off',crankT:0,temp:22,sysV:12.6,lights:0,probe:null,mm:'V',tool:'look',pend:null,codes:new Set(STORED[J.id]||[]),runT:0,res:null,tests:0,minV:null,mis:[0,0,0,0],drain:0,fanCmd:0,fanOn:0,comeback:0});this.note(`${J.who} brought in a ${J.car.toLowerCase()}. Start by checking the complaint yourself.`)},
+ fault(){return this.job&&!this.fixed?this.f:null},
+ note(t){this.log.unshift({t,m:this.min});if(this.log.length>40)this.log.pop()},
+ on(){return this.key!=='off'},
+ charging(){const f=this.fault();return f!=='belt'&&f!=='alt'},
+ vBat(){const f=this.fault();if(this.key==='run')return this.sysV;if(this.crankT>0)return f==='bat'?8.4:f==='term'?11.9:10.2;return(f==='bat'?11.6:12.62)-this.drain-(this.on()?.12:0)},
+ rpm(){const f=this.fault();if(this.key==='run')return 800+((f==='coil3'||f==='plug2')?Math.sin(TM*7)*90+Math.sin(TM*23)*60:Math.sin(TM*3)*8);if(this.crankT>0&&f!=='bat'&&f!=='term')return 230;return 0},
+ mread(id){const f=this.fault(),b=cbase(id),on=this.on(),cr=this.crankT>0,vb=this.vBat(),n=+id.slice(-1),V=x=>({t:x.toFixed(2)+' V',n:x}),O=x=>x===Infinity?{t:'OL',n:null}:{t:x>=1000?(x/1000).toFixed(2)+' kΩ':x.toFixed(x<10?2:0)+' Ω',n:x},M=m=>({m});
+  if(this.mm==='V'){switch(b){case'bat':return V(vb);case'term':return V(cr?(f==='term'?3.8:.12):this.key==='run'?.03:0);
+   case'fuse':{const pw=[0,on,on,on&&this.fanCmd,on,on&&this.lights,on&&this.lights,1,1][n],vi=pw?vb:0,ok=!(f==='f4'&&n===4);return{t:vi.toFixed(2)+' V in · '+(ok?vi:0).toFixed(2)+' V out',n:ok?vi:0}}
+   case'alt':return V(vb);case'coil':return V(on?vb-.2:0);
+   case'cks':{const a=f==='cks'?0:cr?1.62:this.key==='run'?4.1:0;return{t:a.toFixed(2)+' V AC',n:a}}
+   case'cts':return V(on?4.6*Math.exp(-this.temp/60):0);case'fan':return V(on&&this.fanCmd?vb-.1:0);case'bulb':return V(on&&this.lights?vb-.15:0);
+   case'starter':return V(cr?(f==='term'?8.1:f==='bat'?8.2:10):0);case'ecu':return M('The ECU pins need a wiring diagram. Check its power at fuse F1 instead.');default:return M('Nothing electrical to measure here. Try Inspect.')}}
+  if(on)return M('Switch the ignition off before measuring resistance.');
+  switch(b){case'bat':return M('A battery is measured in volts, not ohms.');case'term':return M('Measure the voltage drop across the terminal while cranking instead.');case'fuse':return O(f==='f4'&&n===4?Infinity:.1);case'alt':return M('Test the alternator by its output voltage with the engine running.');
+   case'coil':return O(f==='coil3'&&n===3?Infinity:.7);case'cks':return O(f==='cks'?Infinity:680);case'cts':return O(2500*Math.exp(-.034*(this.temp-20)));case'fan':return O(f==='fan'?Infinity:1.1);case'bulb':return O(f===id?Infinity:.6);case'starter':return O(.3);default:return M('Nothing electrical to measure here. Try Inspect.')}},
+ look(id){const f=this.fault(),b=cbase(id),n=+id.slice(-1);switch(b){
+  case'bat':return f==='bat'?'Case is fine. The charge indicator eye is dark: low charge.':'Case is fine. The charge indicator eye is green.';
+  case'term':return f==='term'?'Thick white-green crust around the positive clamp, and the clamp is loose.':'Clean and tight.';
+  case'fuse':return f==='f4'&&n===4?'The metal strip inside is melted through.':'The metal strip inside looks intact.';
+  case'belt':return f==='belt'?'Badly cracked and glazed. It twists more than 90°, so it is far too loose.':'Tight, with no cracks.';
+  case'coil':return`Pulled coil ${n} and spark plug ${n}. The coil has no cracks. `+(f==='plug2'&&n===2?'The plug is covered in black carbon and the gap is bridged.':'The plug is light grey-brown: normal.');
+  case'alt':return'Mounted firmly, wiring connected. Nothing visible.';case'cks':return'Connector clipped in, no visible damage.';case'cts':return'Connector clipped in, no coolant leaks.';
+  case'fan':return this.fanOn?'The fan is spinning.':this.fanCmd?'The engine is hot but the fan is not turning.':'Blades are fine and turn freely by hand.';
+  case'rad':return'Fins clean, no leaks.';case'res':return'Coolant level is between MIN and MAX.';
+  case'bulb':return f===id?'The filament is broken and the glass is blackened.':'The filament looks intact.';
+  case'ecu':return'Connector fully seated, no water damage.';case'starter':return'Bolted on, cables tight.'}return'Looks fine.'},
+ opts(id){const b=cbase(id),n=id.slice(-1);if(b==='coil')return[['coil'+n,`Replace ignition coil ${n}`,45,30],['plug'+n,`Replace spark plug ${n}`,12,25]];
+  const m={bat:['Replace the battery',120,20],term:['Clean and tighten the terminal',5,15],fuse:[`Replace fuse F${n}`,2,5],alt:['Replace the alternator',260,90],belt:['Replace the drive belt',30,30],cks:['Replace the crank sensor',65,45],cts:['Replace the coolant temp sensor',35,30],fan:['Replace the fan motor',140,60],bulb:['Replace the bulb',15,10],ecu:['Replace the ECU',600,60],starter:['Replace the starter motor',220,90],rad:['Replace the radiator',180,120],res:['Top up the coolant',8,5]}[b];return m?[[id,...m]]:[]},
+ scan(){if(!this.on()){this.note('Scan tool: turn the ignition on so it can talk to the ECU.');return}const L=[...this.codes];this.tests++;this.min+=2;if(L.length)this.readCode=1;this.note('Scan tool: '+(L.length?L.map(k=>k+' '+CODES[k]).join('; '):'no fault codes stored.'))},
+ probeNote(){const r=this.mread(this.probe),sp=CPS[this.probe];this.note(`Multimeter (${this.mm==='V'?'volts':'ohms'}) on ${CPN[this.probe]}: ${r.t||r.m}${r.t&&sp?` · spec ${sp}`:''}`)},
+ endCrank(){if(this.probe&&this.minV!=null&&this.mm==='V'){this.note(`While cranking, ${CPN[this.probe]} read ${this.minV.toFixed(2)} V${this.probe==='term'?' across the terminal':''}.`);if(this.probe==='term')this.dropSeen=1}this.minV=null;sideSoon()},
+ ret(){if(this.key!=='off'){this.key='off';this.crankT=0}if(!this.fixed){this.comeback++;this.min+=15;this.note('Test drive with the customer: the fault is still there. Keep looking.');return}
+  let st=3-Math.min(2,this.wrong.length);if(this.codes.size||this.comeback)st=Math.min(st,2);st=Math.max(1,st);this.res={st};this.P.done[this.job.id]=Math.max(this.P.done[this.job.id]||0,st);sv('car',this.P)},
+ act(a){const[k,v]=a.split(':');if(k==='job'){this.start(v);return 1}if(k==='board'){this.job=null;this.res=null;this.key='off';this.lights=0;return 1}if(!this.job||this.res)return 1;
+  if(k==='tool'){this.tool=v;this.pend=null;if(v==='scan')this.scan();return 1}
+  if(k==='mm'){this.mm=v;if(this.probe)this.probeNote();return 1}
+  if(k==='key'){if(v==='off'){if(this.key==='run')this.note('Engine switched off.');this.key='off';this.crankT=0}else if(this.key==='off'){this.key='on';this.note('Ignition on.')}return 1}
+  if(k==='start'){if(this.key==='run'||this.crankT>0)return 1;this.key='on';this.crankT=2.6;this.minV=null;this.tests++;this.min+=1;this.note('Trying to start the engine…');return 1}
+  if(k==='lights'){this.lights=!this.lights;this.note('Headlight switch '+(this.lights?'on.':'off.'));return 1}
+  if(k==='scan'){this.scan();return 1}
+  if(k==='clear'){if(!this.on()){this.note('Turn the ignition on to use the scan tool.');return 1}this.codes.clear();this.mis=[0,0,0,0];this.note('Fault codes cleared.');return 1}
+  if(k==='rep'){if(v==='x'){this.pend=null;return 1}if(this.key!=='off'){this.note('Switch the engine off before working on it.');this.pend=null;return 1}const o=this.opts(this.pend)[+v];this.pend=null;if(!o)return 1;const[fx,lab,cost,mins]=o;this.bill+=cost;this.min+=mins;
+   if(fx===this.f&&!this.fixed){this.fixed=1;this.temp=Math.min(this.temp,95);this.drain=0}else if(fx!==this.f)this.wrong.push(lab.replace('Replace the ','').replace('Replace ',''));this.note(`${lab}: $${cost}, ${mins} min.`);return 1}
+  if(k==='ret'){this.ret();return 1}return 1},
+ read(){if(!this.job){const d=Object.values(this.P.done);return[['Cars fixed',d.length+' of '+JOBS.length],['Three-star jobs',d.filter(v=>v>=3).length]]}
+  const st=this.key==='run'?'Running':this.crankT>0?'Cranking':this.key==='on'?'Ignition on':'Off';return[['Engine',st],['Job time',Math.floor(this.min/60)+'h '+String(this.min%60).padStart(2,'0')+'m'],['Parts bill','$'+this.bill],['Tests done',this.tests]]},
+ ui(){if(!this.job)return'<div class="mx-lbl">Job board: pick a car</div><div class="mx-jobs">'+JOBS.map(j=>{const d=this.P.done[j.id];return`<button type="button" class="mx-job" data-act="job:${j.id}"><b>${j.who} · ${j.car}</b><em class="${d?'st':''}">${d?'★'.repeat(d)+'☆'.repeat(3-d):['','Easy','Medium','Hard'][j.lv]}</em><small>“${j.say}”</small></button>`}).join('')+'</div>';
+  const J=this.job;if(this.res){const st=this.res.st;return`<div class="mx-res"><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><b>${J.who}'s car is fixed</b></div><div class="mx-quote"><small>What was wrong</small>${J.why}</div>`+(this.wrong.length?`<div class="mx-pend"><b>Replaced for nothing</b>${this.wrong.join(', ')}</div>`:'')+(this.codes.size?'<div class="mx-pend">The engine light was still on. Clear the fault codes before handing a car back.</div>':'')+(this.comeback?'<div class="mx-pend">The customer had to come back.</div>':'')+`<div class="mx-btns">${BT('board','Next job',1)}</div>`}
+  let h=`<div class="mx-quote"><small>${J.who} · ${J.car}</small>“${J.say}”</div><div class="mx-lbl">Car</div><div class="mx-btns">`+[['key:off','Off',this.key==='off'],['key:on','Ignition on',this.key==='on'&&!this.crankT],['start','Start',this.key==='run'||this.crankT>0],['lights','Lights',this.lights]].map(([a,n,p])=>`<button type="button" class="mx-b sm" data-act="${a}" aria-pressed="${!!p}">${n}</button>`).join('')+'</div>';
+  h+='<div class="mx-lbl">Tool</div><div class="mx-tools">'+[['look','Inspect'],['meter','Multimeter'],['scan','Scan tool'],['repl','Replace']].map(([k,n])=>`<button type="button" data-act="tool:${k}" aria-pressed="${this.tool===k}">${TOOLIC[k]}${n}</button>`).join('')+'</div>';
+  if(this.tool==='meter')h+=`<div class="seg mx-seg"><button type="button" data-act="mm:V" aria-pressed="${this.mm==='V'}">Volts (V)</button><button type="button" data-act="mm:O" aria-pressed="${this.mm==='O'}">Ohms (Ω)</button></div>`;
+  if(this.tool==='scan')h+=`<div class="mx-btns">${BT('scan','Read codes')}${BT('clear','Clear codes')}</div>`;
+  if(this.tool==='repl')h+=this.pend?`<div class="mx-pend"><b>${CPN[this.pend]}</b>${this.opts(this.pend).map((o,i)=>`<button type="button" class="mx-b sm" data-act="rep:${i}">${o[1]} · $${o[2]}</button>`).join('')}<button type="button" class="mx-b sm" data-act="rep:x">Cancel</button></div>`:'<div class="mx-pend">Click the part to replace. Every part goes on the customer\'s bill, so prove the fault first.</div>';
+  h+=`<div class="mx-btns">${BT('ret','Hand the car back',1)}${BT('board','Leave job')}</div><div class="mx-lbl">Workshop notes</div><ol class="mx-log">`+this.log.slice(0,16).map(l=>`<li><time>${Math.floor(l.m/60)}:${String(l.m%60).padStart(2,'0')}</time> ${l.t}</li>`).join('')+'</ol>';return h},
+ goals:[['Fix your first customer\'s car',m=>Object.keys(m.P.done).length>=1],['Read a fault code with the scan tool',m=>m.readCode],['Measure the voltage drop across the battery terminal while cranking',m=>m.dropSeen],['Fix 5 different cars',m=>Object.keys(m.P.done).length>=5],['Earn three stars: no wrong parts and the codes cleared',m=>Object.values(m.P.done).some(v=>v>=3)]],
+ learn:'<p>Work like a real technician: <b>1</b> check the complaint yourself, <b>2</b> inspect, <b>3</b> read the fault codes, <b>4</b> measure to prove the cause, <b>5</b> replace only the faulty part, <b>6</b> clear the codes and test again.</p><p><b>Battery:</b> about 12.6 V at rest, above 9.6 V while cranking, 13.8–14.6 V with the engine running (the alternator charging). <b>Voltage drop:</b> a good connection loses under 0.3 V while carrying current. <b>OL</b> on the ohms range means an open circuit: a broken wire, filament or winding. Always switch the ignition off before measuring resistance.</p>',
+ sim(dt){if(!this.job)return;const f=this.fault(),on=this.on();
+  if(this.crankT>0){const can=f!=='bat'&&f!=='term',go=can&&f!=='f4'&&f!=='cks';this.crankT-=dt;this.drain=Math.min(.4,this.drain+dt*.01);
+   if(this.probe&&this.mm==='V'){const q=this.mread(this.probe);if(q.n!=null)this.minV=this.minV==null?q.n:(this.probe==='term'?Math.max(this.minV,q.n):Math.min(this.minV,q.n))}
+   if(go&&this.crankT<1.5){this.crankT=0;this.key='run';this.runT=0;this.sysV=12.3;this.note('The engine started.');this.endCrank()}
+   else if(this.crankT<=0){this.crankT=0;if(f==='f4')this.codes.add('P0230');if(f==='cks')this.codes.add('P0335');this.note(can?'The starter turns the engine, but it will not start.':'The starter only clicks. The engine does not turn.');this.endCrank()}}
+  if(this.key==='run'){this.runT+=dt;const ch=this.charging();this.sysV=ch?Math.min(14.2,this.sysV+dt*1.2):Math.max(11.6,this.sysV-dt*.015);
+   if(!ch&&this.runT>6)this.codes.add('P0562');if(f==='coil3'&&this.runT>3){this.codes.add('P0303');this.codes.add('P0353')}if(f==='plug2'&&this.runT>3)this.codes.add('P0302');
+   this.temp+=dt*(this.temp<88?3.2:.9)-(this.fanOn?2.4*dt:0);if(this.temp>=115)this.codes.add('P0217');
+   if(this.temp>=124){this.key='off';this.note('The engine overheated at 124 °C and was switched off to protect it.');sideSoon()}}else this.temp=Math.max(22,this.temp-dt*.35);
+  if(!this.on())this.fanCmd=0;else if(this.temp>=99)this.fanCmd=1;else if(this.temp<95)this.fanCmd=0;
+  this.fanOn=this.fanCmd&&f!=='fan';this.fanA+=dt*(this.fanOn?26:0);this.beltP+=dt*this.rpm()*(f==='belt'&&this.key==='run'?.012:.03);
+  if(this.key==='run'&&(f==='coil3'||f==='plug2'))this.mis[f==='coil3'?2:1]+=dt*7},
+ bay(){const f=this.fault(),run=this.key==='run',cr=this.crankT>0,on=this.on(),paint='#9e2a2b';let g;
+  g=c.createLinearGradient(0,0,1000,0);[[0,-.5],[.08,.08],[.5,.32],[.92,.08],[1,-.5]].forEach(([o,k])=>g.addColorStop(o,sh(paint,k)));rr(-20,-14,1040,676,46);c.fillStyle=g;c.fill();
+  rr(200,2,600,18,9);c.fillStyle='#15171a';c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=1;c.beginPath();for(let x=212;x<800;x+=12){c.moveTo(x,5);c.lineTo(x,17)}c.stroke();
+  rr(28,22,944,592,26);g=c.createLinearGradient(0,22,0,614);g.addColorStop(0,'#2a2e34');g.addColorStop(1,'#111316');c.fillStyle=g;c.fill();c.save();rr(28,22,944,592,26);c.clip();c.shadowColor='rgba(0,0,0,.95)';c.shadowBlur=34;c.strokeStyle='#000';c.lineWidth=26;rr(14,8,972,620,36);c.stroke();c.restore();
+  [['hlL',30],['hlR',830]].forEach(([id,x])=>{const lit=on&&this.lights&&f!==id;c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=10;rr(x,28,140,84,26);const hg=c.createRadialGradient(x+70,70,6,x+70,70,82);hg.addColorStop(0,lit?'#fffbe8':'#eef1f4');hg.addColorStop(.5,lit?'#ffe7a0':'#a3abb3');hg.addColorStop(1,'#353b42');c.fillStyle=hg;c.fill();c.restore();c.beginPath();c.arc(x+70,70,24,0,TAU);c.fillStyle=lit?'#fff':'#cfd5db';c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=1;c.stroke();c.fillStyle='rgba(255,255,255,.22)';rr(x+10,32,120,12,6);c.fill();
+   if(lit){const gl=c.createRadialGradient(x+70,70,10,x+70,70,160);gl.addColorStop(0,'rgba(255,245,200,.6)');gl.addColorStop(1,'rgba(255,245,200,0)');c.fillStyle=gl;c.fillRect(x-100,-100,340,340)}});
+  rr(190,40,620,70,6);c.fillStyle='#8c959e';c.fill();c.strokeStyle='rgba(30,34,38,.55)';c.lineWidth=1.2;c.beginPath();for(let x=194;x<808;x+=4){c.moveTo(x,46);c.lineTo(x,108)}c.stroke();rr(186,34,628,14,5);c.fillStyle='#1b1d20';c.fill();c.beginPath();c.arc(780,41,6,0,TAU);c.fillStyle='#4a5058';c.fill();
+  rr(410,112,180,150,18);c.fillStyle='#17191c';c.fill();c.save();c.translate(500,187);c.rotate(this.fanA);for(let i=0;i<7;i++){c.rotate(TAU/7);c.beginPath();c.moveTo(10,-6);c.quadraticCurveTo(48,-30,66,-6);c.quadraticCurveTo(50,9,10,6);c.closePath();c.fillStyle=this.fanOn?'rgba(48,52,58,.55)':'#30343a';c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.stroke()}if(this.fanOn){c.beginPath();c.arc(0,0,64,0,TAU);c.fillStyle='rgba(110,120,130,.22)';c.fill()}c.beginPath();c.arc(0,0,16,0,TAU);c.fillStyle='#565e67';c.fill();c.restore();
+  const hose=P=>{c.lineCap='round';c.beginPath();c.moveTo(P[0],P[1]);c.bezierCurveTo(P[2],P[3],P[4],P[5],P[6],P[7]);c.strokeStyle='#0f1012';c.lineWidth=20;c.stroke();c.strokeStyle='rgba(255,255,255,.10)';c.lineWidth=5;c.stroke();c.lineCap='butt'};
+  hose([300,104,300,200,420,190,430,262]);hose([730,104,740,180,700,220,700,300]);
+  c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=14;c.shadowOffsetY=6;rr(212,128,176,112,16);g=c.createLinearGradient(0,128,0,240);g.addColorStop(0,'#3d4147');g.addColorStop(1,'#1d1f23');c.fillStyle=g;c.fill();c.restore();c.strokeStyle='rgba(255,255,255,.07)';c.beginPath();for(let i=0;i<5;i++){c.moveTo(232,158+i*14);c.lineTo(368,158+i*14)}c.stroke();[[226,136],[374,136],[226,232],[374,232]].forEach(([x,y])=>{c.fillStyle='#5b6169';c.fillRect(x-5,y-3,10,6)});
+  c.lineCap='round';c.beginPath();c.moveTo(300,238);c.bezierCurveTo(300,268,284,282,284,304);c.strokeStyle='#25282c';c.lineWidth=30;c.stroke();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=6;c.stroke();c.lineCap='butt';
+  // battery
+  c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=16;c.shadowOffsetY=8;rr(60,400,170,120,10);g=c.createLinearGradient(0,400,0,520);g.addColorStop(0,'#363a40');g.addColorStop(1,'#16181b');c.fillStyle=g;c.fill();c.restore();
+  rr(72,438,146,26,4);c.fillStyle='#d8b23a';c.fill();txt('12V  60Ah',145,456,13,'#1d1d1f','center',800);for(let i=0;i<6;i++){c.beginPath();c.arc(86+i*20,492,6,0,TAU);c.fillStyle='#24272b';c.fill()}
+  c.beginPath();c.arc(206,492,8,0,TAU);c.fillStyle=f==='bat'?'#1c2026':'#2fbf71';c.fill();c.strokeStyle='#8a8f95';c.lineWidth=1.5;c.stroke();
+  const cable=(col,P)=>{c.lineCap='round';c.beginPath();c.moveTo(P[0],P[1]);c.bezierCurveTo(P[2],P[3],P[4],P[5],P[6],P[7]);c.strokeStyle=col;c.lineWidth=9;c.stroke();c.strokeStyle='rgba(255,255,255,.16)';c.lineWidth=2;c.stroke();c.lineCap='butt'};
+  cable('#b3261e',[190,386,196,366,186,352,176,350]);cable('#b3261e',[206,400,250,420,246,556,262,566]);cable('#1b1b1b',[92,386,70,366,50,380,36,402]);
+  [[92,'#1d1f22','−'],[188,'#d23b3b','+']].forEach(([x,col,sg])=>{c.fillStyle='#bdbdbd';c.fillRect(x-9,398,18,14);rr(x-15,384,30,18,5);c.fillStyle=col;c.fill();txt(sg,x,428,15,'#ddd','center',800)});
+  if(f==='term')for(let i=0;i<16;i++){const a=hash(i)*TAU,r=7+hash(i+9)*13;c.beginPath();c.arc(188+Math.cos(a)*r,396+Math.sin(a)*r*.6,3+hash(i+3)*4,0,TAU);c.fillStyle=i%2?'rgba(160,215,185,.92)':'rgba(236,240,230,.92)';c.fill()}
+  // fuse box
+  c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=14;c.shadowOffsetY=6;rr(70,200,150,150,12);c.fillStyle='#1a1c1f';c.fill();c.restore();rr(78,210,134,132,8);c.fillStyle='#25282c';c.fill();
+  for(let i=1;i<=8;i++){const x=84+((i-1)%4)*32,y=222+Math.floor((i-1)/4)*62,col={10:'#e5484d',15:'#3e8ee8',30:'#30a46c'}[FUSA[i]],bl=f==='f4'&&i===4;rr(x,y,24,40,4);c.fillStyle=col;c.fill();rr(x+3,y+4,18,22,3);c.fillStyle='rgba(255,255,255,.35)';c.fill();
+   c.strokeStyle=bl?'#2a1d0c':'#e4e7ea';c.lineWidth=2;c.beginPath();if(bl){c.moveTo(x+7,y+8);c.lineTo(x+10,y+14);c.moveTo(x+17,y+8);c.lineTo(x+14,y+16)}else{c.moveTo(x+7,y+8);c.lineTo(x+12,y+16);c.lineTo(x+17,y+8)}c.stroke();if(bl){c.fillStyle='rgba(40,28,14,.55)';c.fillRect(x+4,y+13,16,6)}
+   txt(String(FUSA[i]),x+12,y+36,10,'#fff','center',800);txt('F'+i,x+12,y+54,11,'rgba(255,255,255,.75)','center',700)}
+  // engine group
+  const sk=run?((f==='coil3'||f==='plug2')?2.4:.5):cr&&f!=='bat'&&f!=='term'?1.3:0,fr=Math.floor(TM*60),jx=(hash(fr)-.5)*sk,jy=(hash(fr+7)-.5)*sk;c.save();c.translate(jx,jy);
+  c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=10;rr(250,545,120,46,20);g=c.createLinearGradient(0,545,0,591);g.addColorStop(0,'#40464d');g.addColorStop(.35,'#b6bec6');g.addColorStop(1,'#2a2e33');c.fillStyle=g;c.fill();c.restore();rr(262,536,54,22,10);c.fillStyle=metalV(262,316,'#9aa3ac');c.fill();
+  c.save();c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=22;c.shadowOffsetY=10;rr(330,250,300,290,22);g=c.createRadialGradient(440,330,20,480,400,240);g.addColorStop(0,'#9aa2aa');g.addColorStop(1,'#464c53');c.fillStyle=g;c.fill();c.restore();
+  c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=2;c.beginPath();c.moveTo(340,470);c.lineTo(620,470);c.moveTo(340,510);c.lineTo(620,510);c.stroke();
+  rr(250,300,64,210,24);g=c.createLinearGradient(250,0,314,0);g.addColorStop(0,'#2b2f34');g.addColorStop(.5,'#50565d');g.addColorStop(1,'#25282c');c.fillStyle=g;c.fill();
+  for(let i=0;i<4;i++){c.beginPath();c.moveTo(300,330+i*50);c.bezierCurveTo(332,330+i*50,330,372+i*14,358,372+i*14);c.strokeStyle='#33373d';c.lineWidth=22;c.stroke();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=5;c.stroke()}
+  rr(352,335,256,112,26);g=c.createLinearGradient(0,335,0,447);g.addColorStop(0,'#2b2e33');g.addColorStop(.25,'#4a4f56');g.addColorStop(1,'#0e0f11');c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=2;c.beginPath();for(let i=0;i<7;i++){c.moveTo(364,344+i*15);c.lineTo(596,344+i*15)}c.stroke();
+  c.strokeStyle='#121315';c.lineWidth=5;c.beginPath();c.moveTo(356,364);c.lineTo(612,364);c.stroke();
+  for(let i=0;i<4;i++){const x=372+i*62;c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=8;c.shadowOffsetY=4;rr(x,352,44,74,9);g=c.createLinearGradient(x,0,x+44,0);g.addColorStop(0,'#17191b');g.addColorStop(.4,'#40454c');g.addColorStop(1,'#141517');c.fillStyle=g;c.fill();c.restore();rr(x+10,356,24,16,3);c.fillStyle='#8a9097';c.fill();rr(x+13,359,18,9,2);c.fillStyle='#2b2e33';c.fill();txt(String(i+1),x+22,410,15,'rgba(255,255,255,.5)','center',800)}
+  c.beginPath();c.arc(486,271,11,0,TAU);c.fillStyle=metalV(475,497,'#c9a24c');c.fill();rr(478,258,16,10,2);c.fillStyle='#2f8f52';c.fill();
+  c.beginPath();c.arc(400,495,15,0,TAU);c.fillStyle='#1a1b1d';c.fill();c.beginPath();c.arc(400,495,10,0,TAU);c.fillStyle='#e2b93b';c.fill();
+  c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=14;c.shadowOffsetY=6;g=c.createRadialGradient(765,285,8,780,300,56);g.addColorStop(0,'#e5e9ec');g.addColorStop(1,'#68707a');c.fillStyle=g;c.beginPath();c.arc(780,300,55,0,TAU);c.fill();c.restore();
+  c.strokeStyle='rgba(30,34,38,.55)';c.lineWidth=3;c.beginPath();for(let i=0;i<16;i++){const b=i/16*TAU;c.moveTo(780+Math.cos(b)*30,300+Math.sin(b)*30);c.lineTo(780+Math.cos(b)*48,300+Math.sin(b)*48)}c.stroke();c.fillStyle='#b3261e';c.beginPath();c.arc(824,334,7,0,TAU);c.fill();
+  const pul=(x,y,r,a)=>{const pg=c.createRadialGradient(x-r*.3,y-r*.3,1,x,y,r);pg.addColorStop(0,'#e2e6ea');pg.addColorStop(1,'#565e67');c.fillStyle=pg;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1.5;c.stroke();for(let i=0;i<3;i++){const b=a+i*TAU/3;c.beginPath();c.arc(x+Math.cos(b)*r*.55,y+Math.sin(b)*r*.55,r*.13,0,TAU);c.fillStyle='#2b2f34';c.fill()}c.beginPath();c.arc(x,y,r*.2,0,TAU);c.fillStyle='#2b2f34';c.fill()};
+  const ba=this.beltP*.08;pul(690,470,40,ba);pul(700,320,24,ba*1.6);pul(770,415,15,-ba*2.6);pul(780,300,21,ba*1.9);
+  const BP=[[650,470],[662,500],[690,511],[718,502],[731,476],[785,418],[802,300],[795,284],[780,278],[762,286],[724,300],[700,296],[680,306],[676,330],[650,470]];
+  c.beginPath();BP.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.lineJoin='round';c.strokeStyle='#111214';c.lineWidth=9;c.stroke();c.setLineDash([6,8]);c.lineDashOffset=-this.beltP;c.strokeStyle='#373a3e';c.lineWidth=5;c.stroke();c.setLineDash([]);c.lineJoin='miter';
+  if(f==='belt'){c.strokeStyle='rgba(232,232,222,.75)';c.lineWidth=1.3;c.beginPath();for(let i=0;i<16;i++){const k=Math.floor(hash(i)*(BP.length-1)),t=hash(i+5),x=BP[k][0]+(BP[k+1][0]-BP[k][0])*t,y=BP[k][1]+(BP[k+1][1]-BP[k][1])*t;c.moveTo(x-3,y-3);c.lineTo(x+3,y+3)}c.stroke();if(run)tag('squeal!',740,250,'rgba(255,190,60,.95)','#1d1d1f',13)}
+  rr(570,524,36,24,6);c.fillStyle='#1c1e21';c.fill();rr(598,530,14,12,2);c.fillStyle='#3a5f8f';c.fill();c.strokeStyle='#121315';c.lineWidth=3;c.beginPath();c.moveTo(612,536);c.quadraticCurveTo(640,560,700,560);c.stroke();
+  c.restore();
+  rr(860,150,100,110,16);c.fillStyle='rgba(236,236,228,.9)';c.fill();c.save();rr(860,150,100,110,16);c.clip();c.fillStyle='rgba(255,105,160,.55)';c.fillRect(860,196,100,70);c.restore();c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();c.moveTo(868,180);c.lineTo(888,180);c.moveTo(868,226);c.lineTo(888,226);c.stroke();txt('MAX',892,184,9,'#333');txt('MIN',892,230,9,'#333');c.beginPath();c.arc(932,170,12,0,TAU);c.fillStyle='#1d1f22';c.fill();
+  c.beginPath();c.arc(905,330,22,0,TAU);c.fillStyle='rgba(235,232,200,.88)';c.fill();c.beginPath();c.arc(905,330,11,0,TAU);c.fillStyle='#e2b93b';c.fill();
+  c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=12;c.shadowOffsetY=6;rr(860,420,110,90,8);g=c.createLinearGradient(860,420,970,510);g.addColorStop(0,'#d3d8dc');g.addColorStop(1,'#757d86');c.fillStyle=g;c.fill();c.restore();c.strokeStyle='rgba(0,0,0,.2)';c.beginPath();for(let i=0;i<6;i++){c.moveTo(872,432+i*9);c.lineTo(958,432+i*9)}c.stroke();rr(870,494,90,14,3);c.fillStyle='#16181a';c.fill();txt('ECU',915,488,11,'rgba(0,0,0,.45)','center',800);
+  c.strokeStyle='#121315';c.lineWidth=4;c.beginPath();c.moveTo(880,508);c.bezierCurveTo(840,560,700,580,620,450);c.stroke();
+  rr(28,594,944,20,6);c.fillStyle='#0c0d0f';c.fill();c.strokeStyle='rgba(255,255,255,.06)';c.beginPath();for(let x=40;x<960;x+=10){c.moveTo(x,598);c.lineTo(x,610)}c.stroke();
+  g=c.createLinearGradient(0,618,0,660);g.addColorStop(0,'#4f6578');g.addColorStop(1,'#1a232c');c.fillStyle=g;c.fillRect(40,618,920,40);c.strokeStyle='#0c0d0f';c.lineWidth=5;c.beginPath();c.moveTo(300,620);c.lineTo(520,606);c.moveTo(560,620);c.lineTo(780,606);c.stroke();
+  if(this.hov&&this.job&&!this.res){const p=this.hov;c.save();c.shadowColor='#5ee6d0';c.shadowBlur=14;c.strokeStyle='rgba(94,230,208,.95)';c.lineWidth=2.5;rr(p[2]-4,p[3]-4,p[4]+8,p[5]+8,10);c.stroke();c.restore()}},
+ dash(y0){rr(8,y0,W-16,H-y0-8,16);let g=c.createLinearGradient(0,y0,0,H);g.addColorStop(0,'#1d2025');g.addColorStop(1,'#0a0b0d');c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=1;c.stroke();
+  const on=this.on(),f=this.fault(),run=this.key==='run',cy=H-22,rp=(f==='cks'&&this.crankT>0)?0:this.rpm();
+  const gauge=(cx,r,val,lab,ticks,red)=>{c.lineWidth=6;c.beginPath();c.arc(cx,cy,r,Math.PI,TAU);c.strokeStyle='rgba(255,255,255,.14)';c.stroke();c.beginPath();c.arc(cx,cy,r,Math.PI+Math.PI*red,TAU);c.strokeStyle='rgba(229,72,77,.85)';c.stroke();ticks.forEach((t,i)=>{if(!t)return;const a=Math.PI+Math.PI*i/(ticks.length-1);txt(t,cx+Math.cos(a)*(r-15),cy+Math.sin(a)*(r-15)+4,9.5,'rgba(255,255,255,.6)','center',700)});const a=Math.PI+Math.PI*clamp(val,0,1);c.strokeStyle='#ff6a3d';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*(r-4),cy+Math.sin(a)*(r-4));c.stroke();c.lineCap='butt';c.beginPath();c.arc(cx,cy,5,0,TAU);c.fillStyle='#ddd';c.fill();txt(lab,cx,cy+14,9.5,'rgba(255,255,255,.5)','center',700)};
+  gauge(74,48,rp/7000,'RPM × 1000',['0','','2','','4','','6','7'],.82);gauge(196,48,(this.temp-40)/90,'TEMP °C',['40','','85','','130'],.83);
+  const L=[['bat',on&&(!run||!this.charging()),'#ff4d4d','Charging'],['cel',on&&(!run||this.codes.size>0),'#ffb020','Engine'],['tmp',on&&this.temp>=115,'#ff4d4d','Hot'],['hl',on&&this.lights,'#3fd47a','Lights']];
+  L.forEach(([k,lit,col,n],i)=>{const x=286+i*50,y=cy-24;if(lit){c.save();c.shadowColor=col;c.shadowBlur=14;rr(x-19,y-14,38,28,8);c.fillStyle=col;c.fill();c.restore()}else{rr(x-19,y-14,38,28,8);c.fillStyle='rgba(255,255,255,.05)';c.fill()}
+   const sc=lit?'#151515':'rgba(255,255,255,.28)';c.strokeStyle=sc;c.fillStyle=sc;c.lineWidth=2;c.beginPath();
+   if(k==='bat'){c.rect(x-10,y-5,20,12);c.moveTo(x-6,y-8);c.lineTo(x-6,y-5);c.moveTo(x+6,y-8);c.lineTo(x+6,y-5);c.moveTo(x-8,y+1);c.lineTo(x-3,y+1);c.moveTo(x+3,y+1);c.lineTo(x+8,y+1);c.moveTo(x+5.5,y-1.5);c.lineTo(x+5.5,y+3.5)}
+   else if(k==='cel'){c.moveTo(x-11,y-2);c.lineTo(x-7,y-2);c.lineTo(x-7,y-6);c.lineTo(x+4,y-6);c.lineTo(x+7,y-3);c.lineTo(x+11,y-3);c.lineTo(x+11,y+6);c.lineTo(x-7,y+6);c.lineTo(x-7,y+2);c.lineTo(x-11,y+2);c.closePath()}
+   else if(k==='tmp'){c.moveTo(x,y-10);c.lineTo(x,y+3);c.moveTo(x,y-6);c.lineTo(x+5,y-6);c.moveTo(x,y-2);c.lineTo(x+5,y-2);c.moveTo(x-9,y+8);c.quadraticCurveTo(x-4.5,y+5,x,y+8);c.quadraticCurveTo(x+4.5,y+11,x+9,y+8)}
+   else{c.arc(x-1,y,7,-Math.PI/2,Math.PI/2);c.closePath();c.moveTo(x+9,y-5);c.lineTo(x+14,y-5);c.moveTo(x+9,y);c.lineTo(x+14,y);c.moveTo(x+9,y+5);c.lineTo(x+14,y+5)}
+   c.stroke();txt(n,x,y+27,9.5,'rgba(255,255,255,.5)','center',700)});
+  if(W>620){const st=this.key==='run'?'ENGINE RUNNING':this.crankT>0?'CRANKING':this.key==='on'?'IGNITION ON':'KEY OFF';txt(st,500,cy-18,14,this.key==='run'?'#7cffb2':'rgba(255,255,255,.8)','left',800);txt(Math.round(rp)+' rpm · '+Math.round(this.temp)+' °C',500,cy+2,12,'rgba(255,255,255,.55)','left',600)}},
+ meterDev(){const mw=150,mh=184,mx=W-mw-14,my=Math.max(12,H-108-mh);let P=null;if(this.probe){const p=CP.find(q=>q[0]===this.probe),v=this.v;P=[v.ox+(p[2]+p[4]/2)*v.s,v.oy+(p[3]+p[5]/2)*v.s]}
+  if(P){[[mx+mw*.32,'#1a1a1a',-9,8],[mx+mw*.68,'#d23b3b',9,-4]].forEach(([jx,col,dx,dy])=>{c.lineCap='round';c.beginPath();c.moveTo(jx,my+mh-12);c.bezierCurveTo(jx,my+mh+60,P[0]+dx,P[1]+90,P[0]+dx,P[1]+dy+14);c.strokeStyle=col;c.lineWidth=4;c.stroke();c.strokeStyle=col==='#d23b3b'?'#ff6b6b':'#555';c.lineWidth=7;c.beginPath();c.moveTo(P[0]+dx,P[1]+dy+14);c.lineTo(P[0]+dx,P[1]+dy);c.stroke();c.strokeStyle='#d9dde1';c.lineWidth=2;c.beginPath();c.moveTo(P[0]+dx,P[1]+dy);c.lineTo(P[0]+dx,P[1]+dy-7);c.stroke();c.lineCap='butt'})}
+  c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=18;c.shadowOffsetY=8;rr(mx,my,mw,mh,18);let g=c.createLinearGradient(mx,my,mx+mw,my+mh);g.addColorStop(0,'#ffd24a');g.addColorStop(1,'#d89a12');c.fillStyle=g;c.fill();c.restore();rr(mx+9,my+9,mw-18,mh-18,12);c.fillStyle='#2a2d31';c.fill();
+  rr(mx+18,my+18,mw-36,50,6);g=c.createLinearGradient(0,my+18,0,my+68);g.addColorStop(0,'#c9d8b6');g.addColorStop(1,'#9fb08b');c.fillStyle=g;c.fill();
+  const r=this.probe?this.mread(this.probe):null;let s='- - - -';if(r)s=r.t?(r.t.split(' · ').length>1?r.t.split(' · ')[1].replace(' out',''):r.t):'- - - -';const parts=s.split(' ');txt(parts[0],mx+mw-46,my+54,24,'#1a2214','right',700);txt(parts.slice(1).join(' '),mx+mw-24,my+54,11,'#1a2214','right',800);txt(this.mm==='V'?'DC V':'Ω',mx+24,my+31,9,'#33402a','left',800);
+  const dx=mx+mw/2,dy=my+112;c.beginPath();c.arc(dx,dy,26,0,TAU);g=c.createRadialGradient(dx-8,dy-8,2,dx,dy,26);g.addColorStop(0,'#5a6068');g.addColorStop(1,'#16181b');c.fillStyle=g;c.fill();const da=this.mm==='V'?-2.2:-.95;c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(dx,dy);c.lineTo(dx+Math.cos(da)*20,dy+Math.sin(da)*20);c.stroke();txt('V',dx-30,dy-20,11,this.mm==='V'?'#ffd24a':'#888','center',800);txt('Ω',dx+30,dy-20,11,this.mm==='O'?'#ffd24a':'#888','center',800);
+  [[mx+mw*.32,'#111'],[mx+mw*.68,'#c62828']].forEach(([x,col])=>{c.beginPath();c.arc(x,my+mh-22,7,0,TAU);c.fillStyle=col;c.fill();c.strokeStyle='#888';c.lineWidth=1;c.stroke()});
+  if(!this.probe)tag('Click a part to probe it',mx+mw/2,my-16,'rgba(14,16,20,.85)')},
+ scanDev(){const w=Math.min(300,W*.42),h=Math.min(296,H-130),x=W-w-14,y=14;c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=18;c.shadowOffsetY=8;rr(x,y,w,h,18);c.fillStyle='#ff8a2a';c.fill();c.restore();rr(x+8,y+8,w-16,h-16,12);c.fillStyle='#1f2226';c.fill();rr(x+16,y+16,w-32,h-46,6);c.fillStyle='#0b1611';c.fill();
+  const L=[];if(!this.on())L.push(['Turn the ignition on','#7cffb2'],['to connect to the ECU.','#7cffb2']);else{const cs=[...this.codes];L.push([`FAULT CODES (${cs.length})`,'#bfffd9']);if(!cs.length)L.push(['  none stored','#7cffb2']);cs.forEach(k=>L.push([' '+k+'  '+CODES[k],'#ffd27c']));L.push(['','#fff'],['LIVE DATA','#bfffd9']);const f=this.fault(),fp=this.key==='run'||(this.crankT>0&&f!=='cks');
+   L.push([` Engine speed   ${Math.round((f==='cks'&&this.crankT>0)?0:this.rpm())} rpm`,'#7cffb2'],[` Coolant temp   ${Math.round(this.temp)} °C`,'#7cffb2'],[` Battery        ${this.vBat().toFixed(1)} V`,'#7cffb2'],[` Fuel pump      ${fp?'ON':'OFF'}`,'#7cffb2'],[` Fan            ${this.fanCmd?'ON':'OFF'}`,'#7cffb2'],[` Misfires 1-4   ${this.mis.map(v=>Math.floor(v)).join(' ')}`,'#7cffb2'])}
+  c.save();rr(x+16,y+16,w-32,h-46,6);c.clip();L.forEach(([t,col],i)=>{c.font=`600 11.5px ui-monospace,Menlo,monospace`;c.fillStyle=col;c.textAlign='left';c.textBaseline='alphabetic';c.fillText(t,x+24,y+36+i*17)});c.restore();txt('OBD SCAN TOOL',x+w/2,y+h-14,10,'rgba(0,0,0,.55)','center',800)},
+ draw(dt){this.sim(dt);const DH=Math.min(96,H*.17),s=Math.min(W/1000,(H-DH-18)/660),ox=(W-1000*s)/2,oy=8;this.v={s,ox,oy};
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2c3138');g.addColorStop(1,'#15171a');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.translate(ox,oy);c.scale(s,s);this.bay();c.restore();
+  this.dash(H-DH);
+  if(this.job&&!this.res){if(this.tool==='meter')this.meterDev();if(this.tool==='scan')this.scanDev();
+   const hint={look:'Inspect: click any part to look at it',meter:'Multimeter: click a part to measure it',scan:'Scan tool: codes and live data from the ECU',repl:'Replace: click the part to change'}[this.tool];tag(hint,W*.4,H-DH-16,'rgba(14,16,20,.8)');
+   if(this.hov){const p=this.hov;tag(p[1],ox+(p[2]+p[4]/2)*s,oy+p[3]*s-14,'rgba(14,16,20,.9)','#5ee6d0')}}
+  if(!this.job||this.res){c.fillStyle='rgba(8,9,11,.55)';c.fillRect(0,0,W,H-DH);const cw=Math.min(420,W-40),cx=W/2-cw/2,cy=(H-DH)/2-60;card(cx,cy,cw,120);
+   if(this.res){txt('★'.repeat(this.res.st)+'☆'.repeat(3-this.res.st),W/2,cy+50,30,'#ffc53d','center',700);txt(this.job.who+'\'s car is fixed. Bill $'+this.bill,W/2,cy+84,15,'#fff','center',700);txt(this.wrong.length?this.wrong.length+' part'+(this.wrong.length>1?'s':'')+' replaced for nothing':'No wrong parts. Well done!',W/2,cy+106,12.5,'rgba(255,255,255,.7)','center',600)}
+   else{txt('Car workshop',W/2,cy+46,22,'#fff','center',800);txt('Pick a customer\'s car from the job board',W/2,cy+76,14,'rgba(255,255,255,.75)','center',600);txt('then diagnose and fix it with real workshop tools',W/2,cy+98,12.5,'rgba(255,255,255,.55)','center',600)}}},
+ down(x,y){if(!this.job||this.res)return;const h=this.hit(x,y);if(!h)return;const id=h[0];
+  if(this.tool==='look'){this.tests++;this.min+=2;this.note(`Inspect ${h[1]}: ${this.look(id)}`)}
+  else if(this.tool==='meter'){this.probe=id;this.tests++;this.min+=3;this.minV=null;this.probeNote()}
+  else if(this.tool==='repl')this.pend=this.opts(id).length?id:null;
+  else this.note('The scan tool plugs into the socket under the dashboard. Use Read codes on the right.');sideSoon()},
+ move(x,y){this.hov=this.hit(x,y)},
+ hit(x,y){if(!this.v)return null;const bx=(x-this.v.ox)/this.v.s,by=(y-this.v.oy)/this.v.s;return CP.find(p=>bx>=p[2]&&bx<=p[2]+p[4]&&by>=p[3]&&by<=p[3]+p[5])||null}
+};
+
 /* =================== shell =================== */
-const MODS={gear:GEAR,lever:LEV,osc:OSC,engine:ENG,arm:ARM};
-const LIST=[['gear','Gears'],['lever','Levers & pulleys'],['osc','Springs & pendulums'],['engine','Engine'],['arm','Robot arm']];
+const MODS={gear:GEAR,lever:LEV,osc:OSC,engine:ENG,arm:ARM,car:CAR};
+const LIST=[['gear','Gears'],['lever','Levers & pulleys'],['osc','Springs & pendulums'],['engine','Engine'],['arm','Robot arm'],['car','Car workshop']];
 let cur='gear';try{const k=localStorage.getItem('mx-cur');if(MODS[k])cur=k}catch(e){}
 const M=()=>MODS[cur];let SS=0;function sideSoon(){SS=1}
 function build(){if(root)return;root=$('mech');root.innerHTML='<div class="mx-wrap"><div class="mx-stage" id="mxst"><canvas id="mxcv" aria-label="Mechanical simulation"></canvas></div><aside class="mx-side" id="mxside"></aside></div>';
@@ -3432,7 +3638,7 @@ function build(){if(root)return;root=$('mech');root.innerHTML='<div class="mx-wr
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const m=M();m.down&&m.down(...pos(e))});
  cv.addEventListener('pointermove',e=>{const m=M();m.move&&m.move(...pos(e))});
  const pu=()=>{const m=M();m.up&&m.up()};cv.addEventListener('pointerup',pu);cv.addEventListener('pointercancel',pu)}
-function side(){const m=M(),sd=$('mxside');for(const k in SLF)delete SLF[k];sd.innerHTML=`<div class="mx-h"><h2>${m.name}</h2><p>${m.intro}</p></div><div class="mx-ctl">${m.ui()}</div><div class="mx-read" id="mxread"></div><div class="mx-goals"><h3>Challenges <small id="mxgc"></small></h3><ol id="mxgl"></ol></div><details class="mx-learn"><summary>How it works</summary>${m.learn}</details>`;RD='';reads();goals(1)}
+function side(){const m=M(),sd=$('mxside'),sy=sd.scrollTop;for(const k in SLF)delete SLF[k];sd.innerHTML=`<div class="mx-h"><h2>${m.name}</h2><p>${m.intro}</p></div><div class="mx-ctl">${m.ui()}</div><div class="mx-read" id="mxread"></div><div class="mx-goals"><h3>Challenges <small id="mxgc"></small></h3><ol id="mxgl"></ol></div><details class="mx-learn"><summary>How it works</summary>${m.learn}</details>`;RD='';reads();goals(1);sd.scrollTop=sy}
 function reads(){const el=$('mxread');if(!el)return;const h=M().read().map(([a,b,u])=>`<div><span>${a}</span><b>${b}${u?`<small> ${u}</small>`:''}</b></div>`).join('');if(h!==RD){RD=h;el.innerHTML=h}}
 function goals(force){const m=M(),d=DONE[cur]||(DONE[cur]=[]);let ch=force;m.goals.forEach(([,f],i)=>{if(d[i])return;let ok=false;try{ok=!!f(m)}catch(e){}if(ok){d[i]=1;ch=1;NEW=i}});if(!ch)return;sv('done',DONE);
  $('mxgl').innerHTML=m.goals.map(([t],i)=>`<li class="${d[i]?'ok':''}${NEW===i&&!force?' new':''}"><i></i><span>${t}</span></li>`).join('');$('mxgc').textContent=`${d.filter(Boolean).length} of ${m.goals.length} done`;NEW=-1}
