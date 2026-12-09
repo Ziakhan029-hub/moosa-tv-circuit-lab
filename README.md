@@ -25,7 +25,7 @@ Each module is a live simulator with sliders, readouts, four challenges and a sh
 - **Springs and pendulums:** drag the weight or the bob and let go. Real-time physics (RK4 for the pendulum), a live graph, measured period and an energy split, on Earth, the Moon, Mars or Jupiter.
 - **Four-stroke engine:** a cut-away cylinder with piston, connecting rod, crankshaft, flywheel, camshafts, valves and spark plug, plus a pressure–volume chart. Slow, medium or real speed, and step stroke by stroke.
 - **Robot arm:** a three-joint arm with inverse kinematics. Click or drag to aim, Space to grab, or drive each joint yourself. Pick up blocks, fill the bin, build a tower.
-- **Car workshop:** ten customer job cards, each with one hidden fault (flat battery, corroded terminal, blown fuel pump fuse, crank sensor, ignition coil, fouled plug, drive belt, alternator, cooling fan, headlight bulb). Use the key, inspect parts, probe with a multimeter (volts or ohms, live while cranking), read and clear codes with a scan tool, then replace parts. Stars drop for parts replaced for nothing, codes left stored, or a customer comeback.
+- **Car workshop:** a full 3D garage (WebGL2, no libraries) with a car whose bonnet is open; drag to orbit, scroll to zoom, click real 3D parts. There are ten customer job cards, each with one hidden fault (flat battery, corroded terminal, blown fuel pump fuse, crank sensor, ignition coil, fouled plug, drive belt, alternator, cooling fan, headlight bulb). Use the key, inspect parts, probe with a multimeter (volts or ohms, live while cranking), read and clear codes with a scan tool, then replace parts. Stars drop for parts replaced for nothing, codes left stored, or a customer comeback.
 
 ## What it does
 
