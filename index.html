@@ -3497,7 +3497,7 @@ void main(){vec3 N=normalize(vN);bool bf=!gl_FrontFacing;if(bf)N=-N;vec3 V=norma
  float sh=shade();vec3 L=normalize(uSun);float d=max(dot(N,L),0.)*sh;vec3 H=normalize(L+V);
  float sp=pow(max(dot(N,H),0.),uMat.x)*sh*(uMat.x/120.+.15);float fr=pow(1.-max(dot(N,V),0.),5.);vec3 E=env(reflect(-V,N));
  vec3 amb=mix(vec3(.10,.10,.11),vec3(.36,.38,.42),N.z*.5+.5);
- float cav=(vW.x>.97&&vW.x<2.02&&abs(vW.y)<.82&&vW.z<.9)?smoothstep(.28,.76,vW.z):1.;amb*=mix(.22,1.,cav);d*=mix(.5,1.,cav);vec3 col=base*(d*vec3(2.3,2.2,2.05)+amb);
+ float cav=(vW.x>.97&&vW.x<2.02&&abs(vW.y)<.82&&vW.z<.9)?smoothstep(.28,.76,vW.z):1.;amb*=mix(.5,1.,cav);d*=mix(.78,1.,cav);vec3 col=base*(d*vec3(2.3,2.2,2.05)+amb);
  col=mix(col,E*base*1.2,uMat.y);col+=sp*vec3(1.6);col+=E*uMat.z*(.035+.965*fr);
  if(bf&&uBack==1)col*=.28;col+=base*uMat.w;
  col+=uHiC*uHi*(.45+.55*pow(1.-max(dot(N,V),0.),1.5))*(.75+.25*sin(uT*7.));
@@ -3526,7 +3526,7 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   // ---- car body ----
   const wPl=x=>.86*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/2.12,6)),1/6),zTop=x=>x>.98?.74+(2.02-x)*.12:.865+(.98-x)/3.1*.075,
    zBot=x=>{let z=.22;for(const wx of[1.35,-1.25]){const d=Math.abs(x-wx);if(d<.4)z=Math.max(z,.31+Math.sqrt(.16-d*d)*.93)}if(x>1.85)z+=(x-1.85)*.5;if(x<-1.9)z+=(-1.9-x)*.5;return z};
-  [1,-1].forEach(sg=>add(fix(grid(170,16,(u,v)=>{const x=-2.12+u*4.24,w=wPl(x),zb=zBot(x),zt=zTop(x),NZ=12/16;if(v<=NZ){const t=v/NZ;return[x,sg*w*(.92+.08*Math.sin(Math.PI*Math.min(1,t*1.08))),zb+(zt-zb)*t]}const k=(v-NZ)/(1-NZ);return[x,sg*Math.max(0,w*.92-.13*k),zt+.012*Math.min(1,k*4)]}),[0,0,.5]),'#a3191f','paint',{back:1}));
+  [1,-1].forEach(sg=>add(fix(grid(170,16,(u,v)=>{const x=-2.12+u*4.24,w=wPl(x),zb=zBot(x),zt=zTop(x),NZ=12/16;if(v<=NZ){const t=v/NZ;return[x,sg*w*(.92+.08*Math.sin(Math.PI*Math.min(1,t*1.08))),zb+(zt-zb)*t]}const k=(v-NZ)/(1-NZ);return[x,sg*Math.max(0,w*.92-(x>.99&&x<1.97?.02:.13)*k),zt+.012*Math.min(1,k*4)]}),[0,0,.5]),'#a3191f','paint',{back:1}));
   const zr=x=>{const zb=zTop(x);if(x>.15)return zb+(1-x)/.85*(1.42-zb);if(x>-1.35)return 1.42-.02*Math.pow((x+.6)/.75,2);return 1.4-(-1.35-x)/.63*.4},NU=120,NV=44;
   const cab=grid(NU,NV,(u,v)=>{const x=1-u*2.98,zb=zTop(x)+.004,top=Math.max(zb,zr(x)),wc=wPl(x)*.86,th=Math.PI*v,c=Math.cos(th),s=Math.sin(th);return[x,wc*spw(c,.42)*(1-.16*s),zb+(top-zb)*Math.pow(s,.55)]});fix(cab,[-.5,0,.9]);
   const parts=split(cab,NU,NV,(u,v)=>{const x=1-u*2.98;if(v<.035||v>.965)return'trim';if(x<.12&&x>-1.42&&v>.2&&v<.8)return'paint';if(x>=.12&&(v<.16||v>.84))return'paint';if(x<=-1.42&&(v<.26||v>.74))return'paint';if(Math.abs(x+.42)<.05)return'trim';return'glass'});
@@ -3563,7 +3563,7 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   [['hlL',1],['hlR',-1]].forEach(([id,sg])=>{add(at(sell(.06,.15,.065,.35),2.0,sg*.6,.66),'#9aa3ac','chrome',{id});add(at(sell(.066,.155,.07,.4),2.012,sg*.6,.66),'#f4f6f8','glass',{id,alpha:.45,ns:1,matf:car=>car.lit(id)?[10,0,.8,3.2]:[220,0,1,0]})});
   // engine block, head, valve cover
   add(at(sell(.2,.3,.17,.18),1.42,-.01,.47),'#5d636a','metal',E);add(at(sell(.21,.31,.03,.2),1.42,-.01,.645),'#8a9199','metal',E);
-  add(at(sell(.2,.31,.035,.12),1.42,-.01,.69),'#b9c0c7','alu',E);add(at(sell(.13,.25,.02,.2),1.445,-.01,.722),'#cfd5da','alu',E);
+  add(at(sell(.2,.31,.035,.12),1.42,-.01,.69),'#9aa1a8','alu',E);add(at(sell(.13,.25,.02,.2),1.445,-.01,.722),'#aab1b8','alu',E);
   for(let k=0;k<5;k++)for(const sx of[-1,1])add(at(cyl(.009,.012,12),1.42+sx*.185,-.29+k*.14,.73),'#26282b','metal',E);
   for(const sy of[-1,1])add(at(cyl(.009,.012,12),1.42,-.01+sy*.29,.73),'#26282b','metal',E);
   add(at(sell(.012,.28,.012,.3),1.31,-.01,.75),'#151617','gloss',E);for(let k=0;k<4;k++)add(at(cyl(.006,.01,10),1.31,-.22+k*.14,.765),'#d0d4d8','chrome',E);
@@ -3584,7 +3584,7 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   add(tube([[1.42,.74,.6],[1.6,.76,.56],[1.88,.72,.5]],.035,16),'#151617','rubber',{mode:5,rib:40});
   // alternator (top left) + belt drive on the left end of the engine
   add(xf(lathe([[0,-.07],[.07,-.07],[.078,-.06],[.078,.05],[.07,.065],[.03,.07],[0,.07]],36),mMul(mT(1.1,-.3,.6),mRx(Math.PI/2))),'#c4cad0','alu',RB(E,{id:'alt'}));for(let k=0;k<14;k++){const a=k/14*TAU;add(at(sell(.004,.055,.004,.5,10,6),1.1+Math.cos(a)*.079,-.3,.6+Math.sin(a)*.079),'#5f666d','metal',RB(E,{id:'alt'}))}
-  add(at(sell(.012,.012,.01,.5),1.1,-.26,.685),'#c62828','gloss',RB(E,{id:'alt'}));add(at(sell(.02,.014,.016,.3),1.15,-.22,.66),'#111',RB(E,{id:'alt'}));
+  add(at(sell(.012,.012,.01,.5),1.1,-.26,.685),'#c62828','gloss',RB(E,{id:'alt'}));add(at(sell(.02,.014,.016,.3),1.15,-.22,.66),'#111111','plastic',RB(E,{id:'alt'}));
   const PUL=[[1.42,.33,.075,1],[1.42,.55,.05,1.5],[1.1,.6,.035,2.1],[1.27,.47,.03,-2.5]],YB=-.4;
   PUL.forEach(([x,z,r,k])=>{const c=[x,YB,z];add(xf(lathe([[0,-.016],[r*.9,-.016],[r,-.012],[r*.92,0],[r,.012],[r*.9,.016],[0,.016]],32),mMul(mT(...c),mRx(Math.PI/2))),'#9aa1a8','metal',RB(E,{spin:'pul',k,c,id:'belt'}));add(at(sell(r*.25,.004,r*.25,.5,12,8),x,YB-.018,z),'#2b2f34','metal',RB(E,{spin:'pul',k,c,id:'belt'}))});
   const hp2=[];PUL.forEach(([x,z,r])=>{for(let a=0;a<40;a++)hp2.push([x+Math.cos(a/40*TAU)*(r+.008),z+Math.sin(a/40*TAU)*(r+.008)])});hp2.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],hi=[];for(const p of hp2){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of hp2.slice().reverse()){while(hi.length>1&&cr(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p)}
@@ -3600,7 +3600,7 @@ const C3={ok:null,cv:null,gl:null,cam:{az:.78,el:.3,d:7.2,T:[0,0,.62]},goal:null
   // ECU (left)
   add(at(sell(.11,.08,.035,.12),1.5,-.64,.56),'#b8bec4','alu',{id:'ecu'});add(at(sell(.09,.065,.004,.2),1.5,-.64,.597),'#c9ced3','alu',{id:'ecu'});add(at(sell(.04,.035,.002,.3),1.53,-.64,.602),'#f2f2ee','matte',{id:'ecu'});add(at(sell(.012,.03,.002,.3),1.51,-.64,.604),'#1d1d1f','matte',{id:'ecu',mode:6});add(at(sell(.02,.06,.02,.3),1.4,-.64,.57),'#141516','plastic',{id:'ecu'});
   // battery (bottom right): blue, + on the left (engine side), - on the right
-  add(at(sell(.11,.15,.09,.1),1.75,.58,.5),'#25317a','gloss',{id:'bat'});add(at(sell(.1,.14,.008,.2),1.75,.58,.592),'#2b3a8f','gloss',{id:'bat'});
+  add(at(sell(.11,.15,.09,.1),1.75,.58,.5),'#2f45b8','gloss',{id:'bat'});add(at(sell(.1,.14,.008,.2),1.75,.58,.592),'#3550c8','gloss',{id:'bat'});
   for(let k=0;k<4;k++)add(at(cyl(.012,.003,16),1.7+(k%2)*.035,.55+Math.floor(k/2)*.035,.6),['#e5484d','#3e8ee8','#e5484d','#f2c200'][k],'gloss',{id:'bat'});
   add(at(cyl(.013,.003,20),1.8,.66,.6),'#2fbf71','gloss',{id:'bat',colf:car=>car.fault()==='bat'?'#1c2026':'#2fbf71'});
   add(at(cyl(.014,.03,20),1.69,.47,.61),'#b9b9b9','metal',{id:'term'});add(at(sell(.024,.022,.012,.4),1.69,.47,.632),'#c62828','gloss',{id:'term'});add(at(cyl(.014,.03,20),1.69,.69,.61),'#b9b9b9','metal');add(at(sell(.024,.022,.012,.4),1.69,.69,.632),'#18191b','gloss');
