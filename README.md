@@ -116,3 +116,7 @@ python3 -m http.server
 ```
 
 Circuits are saved in the browser's local storage. A link can open a mode directly: add `?mode=basic`, `?mode=ac` or `?mode=adv`, or `?drone=1` to open the Drone Lab.
+
+## License
+
+© 2026 Zia Khan (ziak6666@gmail.com). All rights reserved. The code is public to view only; see [LICENSE](LICENSE).
